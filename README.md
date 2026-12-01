@@ -67,7 +67,7 @@ uv run python make_trivia_countdown.py --help
 
 ## Sample Trivia
 
-The source checkout includes a [master Bible and church-trivia collection](sample_objects/master_trivia.csv), [23-question sets](sample_objects/sets/), and a separate remainder file. The collection includes 100 new questions reviewed against the original batches. See the [sample collection guide](sample_objects/README.md) for counts, source references, and usage.
+The source checkout includes a [master Bible and church-trivia collection](sample_objects/master_trivia.csv), [23-question sets](sample_objects/sets/), and a separate remainder file. Each master question has a topic and a difficulty rating from 1 to 10. See the [sample collection guide](sample_objects/README.md) for the topic-by-difficulty profile, source references, and usage.
 
 ## License
 

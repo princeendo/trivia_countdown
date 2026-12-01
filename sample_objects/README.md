@@ -13,15 +13,49 @@ The active collection contains **895 Bible and church-related questions**: 795 r
 | [`archive/`](archive/) | The 42 original batch CSVs, preserved byte-for-byte for reference. |
 | [`audit/`](audit/) | Source mappings, clarification records, and references for all 100 additions. These are review tables, not playable trivia files. |
 
-Each active trivia CSV uses this header:
+The master and playable sets use the following header.
 
 ```csv
-question,answer_1,answer_2,answer_3,answer_4,correct_answer,difficulty
+question,answer_1,answer_2,answer_3,answer_4,correct_answer,difficulty,topic
 ```
 
-`correct_answer` is the 1-based answer position. `difficulty` retains the collection's editorial 1–8 scale, with lower numbers easier; the application ignores this extra column. The new questions have 25 correct answers in each of the four positions.
+`correct_answer` is the 1-based answer position. The 100 additions have 25 correct answers in each of the four positions. The two optional editorial columns record the difficulty on a 1–10 scale and the primary topic. The application reads the six gameplay columns.
 
-The numbered sets mix Bible content with church history, theology, and hymns. Each full set includes six or seven church-related questions, and questions progress from lower to higher difficulty within each set. The set order is fixed. Concatenating the numbered sets in order and then the remainder, without their headers, exactly reproduces the master. No question is repeated between sets.
+For a random draw, choose the master and enable **Randomize question order** or use `--random`. Every question has the same chance of appearing. The numbered sets offer fixed rounds that progress from lower to higher difficulty. Concatenating the numbered sets in order and then the remainder, without their headers, exactly reproduces the master.
+
+## Topic and difficulty profile
+
+The editorial goal is roughly one eighth of the master in each topic, with half of each topic at difficulty 4 or 5. For the current bank, an equal share would be about 112 questions per topic. Each cell below counts questions at that difficulty. The target row gives the desired percentages **within each topic**.
+
+| Primary topic | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Law and historical books | 11 | 15 | 26 | 66 | 52 | 44 | 32 | 15 | 0 | 0 | 261 |
+| Poetry and wisdom | 0 | 1 | 4 | 7 | 6 | 6 | 9 | 6 | 3 | 0 | 42 |
+| Prophets | 2 | 1 | 3 | 12 | 17 | 18 | 16 | 8 | 3 | 0 | 80 |
+| Gospels and teachings of Jesus | 8 | 8 | 12 | 33 | 34 | 14 | 9 | 2 | 0 | 0 | 120 |
+| Acts and the early church | 0 | 2 | 8 | 16 | 24 | 13 | 5 | 5 | 0 | 0 | 73 |
+| Letters and Revelation | 0 | 3 | 9 | 14 | 26 | 11 | 10 | 8 | 0 | 0 | 81 |
+| Church history, missions, and biography | 0 | 0 | 4 | 6 | 26 | 40 | 46 | 51 | 25 | 2 | 200 |
+| Theology, worship, and hymns | 0 | 0 | 3 | 3 | 16 | 6 | 6 | 3 | 1 | 0 | 38 |
+| **All questions** | **21** | **30** | **69** | **157** | **201** | **152** | **133** | **98** | **32** | **2** | **895** |
+| Target share | 2% | 5% | 11% | 24% | 26% | 16% | 8% | 5% | 2% | 1% | 100% |
+
+Choose the topic from the fact a player needs to recall. For example, Elijah on Mount Carmel belongs to the historical books, Isaiah's temple vision to Prophets, and Elijah as an example of prayer in James to Letters and Revelation. Use Acts for people, places, and events in its narrative. Use church history for later figures, councils, missions, and translations. Questions about a belief, worship practice, or hymn belong to theology, worship, and hymns.
+
+### Rating a question
+
+Read the prompt **with all four choices** and estimate how a regular churchgoer would answer. These are editorial judgments. Player results could support a later recalibration.
+
+| Score | What the player recalls | Example from the master |
+| --- | --- | --- |
+| 1–2 | A central figure or event recognizable on sight | Jesus' birthplace (1) |
+| 3 | A familiar story detail with a helpful cue | The number of sheep before one was lost in Luke 15 (3) |
+| 4 | Something recognizable from regular reading, teaching, or worship | The image of a tree by streams in Psalm 1 (4) |
+| 5 | Familiar material that takes a moment to place | The island where Paul landed after the shipwreck (5) |
+| 6–7 | A detail that usually takes focused reading or study | The Roman governor alarmed by Paul's speech about judgment (6) |
+| 8–10 | An increasingly specialized name, number, text, or historical distinction | The lawyer named in Titus (8), the pair of psalms attributed to Solomon in their headings (9), the bishop who defended Quartodeciman observance against Victor of Rome (10) |
+
+**Priorities for additions.** Start with level-4 worship questions and level-4 or level-5 poetry and wisdom. Worship has just three questions at level 4. Poetry and wisdom has only thirteen across both levels. The Lord's Prayer, images from familiar hymns, and the meaning of a proverb offer ways to fill both gaps. For church history, which already has 200 questions, favor accessible material when replacing or revising an item. Across the master, 358 of 895 questions (40%) currently fall at 4–5.
 
 ## Use a Set
 
