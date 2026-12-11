@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import tomllib
+from urllib.parse import unquote
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
@@ -116,33 +117,45 @@ def verify(root: Path, package: Path) -> dict:
     app_version, package_version = versions(root)
     stage_path = root / "build/windows/msix"
     with ZipFile(package) as archive:
-        if len(archive.namelist()) != len(set(archive.namelist())):
+        raw_names = archive.namelist()
+        if len(raw_names) != len(set(raw_names)):
             raise ValueError("MSIX contains duplicate ZIP entries.")
-        if "AppxSignature.p7x" in archive.namelist():
+        entries: dict[str, str] = {}
+        for raw_name in raw_names:
+            logical = unquote(raw_name)
+            if logical in entries:
+                raise ValueError(f"MSIX contains duplicate logical ZIP entry: {logical}")
+            entries[logical] = raw_name
+        if "AppxSignature.p7x" in entries:
             raise ValueError("Verify the original unsigned Store package, not a locally signed test copy.")
-        manifest = validate_manifest(archive.read("AppxManifest.xml"), package_version)
+        manifest = validate_manifest(archive.read(entries["AppxManifest.xml"]), package_version)
         application = manifest.find(f"{{{FOUNDATION}}}Applications/{{{FOUNDATION}}}Application")
         visuals = application.find(f"{{{UAP}}}VisualElements")
         referenced = [application.attrib["Executable"],
                       manifest.find(f"{{{FOUNDATION}}}Properties/{{{FOUNDATION}}}Logo").text,
                       visuals.attrib["Square44x44Logo"], visuals.attrib["Square150x150Logo"]]
         for name in referenced:
-            archive.getinfo(name.replace("\\", "/"))
+            logical = name.replace("\\", "/")
+            if logical not in entries:
+                raise KeyError(f"There is no item named {logical!r} in the archive")
         for path in stage_path.rglob("*"):
             if path.is_file():
                 name = path.relative_to(stage_path).as_posix()
-                with archive.open(name) as stream:
+                if name not in entries:
+                    raise KeyError(f"There is no item named {name!r} in the archive")
+                with archive.open(entries[name]) as stream:
                     actual = hashlib.file_digest(stream, "sha256").hexdigest()
                 if actual != sha256(path):
                     raise ValueError(f"MSIX payload differs from staging: {name}")
         expected_names = {path.relative_to(stage_path).as_posix() for path in stage_path.rglob("*") if path.is_file()}
-        extras = set(archive.namelist()) - expected_names - {"AppxBlockMap.xml", "[Content_Types].xml"}
+        extras = set(entries) - expected_names - {"AppxBlockMap.xml", "[Content_Types].xml"}
         if extras:
             raise ValueError(f"Unexpected MSIX payload: {sorted(extras)}")
         # MakeAppx is responsible for schema/semantic validation and block map generation.
-        archive.getinfo("AppxBlockMap.xml")
-        archive.getinfo("[Content_Types].xml")
-        metadata = json.loads(archive.read("StoreBuild.json"))
+        for required_meta in ("AppxBlockMap.xml", "[Content_Types].xml"):
+            if required_meta not in entries:
+                raise KeyError(f"There is no item named {required_meta!r} in the archive")
+        metadata = json.loads(archive.read(entries["StoreBuild.json"]))
         if metadata["source_sha256"] != sha256(root / "dist" / SOURCE_NAME):
             raise ValueError("MSIX corresponding-source archive has changed since staging.")
     report = {"status": "passed", "scope": "structure-and-payload-only", "app_version": app_version,

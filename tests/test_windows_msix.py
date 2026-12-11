@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
+from urllib.parse import quote
 from zipfile import ZipFile
 
 from PIL import Image
@@ -55,14 +56,15 @@ class WindowsMsixTests(unittest.TestCase):
             "sources": sha256(self.root / "dist" / SOURCE_NAME),
         }}), encoding="utf-8")
 
-    def package(self, *, replace=None, extra=None):
+    def package(self, *, replace=None, extra=None, opc_encode=False):
         staged = stage(self.root, self.application)
         package = self.root / "dist/test.msix"
         with ZipFile(package, "w") as archive:
             for path in staged.rglob("*"):
                 if path.is_file():
                     name = path.relative_to(staged).as_posix()
-                    archive.writestr(name, replace[name] if replace and name in replace else path.read_bytes())
+                    entry = quote(name, safe="/") if opc_encode else name
+                    archive.writestr(entry, replace[name] if replace and name in replace else path.read_bytes())
             archive.writestr("AppxBlockMap.xml", "<BlockMap />")
             archive.writestr("[Content_Types].xml", "<Types />")
             for name, content in (extra or {}).items():
@@ -70,11 +72,13 @@ class WindowsMsixTests(unittest.TestCase):
         return package
 
     def test_stage_and_archive_pair_the_exact_binaries_sources_and_store_identity(self):
-        result = verify(self.root, self.package())
-        self.assertEqual(result["status"], "passed")
-        self.assertEqual(result["scope"], "structure-and-payload-only")
-        self.assertEqual((result["app_version"], result["package_version"]), ("0.1.1", "1.0.1.0"))
-        self.assertEqual(result["source_sha256"], sha256(self.root / "dist" / SOURCE_NAME))
+        for opc_encode in (False, True):
+            with self.subTest(opc_encode=opc_encode):
+                result = verify(self.root, self.package(opc_encode=opc_encode))
+                self.assertEqual(result["status"], "passed")
+                self.assertEqual(result["scope"], "structure-and-payload-only")
+                self.assertEqual((result["app_version"], result["package_version"]), ("0.1.1", "1.0.1.0"))
+                self.assertEqual(result["source_sha256"], sha256(self.root / "dist" / SOURCE_NAME))
         staged = self.root / "build/windows/msix"
         for name, size in (("StoreLogo", 50), ("Square44x44Logo", 44), ("Square150x150Logo", 150)):
             with Image.open(staged / f"Assets/{name}.png") as image:
