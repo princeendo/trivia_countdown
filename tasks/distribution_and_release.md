@@ -77,8 +77,11 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 - **Done when:** version, release designation, scope, and candidate commit are
   recorded; `v0.1.0` remains unchanged.
 - **Decision:** app `0.1.1` / eventual `v0.1.1`, Store package `1.0.1.0`, still
-  a qualification candidate rather than an approved stable publication. This
-  work focuses on Windows/Partner Center. Exact candidate commit is pending.
+  a qualification candidate rather than an approved stable publication. Candidate
+  commit is `5bc6f631cced7302704315ee3687a59e3ac665a1`. Confirmed channel order
+  (2026-12-11): publish the `v0.1.1` GitHub prerelease first so the matching
+  FFmpeg corresponding-source archive has a durable public URL, then submit the
+  Microsoft Store `1.0.1.0` MSIX referencing that URL.
 
 ### REL-002 — Complete the outstanding publication qualification
 
@@ -250,10 +253,15 @@ Store approval. `RECORDED` above means a product decision, not tested software.
   Partner Center; check identity and validation results before certification.
 - **Done when:** a submission references the exact tested CI package and its
   corresponding-source materials, with build URL, hash, and submission ID recorded.
-- **CI preparation:** the existing Windows build is configured to upload a
-  separate `trivia-countdown-windows-store-x64` artifact with MSIX, matching media
-  sources, checksums, and provenance. Structure/staged checks do not install or
-  certify the package. First CI evidence and manual upload remain pending.
+- **CI evidence (2026-12-11):** [Windows CI run 48879251003](https://github.com/princeendo/trivia_countdown/actions/runs/48879251003)
+  at commit `5bc6f631cced7302704315ee3687a59e3ac665a1` built and validated both
+  the EXE installer (`5d3355ccbac33697acf19e401cb76c50c6bcdc074d824c3a07ab3263baa45114`)
+  and the Store MSIX (`35e4940bddec59e2c9c7af65f05e7e92585ea9ddeb2abf8508efcced82df449d`)
+  with MakeAppx `10.0.26100.0`, passed `STORE-002` payload/OPC verification and
+  staged `WIN-405` renders, and verified all SHA-256 checksums and GitHub
+  provenance attestations. [macOS CI run 48879255415](https://github.com/princeendo/trivia_countdown/actions/runs/48879255415)
+  also passed on the same commit. Installed MSIX verification, WACK, and
+  Partner Center upload remain pending.
 
 ### STORE-006 — Complete certification and verify Store installation
 
