@@ -1,0 +1,53 @@
+{
+  "repository": "princeendo/trivia_countdown",
+  "releases_url": "https://github.com/princeendo/trivia_countdown/releases",
+  "docs_base_url": "https://github.com/princeendo/trivia_countdown/blob/master",
+  "issues_url": "https://github.com/princeendo/trivia_countdown/issues",
+  "channels": {
+    "macos_dmg": {
+      "status": "available",
+      "badge": "Available · v0.1.0 Preview",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "platform": "Apple Silicon Mac (macOS 14 Sonoma or later)",
+      "release_url": "https://github.com/princeendo/trivia_countdown/releases/tag/v0.1.0",
+      "download_url": "https://github.com/princeendo/trivia_countdown/releases/download/v0.1.0/Trivia-Countdown-0.1.0-macOS-arm64.dmg",
+      "filename": "Trivia-Countdown-0.1.0-macOS-arm64.dmg",
+      "checksums_url": "https://github.com/princeendo/trivia_countdown/releases/download/v0.1.0/SHA256SUMS",
+      "attestation_command": "gh attestation verify Trivia-Countdown-0.1.0-macOS-arm64.dmg --repo princeendo/trivia_countdown",
+      "note": "Ad-hoc signed preview (not Apple Developer ID signed or notarized). Intel Macs are not supported."
+    },
+    "windows_store": {
+      "status": "pending",
+      "badge": "Awaiting Certification",
+      "app_version": "0.1.1",
+      "package_version": "1.0.1.0",
+      "platform": "Windows 10 22H2 / Windows 11 (x64)",
+      "store_url": null,
+      "note": "Submitted for certification and not yet publicly available. Once published, this Microsoft-signed Store edition will be the recommended path for Windows users."
+    },
+    "windows_exe": {
+      "status": "pending",
+      "badge": "Under Qualification",
+      "version": "0.1.1",
+      "platform": "Windows 10 22H2 / Windows 11 (x64)",
+      "release_url": null,
+      "download_url": null,
+      "note": "Unsigned per-user installer with bundled FFmpeg is undergoing live-system qualification and is not yet a published download."
+    },
+    "macos_homebrew": {
+      "status": "planned",
+      "badge": "Planned",
+      "platform": "Apple Silicon Mac (macOS 14 Sonoma or later)",
+      "tap": null,
+      "note": "Optional maintainer-owned Homebrew tap planned after release verification. It will install the same ad-hoc-signed DMG and will not bypass macOS first-launch security prompts."
+    },
+    "source": {
+      "status": "available",
+      "badge": "Available · macOS & Windows",
+      "platform": "macOS & Windows (Python 3.12 via uv, Tcl/Tk, FFmpeg)",
+      "repo_url": "https://github.com/princeendo/trivia_countdown",
+      "note": "Full GUI (including the developer CLI tab) and command-line interface from a local checkout."
+    }
+  }
+}

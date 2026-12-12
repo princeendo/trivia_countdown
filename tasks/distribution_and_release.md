@@ -4,7 +4,19 @@ Recorded on 2026-10-18. This roadmap tracks the next release, Homebrew,
 Microsoft Store distribution, and an installation website. It records planned
 work, not the availability or approval of those distribution channels.
 
-## Handoff Snapshot (2026-12-11)
+## Release preparation (2026-12-11)
+
+Submission 1 entered certification before the GitHub prerelease. Manual publishing
+is enabled. Keep the Store on hold pending source access and qualification.
+
+The [private v0.1.1 draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
+targets `5bc6f63` with eight verified assets from the runs below and the
+Store-specific copy and checksum. No tag was pushed. After qualification,
+compare the tag workflow outputs against the tested files and repeat verification
+for changed assets. Preserve the Store copy. Publish only with maintainer approval,
+then verify anonymous access and record the source URL before Store distribution.
+
+## Historical handoff snapshot (2026-12-11, before submission)
 
 - **Candidate & confirmed order:** App `0.1.1` (eventual tag `v0.1.1`) and
   Microsoft Store MSIX `1.0.1.0` from commit
@@ -34,9 +46,9 @@ work, not the availability or approval of those distribution channels.
     `scripts/verify_windows_msix.ps1` (`STORE-003` + `WIN-405`), and confirmed
     normal Start menu launch works.
   - Ran WACK `10.0.26100.7705` (`build/verification/WACK-1.0.1.0-report.xml`):
-    overall `WARNING` (22/24 `PASS`; Test 88 `Blocked executables` has expected
+    overall `WARNING` (22/24 `PASS`; optional Test 88 `Blocked executables` returned `FAIL` for
     `runFullTrust` Python/Tcl/FFmpeg static-scan findings; Test 92
-    `DPIAwarenessValidation` is a non-blocking `WARNING`).
+    `DPIAwarenessValidation` returned `WARNING`).
 - **Local machine test state (clean up after local MSIX testing):**
   - Installed test package: `ColinWhite.TriviaCountdown_1.0.1.0_x64__p8apkydb9kfmt`
     (`Get-AppxPackage -Name 'ColinWhite.TriviaCountdown' | Remove-AppxPackage`)
@@ -165,7 +177,7 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 
 ### REL-004 — Build and verify the release artifacts
 
-- [ ] **Status: PLANNED. Dependencies: REL-003.**
+- [ ] **Status: IN_PROGRESS. Dependencies: REL-003.**
 - Build Mac and Windows artifacts using the existing workflows; retain test
   reports, platform-specific corresponding sources, checksums, and provenance.
 - Verify both app packages and source archives; qualify the exact artifacts
@@ -315,8 +327,11 @@ Store approval. `RECORDED` above means a product decision, not tested software.
   with MakeAppx `10.0.26100.0`, passed `STORE-002` payload/OPC verification and
   staged `WIN-405` renders, and verified all SHA-256 checksums and GitHub
   provenance attestations. [macOS CI run 48879255415](https://github.com/princeendo/trivia_countdown/actions/runs/48879255415)
-  also passed on the same commit. Installed MSIX verification, WACK, and
-  Partner Center upload remain pending.
+  also passed on the same commit. Installed MSIX automation passed locally.
+  WACK reported an optional failure and a DPI warning. On 2026-12-11 Partner Center marked Packages
+  complete in Submission 1 with a restricted capability warning for `runFullTrust`.
+  The justification was saved and the submission entered certification.
+  See [Store qualification](windows_store_qualification.md) for the draft ID and open checks.
 
 ### STORE-006 — Complete certification and verify Store installation
 
@@ -360,25 +375,35 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 
 ### WEB-001 — Build a static site and deploy it with GitHub Pages
 
-- [ ] **Status: READY. Dependencies: none.**
+- [ ] **Status: IN_PROGRESS. Dependencies: none.**
 - Select a source directory that does not conflict with the existing `docs/`
   guides. Use a small static site and a repeatable Pages deployment; the free
   GitHub Pages address is sufficient initially.
 - **Done when:** the public HTTPS site deploys from the repository and works at
   its actual project-site base path. A custom domain is optional later work.
+- **Local progress:** Static site source added under `site/` (with relative
+  project-site-safe paths), local assembly/preview script in
+  `scripts/build_site.py` (`build/site/`), automated integrity tests in
+  `tests/test_site.py`, and GitHub Pages workflow in
+  `.github/workflows/pages.yml`. Live GitHub Pages deployment on `master`
+  remains pending.
 
 ### WEB-002 — Add product information and getting-started resources
 
-- [ ] **Status: PLANNED. Dependencies: WEB-001.**
+- [ ] **Status: IN_REVIEW. Dependencies: WEB-001.**
 - Add the demo, short explanation, platform requirements, sample CSV, own-video
   requirement, local-processing privacy explanation, documentation, support,
   releases, and source/license links.
 - **Done when:** a visitor can understand the app, obtain sample questions, and
   find the requirements and help without navigating the source repository.
+- **Local progress:** Added rendered demo GIF + interactive overlay preview,
+  3-step workflow, video capacity estimator, direct CSV downloads (5-question
+  starter, curated 23-question Set #1, and 895-question master bank), own-video
+  and local-privacy callouts, and documentation/license/support links.
 
 ### WEB-003 — Add all four installation paths
 
-- [ ] **Status: PLANNED. Dependencies: WEB-002; channel tasks listed below.**
+- [ ] **Status: IN_PROGRESS. Dependencies: WEB-002; channel tasks listed below.**
 - Mac DMG: direct versioned download, drag-to-Applications/sample instructions,
   and accurate unsigned first-launch guidance; requires REL-006.
 - Windows EXE: direct installer download, requirements, installation steps,
@@ -390,15 +415,23 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 - **Done when:** each available path is usable from the website and links to the
   verified artifact/product/commands. Until then, show an honest planned or
   unavailable state instead of a working-looking placeholder button.
+- **Local progress:** Implemented all four channels plus Run from Source in
+  `site/index.html` and `site/releases.json`: Mac DMG links directly to
+  published `v0.1.0` with accurate Open Anyway and verification commands, while
+  Microsoft Store, Windows EXE, and Homebrew display honest pre-publication
+  states without placeholder download buttons.
 
 ### WEB-004 — Keep availability and versions accurate
 
-- [ ] **Status: PLANNED. Dependencies: WEB-002, REL-001.**
+- [ ] **Status: IN_PROGRESS. Dependencies: WEB-002, REL-001.**
 - Define how public release assets, tap versions, and Store availability are
   represented. Do not assume GitHub's `releases/latest` resolves a prerelease or
   that both platforms publish simultaneously.
 - **Done when:** links target the intended public version, unpublished channels
   stay unavailable, and website updates follow verified channel publication.
+- **Local progress:** Structured `site/releases.json` tracks each channel
+  independently with exact versioned URLs (verified not to use
+  `releases/latest` by `tests/test_site.py`).
 
 ### WEB-005 — Verify website instructions and documentation consistency
 
