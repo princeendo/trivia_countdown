@@ -17,6 +17,8 @@
 
 The application performs trivia rendering and video composition on your computer and contains no upload or telemetry functionality. The downloadable app bundles its runtime dependencies and does not contact Homebrew or Python package registries. Source installation and release builds may contact those services and upstream source repositories. FFmpeg may copy supported source metadata into the generated video, so review the source file's metadata if that matters for your privacy.
 
+Read the full [Privacy Policy](../PRIVACY.md).
+
 ## Responsible Use
 
 You are responsible for having permission to use and distribute the source video, audio, trivia questions, and any other input content. The project's software license does not grant rights to third-party media.
