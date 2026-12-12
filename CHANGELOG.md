@@ -22,6 +22,9 @@
 - Add portable JSON settings presets: **Save Preset...** and **Load Preset...**
   on the GUI **Advanced** tab, and `--preset PATH` on the command line (with
   explicit CLI flags overriding preset values).
+- Add optional `topic` and `difficulty` CSV filtering (`--topic`,
+  `--min-difficulty`, `--max-difficulty` in CLI and under **Question Order** in
+  the GUI **Advanced** tab, and saved in JSON presets).
 
 ## 0.1.1 — Unreleased candidate
 

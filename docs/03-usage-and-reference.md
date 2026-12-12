@@ -131,6 +131,9 @@ uv run python make_trivia_countdown.py VIDEO_FILE TRIVIA_FILE [OPTIONS]
 | `--random` | Off | Randomize question order before fitting questions to the video. |
 | `--seed INTEGER` | None | Make `--random` produce the same order in later runs. Has no effect without `--random`. |
 | `--max-questions INTEGER` | None | Cap the number of questions rendered, even if the video has room for more. Also available under **Question Order** on the GUI **Advanced** tab. |
+| `--topic TEXT` | None | Keep only questions whose optional CSV `topic` column contains `TEXT` (case-insensitive). Also available on the GUI **Advanced** tab. |
+| `--min-difficulty INTEGER` | None | Minimum inclusive numeric rating from the optional CSV `difficulty` column. Also available on the GUI **Advanced** tab. |
+| `--max-difficulty INTEGER` | None | Maximum inclusive numeric rating from the optional CSV `difficulty` column. Also available on the GUI **Advanced** tab. |
 | `--overlay-dir PATH` | Temporary directory | Keep the generated normal, answer-reveal, and transition PNG files for inspection. |
 | `--no-progress` | Off | Hide live progress updates. Final timing summaries are still printed. |
 | `--dry-run` | Off | Validate inputs, inspect video capacity, and print the render plan without creating a video. |

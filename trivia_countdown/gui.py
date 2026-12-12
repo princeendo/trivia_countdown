@@ -343,6 +343,9 @@ class TriviaCountdownApp(ttk.Frame):
         self.keep_overlays = tk.BooleanVar(value=False)
         self.seed = tk.StringVar(value="")
         self.max_questions = tk.StringVar(value="")
+        self.topic_filter = tk.StringVar(value="")
+        self.min_difficulty = tk.StringVar(value="")
+        self.max_difficulty = tk.StringVar(value="")
         self.overlay_directory = tk.StringVar(value="")
         self.option_values = {
             "question_duration": tk.StringVar(value=str(defaults.question_duration)),
@@ -460,6 +463,20 @@ class TriviaCountdownApp(ttk.Frame):
         max_questions_entry = ttk.Entry(question_order, textvariable=self.max_questions, width=18)
         max_questions_entry.grid(row=2, column=1, sticky="w", pady=4)
         max_questions_entry.bind("<FocusOut>", lambda _event: self._options_changed())
+        ttk.Label(question_order, text="Topic filter (optional)").grid(row=3, column=0, sticky="w")
+        topic_entry = ttk.Entry(question_order, textvariable=self.topic_filter, width=18)
+        topic_entry.grid(row=3, column=1, sticky="w", pady=4)
+        topic_entry.bind("<FocusOut>", lambda _event: self._questions_changed())
+        ttk.Label(question_order, text="Min / Max difficulty (optional)").grid(row=4, column=0, sticky="w")
+        diff_frame = ttk.Frame(question_order)
+        diff_frame.grid(row=4, column=1, sticky="w", pady=4)
+        min_diff_entry = ttk.Entry(diff_frame, textvariable=self.min_difficulty, width=7)
+        min_diff_entry.pack(side="left")
+        ttk.Label(diff_frame, text=" to ").pack(side="left")
+        max_diff_entry = ttk.Entry(diff_frame, textvariable=self.max_difficulty, width=7)
+        max_diff_entry.pack(side="left")
+        min_diff_entry.bind("<FocusOut>", lambda _event: self._questions_changed())
+        max_diff_entry.bind("<FocusOut>", lambda _event: self._questions_changed())
 
         overlay_output = ttk.LabelFrame(self.advanced_tab, text="Overlay Output", padding=10)
         overlay_output.grid(row=1, column=0, sticky="new", padx=(0, 8))
@@ -674,6 +691,12 @@ class TriviaCountdownApp(ttk.Frame):
             command.extend(("--seed", str(options.seed)))
         if options.max_questions is not None:
             command.extend(("--max-questions", str(options.max_questions)))
+        if options.topic_filter:
+            command.extend(("--topic", options.topic_filter))
+        if options.min_difficulty is not None:
+            command.extend(("--min-difficulty", str(options.min_difficulty)))
+        if options.max_difficulty is not None:
+            command.extend(("--max-difficulty", str(options.max_difficulty)))
         for option_name, attribute in (
             ("--duration", "question_duration"),
             ("--answer-duration", "answer_duration"),
@@ -714,12 +737,18 @@ class TriviaCountdownApp(ttk.Frame):
         try:
             seed_text = self.seed.get().strip()
             max_questions_text = self.max_questions.get().strip()
+            topic_text = self.topic_filter.get().strip()
+            min_diff_text = self.min_difficulty.get().strip()
+            max_diff_text = self.max_difficulty.get().strip()
             values = {name: float(variable.get().strip()) for name, variable in self.option_values.items()}
             overlay_directory = self.overlay_directory.get().strip()
             return RenderOptions(
                 randomize=self.randomize.get(),
                 seed=int(seed_text) if seed_text else None,
                 max_questions=int(max_questions_text) if max_questions_text else None,
+                topic_filter=topic_text or None,
+                min_difficulty=int(min_diff_text) if min_diff_text else None,
+                max_difficulty=int(max_diff_text) if max_diff_text else None,
                 overlay_dir=(
                     Path(overlay_directory) if overlay_directory else self._default_overlay_directory()
                 )
@@ -729,7 +758,7 @@ class TriviaCountdownApp(ttk.Frame):
             )
         except ValueError as exc:
             raise ValueError(
-                "Advanced options must contain valid numbers, an optional integer seed, and an optional positive max questions limit"
+                "Advanced options must contain valid numbers and optional integer seed, max questions, and difficulty bounds"
             ) from exc
 
     def _questions_changed(self) -> None:
@@ -761,6 +790,9 @@ class TriviaCountdownApp(ttk.Frame):
         self.randomize.set(options.randomize)
         self.seed.set("" if options.seed is None else str(options.seed))
         self.max_questions.set("" if options.max_questions is None else str(options.max_questions))
+        self.topic_filter.set(options.topic_filter or "")
+        self.min_difficulty.set("" if options.min_difficulty is None else str(options.min_difficulty))
+        self.max_difficulty.set("" if options.max_difficulty is None else str(options.max_difficulty))
         for name, variable in self.option_values.items():
             value = getattr(options, name)
             variable.set("" if value is None else str(value))

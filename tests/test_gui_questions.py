@@ -196,6 +196,9 @@ class QuestionBrowserTests(unittest.TestCase):
             app.randomize.set(True)
             app.seed.set("7")
             app.max_questions.set("15")
+            app.topic_filter.set("Gospels")
+            app.min_difficulty.set("2")
+            app.max_difficulty.set("5")
             app.option_values["question_duration"].set("14.0")
             app.option_values["start_delay"].set("12.0")
 
@@ -207,6 +210,9 @@ class QuestionBrowserTests(unittest.TestCase):
             self.assertFalse(app.randomize.get())
             self.assertEqual(app.seed.get(), "")
             self.assertEqual(app.max_questions.get(), "")
+            self.assertEqual(app.topic_filter.get(), "")
+            self.assertEqual(app.min_difficulty.get(), "")
+            self.assertEqual(app.max_difficulty.get(), "")
             self.assertEqual(app.option_values["question_duration"].get(), "10.0")
 
             with patch("trivia_countdown.gui.filedialog.askopenfilename", return_value=str(preset_file)):
@@ -214,6 +220,9 @@ class QuestionBrowserTests(unittest.TestCase):
             self.assertTrue(app.randomize.get())
             self.assertEqual(app.seed.get(), "7")
             self.assertEqual(app.max_questions.get(), "15")
+            self.assertEqual(app.topic_filter.get(), "Gospels")
+            self.assertEqual(app.min_difficulty.get(), "2")
+            self.assertEqual(app.max_difficulty.get(), "5")
             self.assertEqual(app.option_values["question_duration"].get(), "14.0")
             self.assertEqual(app.option_values["start_delay"].get(), "12.0")
 

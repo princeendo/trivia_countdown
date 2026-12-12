@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Union
+from typing import Optional, Union
 
 from PIL import ImageFont
 
@@ -27,6 +27,8 @@ class TriviaQuestion:
     question: str
     answers: tuple[str, str, str, str]
     correct_answer: int
+    topic: Optional[str] = None
+    difficulty: Optional[int] = None
 
 
 @dataclass(frozen=True)

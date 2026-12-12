@@ -11,7 +11,7 @@ from typing import Any, Callable, Optional
 from .lib.cancellation import CancellationToken
 from .lib.models import RenderTimings, TriviaQuestion, VideoDimensions
 from .lib.pipeline import render_and_compose
-from .lib.trivia import load_trivia, max_full_questions_for_video, order_questions
+from .lib.trivia import filter_questions, load_trivia, max_full_questions_for_video, order_questions
 from .lib.video import (
     get_video_dimensions,
     get_video_duration,
@@ -26,6 +26,9 @@ class RenderOptions:
     randomize: bool = False
     seed: Optional[int] = None
     max_questions: Optional[int] = None
+    topic_filter: Optional[str] = None
+    min_difficulty: Optional[int] = None
+    max_difficulty: Optional[int] = None
     question_duration: float = 10.0
     answer_duration: float = 2.5
     answer_flash_duration: float = 1.5
@@ -112,17 +115,38 @@ def validate_options(options: RenderOptions) -> None:
     if options.max_questions is not None:
         if isinstance(options.max_questions, bool) or not isinstance(options.max_questions, int) or options.max_questions <= 0:
             raise ValueError("Max questions must be a positive integer")
+    for value, name in (
+        (options.min_difficulty, "Min difficulty"),
+        (options.max_difficulty, "Max difficulty"),
+    ):
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value <= 0):
+            raise ValueError(f"{name} must be a positive integer")
+    if (
+        options.min_difficulty is not None
+        and options.max_difficulty is not None
+        and options.min_difficulty > options.max_difficulty
+    ):
+        raise ValueError("Min difficulty cannot exceed max difficulty")
 
 
 def load_questions(trivia_file: Path, options: RenderOptions) -> list[TriviaQuestion]:
     validate_options(options)
-    return order_questions(load_trivia(trivia_file), randomize=options.randomize, seed=options.seed)
+    filtered = filter_questions(
+        load_trivia(trivia_file),
+        topic=options.topic_filter,
+        min_difficulty=options.min_difficulty,
+        max_difficulty=options.max_difficulty,
+    )
+    return order_questions(filtered, randomize=options.randomize, seed=options.seed)
 
 
 PRESET_FIELDS = (
     "randomize",
     "seed",
     "max_questions",
+    "topic_filter",
+    "min_difficulty",
+    "max_difficulty",
     "question_duration",
     "answer_duration",
     "answer_flash_duration",
@@ -156,7 +180,14 @@ def render_options_from_dict(data: dict[str, Any]) -> RenderOptions:
             if not isinstance(value, bool):
                 raise ValueError("Preset 'randomize' must be true or false")
             kwargs[key] = value
-        elif key in ("seed", "max_questions"):
+        elif key == "topic_filter":
+            if value is None:
+                kwargs[key] = None
+            elif not isinstance(value, str):
+                raise ValueError("Preset 'topic_filter' must be a string or null")
+            else:
+                kwargs[key] = value.strip() or None
+        elif key in ("seed", "max_questions", "min_difficulty", "max_difficulty"):
             if value is None:
                 kwargs[key] = None
             elif isinstance(value, bool) or not isinstance(value, int):

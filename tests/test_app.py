@@ -730,6 +730,34 @@ class VideoIntegrationTests(unittest.TestCase):
             self.assertEqual(applied.question_duration, 8.5)
             self.assertEqual(applied.start_delay, 15.0)
 
+    def test_topic_and_difficulty_filtering_on_master_and_custom_csv(self) -> None:
+        from trivia_countdown.app import validate_options
+
+        with self.assertRaises(ValueError):
+            validate_options(RenderOptions(min_difficulty=6, max_difficulty=3))
+
+        master = Path(__file__).resolve().parents[1] / "sample_objects" / "master_trivia.csv"
+        gospels_easy = load_questions(
+            master,
+            RenderOptions(topic_filter="gospels", min_difficulty=1, max_difficulty=3),
+        )
+        self.assertGreater(len(gospels_easy), 0)
+        for q in gospels_easy:
+            self.assertIsNotNone(q.topic)
+            assert q.topic is not None
+            self.assertIn("gospels", q.topic.lower())
+            self.assertIsNotNone(q.difficulty)
+            assert q.difficulty is not None
+            self.assertGreaterEqual(q.difficulty, 1)
+            self.assertLessEqual(q.difficulty, 3)
+
+        # Filtering a 6-column CSV without topic/difficulty raises a clear error
+        sample_5 = Path(__file__).resolve().parents[1] / "sample_objects" / "sample_of_5_trivia_questions.csv"
+        with self.assertRaisesRegex(ValueError, "topic"):
+            load_questions(sample_5, RenderOptions(topic_filter="science"))
+        with self.assertRaisesRegex(ValueError, "difficulty"):
+            load_questions(sample_5, RenderOptions(min_difficulty=1))
+
 
 if __name__ == "__main__":
     unittest.main()

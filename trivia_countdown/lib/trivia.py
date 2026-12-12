@@ -47,6 +47,16 @@ def parse_trivia_row(row_number: int, row: dict[str, str]) -> TriviaQuestion:
     if correct_answer not in {1, 2, 3, 4}:
         raise ValueError(f"Row {row_number} correct_answer must be an integer from 1 to 4")
 
+    raw_topic = (row.get("topic") or "").strip()
+    topic = raw_topic or None
+    raw_difficulty = (row.get("difficulty") or "").strip()
+    difficulty: Optional[int] = None
+    if raw_difficulty:
+        try:
+            difficulty = int(raw_difficulty)
+        except ValueError:
+            difficulty = None
+
     return TriviaQuestion(
         question=text_values["question"],
         answers=(
@@ -56,7 +66,41 @@ def parse_trivia_row(row_number: int, row: dict[str, str]) -> TriviaQuestion:
             text_values["answer_4"],
         ),
         correct_answer=correct_answer,
+        topic=topic,
+        difficulty=difficulty,
     )
+
+
+def filter_questions(
+    questions: list[TriviaQuestion],
+    *,
+    topic: Optional[str] = None,
+    min_difficulty: Optional[int] = None,
+    max_difficulty: Optional[int] = None,
+) -> list[TriviaQuestion]:
+    """Filter questions by optional case-insensitive topic substring and inclusive difficulty bounds."""
+    filtered = list(questions)
+    cleaned_topic = (topic or "").strip()
+    if cleaned_topic:
+        if not any(q.topic for q in filtered):
+            raise ValueError("Cannot filter by topic: CSV does not contain any 'topic' values")
+        needle = cleaned_topic.casefold()
+        filtered = [q for q in filtered if q.topic and needle in q.topic.casefold()]
+
+    if min_difficulty is not None or max_difficulty is not None:
+        if not any(q.difficulty is not None for q in questions):
+            raise ValueError("Cannot filter by difficulty: CSV does not contain numeric 'difficulty' values")
+        filtered = [
+            q
+            for q in filtered
+            if q.difficulty is not None
+            and (min_difficulty is None or q.difficulty >= min_difficulty)
+            and (max_difficulty is None or q.difficulty <= max_difficulty)
+        ]
+
+    if (cleaned_topic or min_difficulty is not None or max_difficulty is not None) and not filtered:
+        raise ValueError("No trivia questions match the selected topic/difficulty filters")
+    return filtered
 
 
 def order_questions(

@@ -49,6 +49,21 @@ def parse_args() -> argparse.Namespace:
         help="Maximum number of questions to render, even if the video has room for more.",
     )
     parser.add_argument(
+        "--topic",
+        dest="topic_filter",
+        help="Filter questions by case-insensitive substring match against the optional CSV 'topic' column.",
+    )
+    parser.add_argument(
+        "--min-difficulty",
+        type=positive_int,
+        help="Minimum inclusive difficulty rating from the optional CSV 'difficulty' column.",
+    )
+    parser.add_argument(
+        "--max-difficulty",
+        type=positive_int,
+        help="Maximum inclusive difficulty rating from the optional CSV 'difficulty' column.",
+    )
+    parser.add_argument(
         "--duration",
         type=positive_float,
         default=None,
@@ -172,6 +187,9 @@ def main() -> int:
         randomize=base.randomize if args.randomize is None else args.randomize,
         seed=base.seed if args.seed is None else args.seed,
         max_questions=base.max_questions if args.max_questions is None else args.max_questions,
+        topic_filter=base.topic_filter if args.topic_filter is None else (args.topic_filter.strip() or None),
+        min_difficulty=base.min_difficulty if args.min_difficulty is None else args.min_difficulty,
+        max_difficulty=base.max_difficulty if args.max_difficulty is None else args.max_difficulty,
         question_duration=base.question_duration if args.duration is None else args.duration,
         answer_duration=base.answer_duration if args.answer_duration is None else args.answer_duration,
         answer_flash_duration=(
@@ -221,6 +239,12 @@ def main() -> int:
         print("Question order: CSV order")
     if options.max_questions is not None:
         print(f"Max questions limit: {options.max_questions}")
+    if options.topic_filter:
+        print(f"Topic filter: {options.topic_filter}")
+    if options.min_difficulty is not None or options.max_difficulty is not None:
+        low = options.min_difficulty if options.min_difficulty is not None else "any"
+        high = options.max_difficulty if options.max_difficulty is not None else "any"
+        print(f"Difficulty range: {low} to {high}")
     if len(prepared.questions) < prepared.validated_question_count:
         reason = "max questions limit and video length" if options.max_questions is not None else "video length"
         print(
