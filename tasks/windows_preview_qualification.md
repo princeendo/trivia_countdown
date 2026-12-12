@@ -22,11 +22,11 @@ Record before testing:
 - Tester and date:
 - Windows edition, version, build, and native architecture (`winver`):
 - Display resolution and available scaling settings:
-- Candidate version and Git commit:
-- GitHub Actions build URL:
-- Installer filename and SHA-256:
-- Corresponding-source filename and SHA-256:
-- SHA-256 checksum-file filename:
+- Candidate version and Git commit: `0.1.1` / `5bc6f631cced7302704315ee3687a59e3ac665a1`
+- GitHub Actions build URL: https://github.com/princeendo/trivia_countdown/actions/runs/48879251003 (macOS regression: https://github.com/princeendo/trivia_countdown/actions/runs/48879255415)
+- Installer filename and SHA-256: `Trivia-Countdown-0.1.1-Windows-x64-Setup.exe` / `5d3355ccbac33697acf19e401cb76c50c6bcdc074d824c3a07ab3263baa45114`
+- Corresponding-source filename and SHA-256: `Trivia-Countdown-FFmpeg-9.0.1-Windows-x64-sources.tar.gz` / `5056e3ce320c242d505ea646518589287fe15735acf5172d4089157c362b51cb`
+- SHA-256 checksum-file filename: `Trivia-Countdown-0.1.1-Windows-x64-SHA256SUMS.txt`
 - Previous installed version (or “none”):
 
 ## Artifact and Source Review

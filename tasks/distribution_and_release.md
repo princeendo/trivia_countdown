@@ -4,6 +4,61 @@ Recorded on 2026-10-18. This roadmap tracks the next release, Homebrew,
 Microsoft Store distribution, and an installation website. It records planned
 work, not the availability or approval of those distribution channels.
 
+## Handoff Snapshot (2026-12-11)
+
+- **Candidate & confirmed order:** App `0.1.1` (eventual tag `v0.1.1`) and
+  Microsoft Store MSIX `1.0.1.0` from commit
+  `5bc6f631cced7302704315ee3687a59e3ac665a1`. Publish the `v0.1.1` GitHub
+  prerelease first so `Trivia-Countdown-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`
+  has a durable public URL, then submit `1.0.1.0` to Partner Center linking to
+  that URL.
+- **Completed:**
+  - Fixed OPC percent-encoded ZIP entry verification in `scripts/windows_msix.py`
+    (`5bc6f63`); full test suite passed (`57` tests, `2` unconfigured skips).
+  - Windows CI [run 48879251003](https://github.com/princeendo/trivia_countdown/actions/runs/48879251003)
+    (MakeAppx `10.0.26100.0`) and macOS CI
+    [run 48879255415](https://github.com/princeendo/trivia_countdown/actions/runs/48879255415)
+    both passed on `5bc6f63`.
+  - Downloaded Windows CI artifacts to `build/verification/ci-windows-48879251003/`
+    and verified SHA-256 checksums + `gh attestation verify` provenance for all
+    5 files:
+    - `Trivia-Countdown-1.0.1.0-Windows-x64.msix`: `35e4940bddec59e2c9c7af65f05e7e92585ea9ddeb2abf8508efcced82df449d`
+    - `Trivia-Countdown-0.1.1-Windows-x64-Setup.exe`: `5d3355ccbac33697acf19e401cb76c50c6bcdc074d824c3a07ab3263baa45114`
+    - `Trivia-Countdown-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`: `5056e3ce320c242d505ea646518589287fe15735acf5172d4089157c362b51cb`
+    - Both `*-SHA256SUMS.txt` files
+  - Installed Windows 11 SDK `10.0.26100.0` on the local Windows 11 Pro machine,
+    test-signed a copy (`build/msix-local-test/Trivia-Countdown-local-test.msix`,
+    SHA-256 `32c6a67f930376b6416831fe2509fdd09012f11c9857c01fd1df0af9c65ed308`)
+    with temporary cert `7CB24C2F6F0F8042E3C051ED5E0E37FBF88E0344`, installed
+    `ColinWhite.TriviaCountdown_1.0.1.0_x64__p8apkydb9kfmt`, passed
+    `scripts/verify_windows_msix.ps1` (`STORE-003` + `WIN-405`), and confirmed
+    normal Start menu launch works.
+  - Ran WACK `10.0.26100.7705` (`build/verification/WACK-1.0.1.0-report.xml`):
+    overall `WARNING` (22/24 `PASS`; Test 88 `Blocked executables` has expected
+    `runFullTrust` Python/Tcl/FFmpeg static-scan findings; Test 92
+    `DPIAwarenessValidation` is a non-blocking `WARNING`).
+- **Local machine test state (clean up after local MSIX testing):**
+  - Installed test package: `ColinWhite.TriviaCountdown_1.0.1.0_x64__p8apkydb9kfmt`
+    (`Get-AppxPackage -Name 'ColinWhite.TriviaCountdown' | Remove-AppxPackage`)
+  - Temporary cert `7CB24C2F6F0F8042E3C051ED5E0E37FBF88E0344` in
+    `Cert:\CurrentUser\My` and `Cert:\LocalMachine\TrustedPeople`, plus
+    `build/msix-local-test/`.
+- **Next steps:**
+  1. Complete interactive GUI checks (sample CSV export, file dialogs, preview,
+     real video playback with/without audio, cancel/overwrite/locked-output,
+     icons/no-console-flash, 100%–200% DPI), human FFmpeg source/license review,
+     and separate live Windows x64 qualification (`BLK-007`) + upgrade/uninstall
+     per [windows_preview_qualification.md](windows_preview_qualification.md)
+     and [windows_store_qualification.md](windows_store_qualification.md).
+  2. Clean up the local test MSIX and temporary certificate.
+  3. Reconcile docs/release notes, push tag `v0.1.1` to generate the draft
+     GitHub prerelease, browser-download & re-verify draft assets, and publish
+     `v0.1.1`.
+  4. Confirm Partner Center identity/account verification, complete the Store
+     listing (including `runFullTrust` explanation for WACK Test 88 and the
+     durable `v0.1.1` FFmpeg source URL), and manually upload the **original
+     unsigned CI MSIX** (`35e4940b...`) for certification.
+
 ## Confirmed Decisions
 
 | ID | Decision | Status |
