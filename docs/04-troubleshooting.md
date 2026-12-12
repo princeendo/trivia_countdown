@@ -21,6 +21,29 @@ That executable installs the app and creates its Start menu shortcut. A raw
 `Trivia Countdown.exe` beside an `_internal` folder is the app launcher.
 See [Windows candidate installation](01-installation.md#windows-preview-candidates).
 
+## Two Trivia Countdown entries in Windows Start
+
+The standalone installer and MSIX can coexist. Both Start entries may have
+the same name. In Windows builds made from this checkout, the window title
+shows **(Standalone)** or **(MSIX)** after launch. The MSIX label applies
+to both locally signed and Store-installed packages.
+
+The original 1.0.1.0 MSIX has no title suffix. If the title is ambiguous,
+open PowerShell and run these read-only commands while the app is open.
+
+```powershell
+Get-StartApps -Name 'Trivia Countdown' | Format-List Name, AppID
+Get-Process -Name 'Trivia Countdown' | Format-List Id, Path
+Get-AppxPackage -Name ColinWhite.TriviaCountdown | Format-List Version, InstallLocation
+```
+
+Compare the running executable path with the package's install location.
+An executable under that folder belongs to the MSIX. The standalone
+installer normally places its executable under
+`%LOCALAPPDATA%\Programs\Trivia Countdown`. If Windows hides the path,
+leave the build identity unconfirmed. Source launches use Python and keep
+the original title.
+
 ## Windows Blocks a Preview Installer
 
 The Windows candidate is unsigned and still under qualification; it is not yet

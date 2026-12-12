@@ -1,6 +1,7 @@
 """Exercise Store payload/source pairing and archive integrity without a Windows SDK."""
 
 import json
+from io import BytesIO
 import os
 from pathlib import Path
 import shutil
@@ -15,7 +16,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 if sys.version_info >= (3, 11):
-    from scripts.windows_msix import SOURCE_NAME, SAMPLE, sha256, stage, verify, versions
+    from scripts.windows_msix import SOURCE_NAME, SAMPLE, sha256, stage, verify, verify_source, versions
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -70,6 +71,35 @@ class WindowsMsixTests(unittest.TestCase):
             for name, content in (extra or {}).items():
                 archive.writestr(name, content)
         return package
+
+    def test_store_source_uses_package_hash_and_versioned_name(self):
+        package = self.package()
+        app, version = versions(self.root)
+        original = self.root / "dist" / SOURCE_NAME
+        name = SOURCE_NAME.replace("Countdown-", f"Countdown-Store-{version}-")
+        checksum = self.root / f"Store-{version}-SHA256SUMS.txt"
+        checksum.write_text(f"{sha256(original)}  {name}\n", encoding="ascii")
+        source = self.root / name
+        shutil.copyfile(original, source)
+        with patch("scripts.windows_msix.urlopen") as download:
+            self.assertEqual(verify_source(package, self.root)["scope"], "local")
+            download.assert_not_called()
+        with patch("scripts.windows_msix.urlopen", side_effect=[
+            BytesIO(checksum.read_bytes()), BytesIO(source.read_bytes())
+        ]) as download:
+            report = verify_source(package)
+            self.assertEqual(report["scope"], "public")
+            base = f"https://github.com/princeendo/trivia_countdown/releases/download/v{app}/"
+            self.assertEqual(report["source"], base + name)
+            self.assertEqual([call.args[0] for call in download.call_args_list],
+                             [base + checksum.name, base + name])
+        source.write_bytes(b"damaged")
+        with self.assertRaisesRegex(ValueError, "differs from"):
+            verify_source(package, self.root)
+        for digest, filename in [(sha256(source), name), (sha256(original), SOURCE_NAME)]:
+            checksum.write_text(f"{digest}  {filename}\n", encoding="ascii")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                verify_source(package, self.root)
 
     def test_stage_and_archive_pair_the_exact_binaries_sources_and_store_identity(self):
         for opc_encode in (False, True):

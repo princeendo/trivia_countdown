@@ -11,7 +11,8 @@ import shutil
 import tomllib
 from urllib.parse import unquote
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile
+from urllib.request import urlopen
+from zipfile import BadZipFile, ZipFile
 
 from PIL import Image, ImageOps
 
@@ -168,6 +169,42 @@ def verify(root: Path, package: Path) -> dict:
     return report
 
 
+def verify_source(package: Path, directory: Path | None = None) -> dict[str, str]:
+    """Check Store release bytes against the retained MSIX, independently of the checkout."""
+    with ZipFile(package) as archive:
+        metadata = json.loads(archive.read("StoreBuild.json"))
+    app = metadata["app_version"]
+    version = metadata["package_version"]
+    expected = metadata["source_sha256"]
+    original = metadata["source_archive"]
+    if (metadata["store_id"] != STORE_ID or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){2}", app)
+            or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){3}", version)
+            or not re.fullmatch(r"Trivia-Countdown-FFmpeg-[0-9.]+-Windows-x64-sources\.tar\.gz", original)
+            or not re.fullmatch(r"[a-f0-9]{64}", expected)):
+        raise ValueError("Invalid Store source metadata in StoreBuild.json")
+    name = original.replace("Trivia-Countdown-", f"Trivia-Countdown-Store-{version}-", 1)
+    checksum = f"Store-{version}-SHA256SUMS.txt"
+    base = f"https://github.com/princeendo/trivia_countdown/releases/download/v{app}/"
+
+    def asset(filename):
+        if directory is not None:
+            return (directory / filename).open("rb")
+        try:
+            return urlopen(base + filename, timeout=60)
+        except OSError as exc:
+            raise OSError(f"Cannot download {base + filename} anonymously: {exc}") from exc
+
+    with asset(checksum) as stream:
+        if stream.read(4097).decode("ascii").splitlines() != [f"{expected}  {name}"]:
+            raise ValueError(f"{checksum} does not match the MSIX source hash and Store filename")
+    with asset(name) as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError(f"{name} differs from the source hash in the MSIX")
+    return {"status": "passed", "scope": "local" if directory is not None else "public",
+            "source": str(directory / name) if directory is not None else base + name,
+            "sha256": expected}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -176,6 +213,9 @@ def main() -> None:
     staging.add_argument("--application-directory", type=Path, default=ROOT / "dist/Trivia Countdown")
     verification = commands.add_parser("verify")
     verification.add_argument("--package", type=Path, required=True)
+    source = commands.add_parser("verify-source", help="Check Store source assets against an original MSIX")
+    source.add_argument("--package", type=Path, required=True)
+    source.add_argument("--directory", type=Path, help="Check local files instead of anonymous GitHub downloads")
     args = parser.parse_args()
     try:
         if args.command == "versions":
@@ -183,9 +223,11 @@ def main() -> None:
             print(json.dumps({"app": app, "package": package}))
         elif args.command == "stage":
             print(stage(ROOT, args.application_directory))
+        elif args.command == "verify-source":
+            print(json.dumps(verify_source(args.package, args.directory), indent=2))
         else:
             print(json.dumps(verify(ROOT, args.package), indent=2))
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, BadZipFile) as exc:
         parser.exit(1, f"error: {exc}\n")
 
 
