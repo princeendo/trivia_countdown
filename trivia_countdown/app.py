@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 import math
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 from .lib.cancellation import CancellationToken
 from .lib.models import RenderTimings, TriviaQuestion, VideoDimensions
@@ -116,6 +117,76 @@ def validate_options(options: RenderOptions) -> None:
 def load_questions(trivia_file: Path, options: RenderOptions) -> list[TriviaQuestion]:
     validate_options(options)
     return order_questions(load_trivia(trivia_file), randomize=options.randomize, seed=options.seed)
+
+
+PRESET_FIELDS = (
+    "randomize",
+    "seed",
+    "max_questions",
+    "question_duration",
+    "answer_duration",
+    "answer_flash_duration",
+    "answer_flash_interval",
+    "start_delay",
+    "end_early",
+    "fade_in_time",
+    "fade_out_time",
+    "mid_question_fade",
+)
+
+
+def render_options_to_dict(options: RenderOptions) -> dict[str, Any]:
+    """Serialize portable RenderOptions fields (excluding machine-specific paths)."""
+    validate_options(options)
+    return {field: getattr(options, field) for field in PRESET_FIELDS}
+
+
+def render_options_from_dict(data: dict[str, Any]) -> RenderOptions:
+    """Parse and validate portable RenderOptions fields from a preset mapping."""
+    if not isinstance(data, dict):
+        raise ValueError("Preset file must contain a JSON object")
+    unknown = sorted(set(data) - set(PRESET_FIELDS))
+    if unknown:
+        raise ValueError(f"Preset contains unrecognized option(s): {', '.join(unknown)}")
+
+    defaults = RenderOptions()
+    kwargs: dict[str, Any] = {field: getattr(defaults, field) for field in PRESET_FIELDS}
+    for key, value in data.items():
+        if key == "randomize":
+            if not isinstance(value, bool):
+                raise ValueError("Preset 'randomize' must be true or false")
+            kwargs[key] = value
+        elif key in ("seed", "max_questions"):
+            if value is None:
+                kwargs[key] = None
+            elif isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(f"Preset '{key}' must be an integer or null")
+            else:
+                kwargs[key] = value
+        else:
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(f"Preset '{key}' must be a number")
+            kwargs[key] = float(value)
+
+    options = RenderOptions(**kwargs)
+    validate_options(options)
+    return options
+
+
+def save_preset(path: Path, options: RenderOptions) -> None:
+    """Write validated portable RenderOptions to a JSON preset file."""
+    payload = render_options_to_dict(options)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def load_preset(path: Path) -> RenderOptions:
+    """Load and validate a JSON preset file into RenderOptions."""
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid preset JSON: {exc.msg}") from exc
+    return render_options_from_dict(raw)
 
 
 def prepare_render(request: RenderRequest) -> PreparedRender:

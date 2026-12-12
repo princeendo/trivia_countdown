@@ -19,6 +19,9 @@
 - Add `--max-questions` (CLI) and **Max questions (optional)** (GUI **Advanced**
   tab) to cap how many questions are rendered even when the video has room for
   more.
+- Add portable JSON settings presets: **Save Preset...** and **Load Preset...**
+  on the GUI **Advanced** tab, and `--preset PATH` on the command line (with
+  explicit CLI flags overriding preset values).
 
 ## 0.1.1 — Unreleased candidate
 

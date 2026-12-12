@@ -12,6 +12,7 @@ from .app import (
     RenderOptions,
     RenderRequest,
     default_output_path,
+    load_preset,
     prepare_render,
     run_render,
 )
@@ -30,8 +31,14 @@ def parse_args() -> argparse.Namespace:
         help="Output MP4 path. Defaults to <input_stem>_trivia_countdown.mp4 next to the input video.",
     )
     parser.add_argument(
+        "--preset",
+        type=Path,
+        help="Load timing and question-order settings from a JSON preset file. Explicit CLI flags override preset values.",
+    )
+    parser.add_argument(
         "--random",
         action="store_true",
+        default=None,
         dest="randomize",
         help="Randomize the order of questions.",
     )
@@ -44,19 +51,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--duration",
         type=positive_float,
-        default=10.0,
+        default=None,
         help="Seconds to show each question before revealing the answer. Accepts decimals. Default: 10.",
     )
     parser.add_argument(
         "--answer-duration",
         type=positive_float,
-        default=2.5,
+        default=None,
         help="Approximate seconds to highlight the correct answer. Accepts decimals. Default: 2.5.",
     )
     parser.add_argument(
         "--answer-flash-duration",
         type=nonnegative_float,
-        default=1.5,
+        default=None,
         help=(
             "Seconds for the answer to alternate between normal and highlighted before staying solid. "
             "Accepts decimals. Use 0 to disable blinking. Default: 1.5."
@@ -65,7 +72,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--answer-flash-interval",
         type=nonnegative_float,
-        default=0.2,
+        default=None,
         help=(
             "Seconds between answer flash state changes. Accepts decimals. "
             "Use 0 to disable blinking. Default: 0.2."
@@ -74,31 +81,31 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--start-delay",
         type=nonnegative_float,
-        default=10.0,
+        default=None,
         help="Seconds to wait before showing the first trivia overlay. Accepts decimals. Default: 10.",
     )
     parser.add_argument(
         "--end-early",
         type=nonnegative_float,
-        default=15.0,
+        default=None,
         help="Seconds before video end when trivia overlays must finish. Accepts decimals. Default: 15.",
     )
     parser.add_argument(
         "--fade-in-time",
         type=nonnegative_float,
-        default=0.5,
+        default=None,
         help="Seconds for the first trivia overlay to fade in. Accepts decimals. Use 0 to disable. Default: 0.5.",
     )
     parser.add_argument(
         "--fade-out-time",
         type=nonnegative_float,
-        default=0.5,
+        default=None,
         help="Seconds for the last trivia overlay to fade out. Accepts decimals. Use 0 to disable. Default: 0.5.",
     )
     parser.add_argument(
         "--mid-question-fade",
         type=nonnegative_float,
-        default=0.3,
+        default=None,
         help="Seconds to crossfade between questions. Accepts decimals. Use 0 to disable. Default: 0.3.",
     )
     parser.add_argument(
@@ -154,19 +161,30 @@ def main() -> int:
     args = parse_args()
     output = args.output or default_output_path(args.video_file)
     progress_reporter = ProgressReporter(enabled=not args.no_progress)
+
+    try:
+        base = load_preset(args.preset) if args.preset else RenderOptions()
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
     options = RenderOptions(
-        randomize=args.randomize,
-        seed=args.seed,
-        max_questions=args.max_questions,
-        question_duration=args.duration,
-        answer_duration=args.answer_duration,
-        answer_flash_duration=args.answer_flash_duration,
-        answer_flash_interval=args.answer_flash_interval,
-        start_delay=args.start_delay,
-        end_early=args.end_early,
-        fade_in_time=args.fade_in_time,
-        fade_out_time=args.fade_out_time,
-        mid_question_fade=args.mid_question_fade,
+        randomize=base.randomize if args.randomize is None else args.randomize,
+        seed=base.seed if args.seed is None else args.seed,
+        max_questions=base.max_questions if args.max_questions is None else args.max_questions,
+        question_duration=base.question_duration if args.duration is None else args.duration,
+        answer_duration=base.answer_duration if args.answer_duration is None else args.answer_duration,
+        answer_flash_duration=(
+            base.answer_flash_duration if args.answer_flash_duration is None else args.answer_flash_duration
+        ),
+        answer_flash_interval=(
+            base.answer_flash_interval if args.answer_flash_interval is None else args.answer_flash_interval
+        ),
+        start_delay=base.start_delay if args.start_delay is None else args.start_delay,
+        end_early=base.end_early if args.end_early is None else args.end_early,
+        fade_in_time=base.fade_in_time if args.fade_in_time is None else args.fade_in_time,
+        fade_out_time=base.fade_out_time if args.fade_out_time is None else args.fade_out_time,
+        mid_question_fade=base.mid_question_fade if args.mid_question_fade is None else args.mid_question_fade,
         overlay_dir=args.overlay_dir,
     )
 
@@ -185,24 +203,26 @@ def main() -> int:
     print(f"Video duration: {prepared.video.duration:.1f}s")
     print(f"Video FPS: {prepared.video.fps:.3f}")
     print(f"Output video: {output}")
-    print(f"Question duration: {format_seconds(args.duration)}")
-    print(f"Answer highlight duration: approximately {format_seconds(args.answer_duration)}")
-    print(f"Answer flash duration: {format_seconds(args.answer_flash_duration)}")
-    print(f"Answer flash interval: {format_seconds(args.answer_flash_interval)}")
-    print(f"Start delay: {format_seconds(args.start_delay)}")
-    print(f"End early: {format_seconds(args.end_early)}")
-    print(f"Fade in time: {format_seconds(args.fade_in_time)}")
-    print(f"Fade out time: {format_seconds(args.fade_out_time)}")
-    print(f"Mid-question fade: {format_seconds(args.mid_question_fade)}")
-    if args.randomize:
-        seed_note = f" with seed {args.seed}" if args.seed is not None else ""
+    if args.preset:
+        print(f"Preset file: {args.preset}")
+    print(f"Question duration: {format_seconds(options.question_duration)}")
+    print(f"Answer highlight duration: approximately {format_seconds(options.answer_duration)}")
+    print(f"Answer flash duration: {format_seconds(options.answer_flash_duration)}")
+    print(f"Answer flash interval: {format_seconds(options.answer_flash_interval)}")
+    print(f"Start delay: {format_seconds(options.start_delay)}")
+    print(f"End early: {format_seconds(options.end_early)}")
+    print(f"Fade in time: {format_seconds(options.fade_in_time)}")
+    print(f"Fade out time: {format_seconds(options.fade_out_time)}")
+    print(f"Mid-question fade: {format_seconds(options.mid_question_fade)}")
+    if options.randomize:
+        seed_note = f" with seed {options.seed}" if options.seed is not None else ""
         print(f"Question order: randomized{seed_note}")
     else:
         print("Question order: CSV order")
-    if args.max_questions is not None:
-        print(f"Max questions limit: {args.max_questions}")
+    if options.max_questions is not None:
+        print(f"Max questions limit: {options.max_questions}")
     if len(prepared.questions) < prepared.validated_question_count:
-        reason = "max questions limit and video length" if args.max_questions is not None else "video length"
+        reason = "max questions limit and video length" if options.max_questions is not None else "video length"
         print(
             f"Using {len(prepared.questions)} of {prepared.validated_question_count} question(s) based on {reason}."
         )

@@ -22,9 +22,11 @@ from .app import (
     RenderOptions,
     RenderRequest,
     default_output_path,
+    load_preset,
     load_questions,
     prepare_render,
     run_render,
+    save_preset,
 )
 from .lib.cancellation import CancellationToken, RenderCancelled
 from .lib.models import TriviaQuestion
@@ -496,9 +498,11 @@ class TriviaCountdownApp(ttk.Frame):
         )
         for row, (name, label) in enumerate(effect_fields):
             self._option_row(effects, row, name, label)
-        ttk.Button(self.advanced_tab, text="Reset Defaults", command=self._reset_defaults).grid(
-            row=2, column=0, sticky="w", pady=(8, 0)
-        )
+        advanced_actions = ttk.Frame(self.advanced_tab)
+        advanced_actions.grid(row=2, column=0, columnspan=2, sticky="w", pady=(8, 0))
+        ttk.Button(advanced_actions, text="Reset Defaults", command=self._reset_defaults).pack(side="left")
+        ttk.Button(advanced_actions, text="Load Preset...", command=self._load_preset).pack(side="left", padx=(8, 0))
+        ttk.Button(advanced_actions, text="Save Preset...", command=self._save_preset).pack(side="left", padx=(8, 0))
 
     def _option_row(self, parent: ttk.LabelFrame, row: int, name: str, label: str) -> None:
         ttk.Label(parent, text=label).grid(row=row, column=0, sticky="w", pady=4)
@@ -753,16 +757,56 @@ class TriviaCountdownApp(ttk.Frame):
         self.question_status.set(f"Preview updated to show question {index + 1}.")
         self._start_preview()
 
+    def _apply_options(self, options: RenderOptions) -> None:
+        self.randomize.set(options.randomize)
+        self.seed.set("" if options.seed is None else str(options.seed))
+        self.max_questions.set("" if options.max_questions is None else str(options.max_questions))
+        for name, variable in self.option_values.items():
+            value = getattr(options, name)
+            variable.set("" if value is None else str(value))
+
+    def _save_preset(self) -> None:
+        try:
+            options = self._render_options()
+        except ValueError as exc:
+            messagebox.showerror("Cannot save preset", str(exc), parent=self.root)
+            return
+        path = filedialog.asksaveasfilename(
+            title="Save settings preset",
+            initialfile="trivia_preset.json",
+            defaultextension=".json",
+            filetypes=(("JSON preset", "*.json"), ("All files", "*")),
+        )
+        if not path:
+            return
+        try:
+            save_preset(Path(path), options)
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("Could not save preset", str(exc), parent=self.root)
+            return
+        self.status_text.set(f"Saved preset: {Path(path).name}")
+
+    def _load_preset(self) -> None:
+        path = filedialog.askopenfilename(
+            title="Load settings preset",
+            filetypes=(("JSON preset", "*.json"), ("All files", "*")),
+        )
+        if not path:
+            return
+        try:
+            options = load_preset(Path(path))
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("Could not load preset", str(exc), parent=self.root)
+            return
+        self._apply_options(options)
+        self.status_text.set(f"Loaded preset: {Path(path).name}")
+        self._questions_changed()
+
     def _reset_defaults(self) -> None:
         defaults = RenderOptions()
-        self.randomize.set(defaults.randomize)
         self.keep_overlays.set(False)
-        self.seed.set("")
-        self.max_questions.set("")
         self.overlay_directory.set("")
-        for name, variable in self.option_values.items():
-            value = getattr(defaults, name)
-            variable.set("" if value is None else str(value))
+        self._apply_options(defaults)
         self._update_overlay_directory_state()
         self._questions_changed()
 

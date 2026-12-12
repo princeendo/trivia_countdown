@@ -22,7 +22,7 @@ location and loads that copy into Questions. Save inputs, outputs, and retained
 overlays in your own writable folders, not the protected MSIX installation
 directory. The MSIX candidate is [not yet a Store download](01-installation.md#microsoft-store-msix-candidates).
 
-The **Advanced** tab groups settings into Question Order, Overlay Output, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings are reset to their defaults when the app is reopened. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
+The **Advanced** tab groups settings into Question Order, Overlay Output, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings reset to their defaults when the app is reopened, or you can use **Save Preset...** and **Load Preset...** to reuse portable JSON timing and question-order presets across sessions and machines. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
 
 The **Questions** tab is a read-only table showing at most 25 rows at a time. Use the **Filter** field above the table to search questions and answer choices case-insensitively (select **Clear** to reset) and **Previous** / **Next** to browse pages; the footer shows the visible range, matching/total question count, and current page. Only the current page has table widgets, keeping native widget usage bounded for large collections. Correct answer cells are highlighted, selected rows turn light green, and selecting a row updates the Main preview using its question number across the full collection. Changing pages keeps the current preview and restores the selection highlight when you return. Loading another CSV or changing question order clears the filter and returns to page 1. Only the first rows that fit the video's capacity are used in the final render; filtering and pagination do not limit the render. Use the mouse wheel while hovering over the table to scroll the current page.
 
@@ -127,6 +127,7 @@ uv run python make_trivia_countdown.py VIDEO_FILE TRIVIA_FILE [OPTIONS]
 | Option | Default | Description |
 | --- | --- | --- |
 | `--output PATH` | `<video-name>_trivia_countdown.mp4` | Set the output MP4 path. Parent folders are created automatically. |
+| `--preset PATH` | None | Load portable timing and question-order settings from a JSON preset file. Any explicit CLI flags override values from the preset. |
 | `--random` | Off | Randomize question order before fitting questions to the video. |
 | `--seed INTEGER` | None | Make `--random` produce the same order in later runs. Has no effect without `--random`. |
 | `--max-questions INTEGER` | None | Cap the number of questions rendered, even if the video has room for more. Also available under **Question Order** on the GUI **Advanced** tab. |

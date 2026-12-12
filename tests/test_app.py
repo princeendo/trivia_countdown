@@ -641,6 +641,95 @@ class VideoIntegrationTests(unittest.TestCase):
             self.assertEqual(prepared.validated_question_count, 2)
             self.assertEqual(len(prepared.questions), 1)
 
+    def test_preset_round_trip_validation_and_cli_override(self) -> None:
+        from trivia_countdown import cli
+        from trivia_countdown.app import PreparedRender, VideoInfo, load_preset, save_preset
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            preset_path = root / "sunday.json"
+            original = RenderOptions(
+                randomize=True,
+                seed=42,
+                max_questions=12,
+                question_duration=12.5,
+                answer_duration=3.0,
+                answer_flash_duration=1.0,
+                answer_flash_interval=0.25,
+                start_delay=15.0,
+                end_early=20.0,
+                fade_in_time=0.4,
+                fade_out_time=0.6,
+                mid_question_fade=0.2,
+                overlay_dir=root / "ignored_local_overlays",
+            )
+            save_preset(preset_path, original)
+            loaded = load_preset(preset_path)
+            self.assertEqual(loaded.randomize, True)
+            self.assertEqual(loaded.seed, 42)
+            self.assertEqual(loaded.max_questions, 12)
+            self.assertEqual(loaded.question_duration, 12.5)
+            self.assertEqual(loaded.start_delay, 15.0)
+            self.assertIsNone(loaded.overlay_dir)
+
+            # Reject unknown keys and invalid JSON
+            bad_key = root / "bad_key.json"
+            bad_key.write_text('{"unknown_setting": 5}\n', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_preset(bad_key)
+
+            # CLI --preset applies preset values while explicit flags override them
+            video = root / "countdown.mp4"
+            csv_file = root / "trivia.csv"
+            output = root / "out.mp4"
+            video.write_bytes(b"fake")
+            csv_file.write_text(CSV_CONTENT, encoding="utf-8")
+
+            captured_requests: list[RenderRequest] = []
+
+            def fake_prepare(req: RenderRequest) -> PreparedRender:
+                captured_requests.append(req)
+                return PreparedRender(
+                    request=req,
+                    video=VideoInfo(dimensions=VideoDimensions(1920, 1080), duration=300.0, fps=30.0),
+                    questions=tuple(load_questions(csv_file, req.options)),
+                    validated_question_count=2,
+                    warnings=(),
+                )
+
+            stdout = io.StringIO()
+            with (
+                patch(
+                    "sys.argv",
+                    [
+                        "make_trivia_countdown.py",
+                        str(video),
+                        str(csv_file),
+                        "--output",
+                        str(output),
+                        "--preset",
+                        str(preset_path),
+                        "--duration",
+                        "8.5",
+                        "--dry-run",
+                    ],
+                ),
+                patch("trivia_countdown.cli.prepare_render", side_effect=fake_prepare),
+                patch("trivia_countdown.cli.run_render") as mock_render,
+                patch("sys.stdout", stdout),
+            ):
+                exit_code = cli.main()
+
+            self.assertEqual(exit_code, 0)
+            mock_render.assert_not_called()
+            self.assertEqual(len(captured_requests), 1)
+            applied = captured_requests[0].options
+            self.assertTrue(applied.randomize)
+            self.assertEqual(applied.seed, 42)
+            self.assertEqual(applied.max_questions, 12)
+            self.assertEqual(applied.question_duration, 8.5)
+            self.assertEqual(applied.start_delay, 15.0)
+
 
 if __name__ == "__main__":
     unittest.main()

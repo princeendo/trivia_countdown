@@ -187,6 +187,36 @@ class QuestionBrowserTests(unittest.TestCase):
             self.assertIsNone(app._render_options().max_questions)
             self.assertNotIn("--max-questions", app._build_cli_command())
 
+    def test_gui_preset_save_and_load_round_trip(self):
+        from tempfile import TemporaryDirectory
+
+        app = TriviaCountdownApp(self.root)
+        with TemporaryDirectory() as tmp, patch.object(app, "_questions_changed"):
+            preset_file = Path(tmp) / "custom.json"
+            app.randomize.set(True)
+            app.seed.set("7")
+            app.max_questions.set("15")
+            app.option_values["question_duration"].set("14.0")
+            app.option_values["start_delay"].set("12.0")
+
+            with patch("trivia_countdown.gui.filedialog.asksaveasfilename", return_value=str(preset_file)):
+                app._save_preset()
+            self.assertTrue(preset_file.is_file())
+
+            app._reset_defaults()
+            self.assertFalse(app.randomize.get())
+            self.assertEqual(app.seed.get(), "")
+            self.assertEqual(app.max_questions.get(), "")
+            self.assertEqual(app.option_values["question_duration"].get(), "10.0")
+
+            with patch("trivia_countdown.gui.filedialog.askopenfilename", return_value=str(preset_file)):
+                app._load_preset()
+            self.assertTrue(app.randomize.get())
+            self.assertEqual(app.seed.get(), "7")
+            self.assertEqual(app.max_questions.get(), "15")
+            self.assertEqual(app.option_values["question_duration"].get(), "14.0")
+            self.assertEqual(app.option_values["start_delay"].get(), "12.0")
+
     @unittest.skipUnless(os.name == "nt", "Windows path display")
     def test_windows_network_paths_keep_their_network_prefix(self):
         app = TriviaCountdownApp(self.root)
