@@ -35,6 +35,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           uv sync --frozen
           uv run python -m compileall -q make_trivia_countdown.py make_trivia_countdown_gui.py trivia_countdown
+          uv run python scripts/verify_release.py check-repo
           uv run python -m unittest discover -s tests
           uv run python make_trivia_countdown.py --help
 
@@ -43,8 +44,7 @@ jobs:
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $version = uv run --frozen python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
-          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME does not match project version $version." }
+          uv run --frozen python scripts/verify_release.py check-repo --tag "$env:GITHUB_REF_NAME"
 
       - name: Install Inno Setup 7.1.0
         shell: pwsh
@@ -70,10 +70,7 @@ jobs:
           uv run python -m unittest discover -s tests -v
           $checksumFile = Get-ChildItem -LiteralPath dist -Filter "Trivia-Countdown-*-Windows-x64-SHA256SUMS.txt"
           if ($null -eq $checksumFile) { throw "Windows checksum file was not created." }
-          Get-Content -LiteralPath $checksumFile.FullName | ForEach-Object {
-            $hash, $name = $_ -split " \*", 2
-            if ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path dist $name)).Hash.ToLowerInvariant() -ne $hash) { throw "Checksum verification failed for $name." }
-          }
+          uv run python scripts/verify_release.py verify-artifacts dist --report build/verification/release-artifacts-windows.json
 
       - name: Upload package verification reports
         if: always()

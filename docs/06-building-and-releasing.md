@@ -141,6 +141,21 @@ The verifier removes Python and FFmpeg from the child process's `PATH`, clears `
 
 Internally, `TRIVIA_COUNTDOWN_SMOKE_TEST=render` selects these checks and requires an absolute `TRIVIA_COUNTDOWN_SMOKE_REPORT` path whose parent directory exists. The existing `TRIVIA_COUNTDOWN_SMOKE_TEST=1` startup-only mode remains available and unchanged. Neither mode replaces manual confirmation of child-console behavior, installed icons and shortcuts, DPI layout, cancellation, or installer qualification.
 
+### Test per-monitor DPI awareness
+
+After the normal Windows build has prepared the icon, licenses and media
+tools, build a separate experimental executable from the repository root.
+
+```powershell
+uv run --frozen python -m PyInstaller --workpath build/dpi-test/work --distpath build/dpi-test/dist packaging/TriviaCountdownWindows.spec -- --test-per-monitor-dpi
+```
+
+Launch `build/dpi-test/dist/Trivia Countdown/Trivia Countdown.exe` and check
+the tabs, file dialogs, preview and progress controls at 100%, 125%, 150%
+and 200%. Move the open window between monitors with different scales.
+The flag adds PerMonitorV2 only to this test build. Keep it out of release
+artifacts pending live checks and a new WACK run.
+
 ### Verify the Windows path matrix
 
 Before qualifying the source render path, run the WIN-302 verifier from a Windows PowerShell session in the repository root. Supply a writable UNC share and a writable local directory on a system with Windows long paths enabled:
@@ -298,6 +313,30 @@ later builds change. A private workflow artifact or GitHub's automatic source
 ZIP is insufficient for Store users. Record public source URL/hash alongside
 each package version and provide source/license access in the listing materials.
 
+For Store package `1.0.1.0`, retain the CI archive byte-for-byte as
+`Trivia-Countdown-Store-1.0.1.0-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`
+with `Store-1.0.1.0-SHA256SUMS.txt`. The version-specific name protects this
+copy when tag builds refresh the installer archive in the draft. Compare its
+digest to the original MSIX checksum manifest and verify provenance against
+the original CI filename. After publication, test the download without signing
+in and record the URL in the [Store checklist](../tasks/windows_store_qualification.md).
+
+Use the retained original unsigned MSIX from the verified CI run as the
+reference. Before publication, check a directory containing both downloaded
+draft assets. After the GitHub release is public, omit `--directory` to
+download both assets anonymously and hash the archive without saving a copy.
+
+```powershell
+$msix = 'build/verification/ci-windows-48879251003/trivia-countdown-windows-store-x64/Trivia-Countdown-1.0.1.0-Windows-x64.msix'
+uv run --frozen python scripts/windows_msix.py verify-source --package $msix --directory build/verification/draft-store-v0.1.1
+uv run --frozen python scripts/windows_msix.py verify-source --package $msix
+```
+
+Only a passing `public` result confirms anonymous access. A private draft
+can return HTTP 404. Retain the public result with the release evidence.
+The check uses the package's embedded versions and source hash. It assumes
+the original MSIX has already passed provenance verification.
+
 In Partner Center, use existing **Submission 1**, complete pricing/availability,
 properties (explain `runFullTrust` for the Python desktop GUI and bundled FFmpeg
 subprocesses), age ratings, Store listings/screenshots, and privacy/support URLs.
@@ -307,6 +346,42 @@ distributed MSIX after certification; a public signing certificate is not
 required for this Store route. Upload validation and certification are separate
 results. The first submission remains manual; existing CLI automation checks
 are read-only, and automated updates follow first publication.
+
+## Automated Release Verification
+
+Use `scripts/verify_release.py` to run repeatable repository and artifact checks locally or in CI:
+
+```sh
+uv run python scripts/verify_release.py check-repo
+uv run python scripts/verify_release.py check-repo --tag v0.1.1
+```
+
+`check-repo` verifies that `pyproject.toml`, `[tool.trivia-countdown.windows-store]`, `uv.lock`, and `CHANGELOG.md` agree on the current version, checks all local Markdown links across `README.md`, `docs/`, `tasks/`, and `sample_objects/`, and validates that the static website in `site/` builds with no unresolved relative paths or `releases/latest` links.
+
+To verify a downloaded CI artifact folder or draft release directory (checksums, GPL corresponding FFmpeg source archive pairing, and optional GitHub build provenance attestations):
+
+```sh
+uv run python scripts/verify_release.py verify-artifacts dist --report build/verification/release-artifacts.json
+uv run python scripts/verify_release.py verify-artifacts build/verification/ci-windows --attestations
+```
+
+`verify-artifacts` parses both macOS (`SHA256SUMS`) and Windows (`*-SHA256SUMS.txt`) checksum manifests, rejects unsafe paths, verifies SHA-256 hashes, and fails if any `.dmg`, `.exe`, or `.msix` binary is present without a verified `*-sources.tar.gz` corresponding-source archive.
+
+## Product Website (GitHub Pages)
+
+The static product website lives under `site/` so it does not conflict with the Markdown documentation in `docs/`. To avoid duplicating large media assets and sample CSVs in Git, `scripts/build_site.py` assembles `site/` together with the repository's shared assets (`assets/app_icon.png`, `assets/trivia-demo.gif`) and sample CSV downloads into `build/site/` (ignored by Git) and validates all relative paths.
+
+Build and preview the site locally:
+
+```sh
+uv run python scripts/build_site.py --serve
+```
+
+Open `http://127.0.0.1:8000/` in a browser to inspect the page, interactive preview, installation tabs, and sample CSV downloads. All asset and download paths are relative (`./...`), so the built output works identically at both `/` locally and the GitHub Pages project base path (`/trivia_countdown/`).
+
+Channel availability and exact versioned links are tracked in `site/releases.json` (mirrored in the static fallback HTML in `site/index.html`). Do not use GitHub's `releases/latest` URL for prereleases, and keep unpublished channels clearly marked until their release or Store qualification is complete.
+
+`.github/workflows/pages.yml` builds, tests (`tests/test_site.py`), and deploys `build/site/` to GitHub Pages when changes to the website land on `master` or when triggered manually via **Actions > Deploy GitHub Pages site**. Ensure repository **Settings > Pages > Source** is set to **GitHub Actions** before the first deployment.
 
 ## Future Signed Releases
 
