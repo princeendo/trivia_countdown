@@ -2,6 +2,23 @@
 
 Trivia Countdown reads questions from a CSV file. Mac app users choose this file on the **Main** tab; source users can pass it to the GUI or command line. You can create the file in a spreadsheet application or edit it as plain text.
 
+## Check a CSV from source
+
+From the project folder, replace the sample path with your own CSV path.
+
+```sh
+uv run python -m trivia_countdown.check_csv sample_objects/sample_of_5_trivia_questions.csv
+uv run python -m trivia_countdown.check_csv sample_objects/sample_of_5_trivia_questions.csv --summary
+```
+
+The checker uses the same parser as the renderer. It prints the question count
+on success or reports the first input error on standard error and exits with
+status 1. Pass `--summary` to also report minimum video length at default
+timing, answer-position balance, duplicate prompts, and maximum character
+lengths, or `--json` for machine-readable output. It does not open a video, run
+FFmpeg, or check whether text fits on screen. Use the GUI preview to check the
+layout.
+
 ## Required Columns
 
 The first row must contain these column names exactly:

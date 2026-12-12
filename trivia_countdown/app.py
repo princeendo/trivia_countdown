@@ -24,6 +24,7 @@ from .lib.video import (
 class RenderOptions:
     randomize: bool = False
     seed: Optional[int] = None
+    max_questions: Optional[int] = None
     question_duration: float = 10.0
     answer_duration: float = 2.5
     answer_flash_duration: float = 1.5
@@ -107,6 +108,9 @@ def validate_options(options: RenderOptions) -> None:
         raise ValueError("Answer flash duration cannot exceed answer duration")
     if options.mid_question_fade > options.answer_duration:
         raise ValueError("Mid-question fade cannot exceed answer duration")
+    if options.max_questions is not None:
+        if isinstance(options.max_questions, bool) or not isinstance(options.max_questions, int) or options.max_questions <= 0:
+            raise ValueError("Max questions must be a positive integer")
 
 
 def load_questions(trivia_file: Path, options: RenderOptions) -> list[TriviaQuestion]:
@@ -137,6 +141,8 @@ def prepare_render(request: RenderRequest) -> PreparedRender:
     )
     if max_questions <= 0:
         raise ValueError("Input video is too short to show even one full trivia question")
+    if request.options.max_questions is not None:
+        max_questions = min(max_questions, request.options.max_questions)
 
     warnings: list[str] = []
     if request.options.question_duration < 1.0:

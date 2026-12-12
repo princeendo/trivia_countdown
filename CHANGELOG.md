@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased (0.2.0 preparation)
+
+- Add a static GitHub Pages product website under `site/` with local build and
+  preview (`scripts/build_site.py`), interactive overlay preview, sample CSV
+  downloads, and deployment workflow (`.github/workflows/pages.yml`).
+- Add automated repository and release-artifact verification
+  (`scripts/verify_release.py`) and integrate it into CI workflows.
+- Add `--dry-run` to `make_trivia_countdown.py` to validate inputs and inspect
+  video capacity without rendering.
+- Add standalone CSV validation (`python -m trivia_countdown.check_csv`) with
+  optional `--summary` and `--json` diagnostics.
+- Add live search filtering to the paginated GUI **Questions** tab while keeping
+  native widget usage bounded to 25 rows per page.
+- Show live video question-capacity feedback (including overflow warnings when
+  previewing a question beyond the video length) directly in the GUI **Main**
+  tab preview caption.
+- Add `--max-questions` (CLI) and **Max questions (optional)** (GUI **Advanced**
+  tab) to cap how many questions are rendered even when the video has room for
+  more.
+
 ## 0.1.1 — Unreleased candidate
 
 - Add Windows x64 desktop packaging with bundled source-built FFmpeg/ffprobe,

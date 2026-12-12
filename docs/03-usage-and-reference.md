@@ -6,11 +6,15 @@ If you are using the Mac app, start with [Installation](01-installation.md) and 
 
 ## Create a Video
 
+On Windows, the source GUI adjusts its minimum window size at startup to
+fit the tabs at the current text scale, up to Tk's maximum window size.
+When the layout exceeds the available space, some controls may still be clipped.
+
 ### Desktop interface
 
 Open **Trivia Countdown** from the Applications folder. If this is the first launch of the ad-hoc-signed preview, complete the [Mac app installation steps](01-installation.md#install-the-mac-app) first.
 
-On the **Main** tab, choose a source video and trivia CSV. The output path initially defaults to `<source-name>_trivia_countdown.mp4` beside the source video, and can be changed with **Output**. File-dialog selections use native path separators: backslashes on Windows and forward slashes on macOS/Linux. The preview is a static frame extracted near the selected question's calculated position, composited with the normal or answer-reveal overlay; it is not video playback.
+On the **Main** tab, choose a source video and trivia CSV. The output path initially defaults to `<source-name>_trivia_countdown.mp4` beside the source video, and can be changed with **Output**. File-dialog selections use native path separators: backslashes on Windows and forward slashes on macOS/Linux. The preview is a static frame extracted near the selected question's calculated position, composited with the normal or answer-reveal overlay; it is not video playback. The preview caption also reports how many questions fit within the selected video's duration under the current timing settings and notes when the previewed question falls beyond the video's capacity.
 
 Windows candidate testers launch the installed app from Start. New packaged
 Windows builds have **Save sample CSV...** on Main; it saves a copy at the chosen
@@ -20,7 +24,7 @@ directory. The MSIX candidate is [not yet a Store download](01-installation.md#m
 
 The **Advanced** tab groups settings into Question Order, Overlay Output, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings are reset to their defaults when the app is reopened. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
 
-The **Questions** tab is a read-only table showing at most 25 rows at a time. Use **Previous** and **Next** to browse pages; the footer shows the visible range, total question count, and current page. Only the current page has table widgets, keeping native widget usage bounded for large collections. Correct answer cells are highlighted, selected rows turn light green, and selecting a row updates the Main preview using its question number across the full collection. Changing pages keeps the current preview and restores the selection highlight when you return. Loading another CSV or changing question order returns to page 1. Only the first rows that fit the video's capacity are used in the final render; pagination does not limit the render. Use the mouse wheel while hovering over the table to scroll the current page.
+The **Questions** tab is a read-only table showing at most 25 rows at a time. Use the **Filter** field above the table to search questions and answer choices case-insensitively (select **Clear** to reset) and **Previous** / **Next** to browse pages; the footer shows the visible range, matching/total question count, and current page. Only the current page has table widgets, keeping native widget usage bounded for large collections. Correct answer cells are highlighted, selected rows turn light green, and selecting a row updates the Main preview using its question number across the full collection. Changing pages keeps the current preview and restores the selection highlight when you return. Loading another CSV or changing question order clears the filter and returns to page 1. Only the first rows that fit the video's capacity are used in the final render; filtering and pagination do not limit the render. Use the mouse wheel while hovering over the table to scroll the current page.
 
 When launched from a source checkout, the GUI also has a **CLI** tab with the exact command-line equivalent of the current selections. It includes explicit timing parameters by default. Clear **Include parameters using default values** to omit Advanced values that still match their defaults. The packaged Mac app omits this developer-only tab because DMG users do not have the source command installed. If **Randomize question order** is enabled, use a seed to make the displayed order and final render reproducible; without one, the order may be regenerated differently when rendering.
 
@@ -125,8 +129,10 @@ uv run python make_trivia_countdown.py VIDEO_FILE TRIVIA_FILE [OPTIONS]
 | `--output PATH` | `<video-name>_trivia_countdown.mp4` | Set the output MP4 path. Parent folders are created automatically. |
 | `--random` | Off | Randomize question order before fitting questions to the video. |
 | `--seed INTEGER` | None | Make `--random` produce the same order in later runs. Has no effect without `--random`. |
+| `--max-questions INTEGER` | None | Cap the number of questions rendered, even if the video has room for more. Also available under **Question Order** on the GUI **Advanced** tab. |
 | `--overlay-dir PATH` | Temporary directory | Keep the generated normal, answer-reveal, and transition PNG files for inspection. |
 | `--no-progress` | Off | Hide live progress updates. Final timing summaries are still printed. |
+| `--dry-run` | Off | Validate inputs, inspect video capacity, and print the render plan without creating a video. |
 
 ### Timing and transitions
 

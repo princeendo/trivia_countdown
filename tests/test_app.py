@@ -185,6 +185,19 @@ class RenderServiceTests(unittest.TestCase):
             ), patch("trivia_countdown.resources.sys.platform", "win32"):
                 self.assertEqual(executable_path("ffmpeg"), binary)
 
+    def test_missing_windows_media_tools_never_fall_back_to_path(self) -> None:
+        with TemporaryDirectory() as directory, patch(
+            "trivia_countdown.resources.sys.frozen", True, create=True
+        ), patch("trivia_countdown.resources.sys._MEIPASS", directory, create=True), patch(
+            "trivia_countdown.resources.sys.platform", "win32"
+        ), patch("trivia_countdown.resources.shutil.which") as lookup:
+            for name in ("ffmpeg", "ffprobe"):
+                with self.subTest(name=name), self.assertRaisesRegex(
+                    RuntimeError, rf"Required bundled executable not found: {name}\.exe"
+                ):
+                    executable_path(name)
+            lookup.assert_not_called()
+
     def test_bundled_fonts_load_at_requested_sizes(self) -> None:
         regular = load_font(18)
         bold = load_font(34, bold=True)
@@ -561,6 +574,72 @@ class VideoIntegrationTests(unittest.TestCase):
             run_render(prepare_render(request))
             self.assertTrue(output.is_file())
             self.assertGreater(output.stat().st_size, 0)
+
+    def test_cli_dry_run_validates_without_calling_run_render(self) -> None:
+        from trivia_countdown import cli
+        from trivia_countdown.app import PreparedRender, VideoInfo
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video = root / "countdown.mp4"
+            csv_file = root / "trivia.csv"
+            csv_file.write_text(CSV_CONTENT, encoding="utf-8")
+            output = root / "out.mp4"
+            video.write_bytes(b"fake")
+
+            prepared = PreparedRender(
+                request=RenderRequest(video, csv_file, output, RenderOptions()),
+                video=VideoInfo(dimensions=VideoDimensions(1920, 1080), duration=60.0, fps=30.0),
+                questions=tuple(
+                    load_questions(csv_file, RenderOptions())
+                ),
+                validated_question_count=2,
+                warnings=(),
+            )
+            stdout = io.StringIO()
+            with (
+                patch("sys.argv", ["make_trivia_countdown.py", str(video), str(csv_file), "--output", str(output), "--dry-run"]),
+                patch("trivia_countdown.cli.prepare_render", return_value=prepared) as mock_prepare,
+                patch("trivia_countdown.cli.run_render") as mock_render,
+                patch("sys.stdout", stdout),
+            ):
+                exit_code = cli.main()
+
+            self.assertEqual(exit_code, 0)
+            mock_prepare.assert_called_once()
+            mock_render.assert_not_called()
+            self.assertIn("Dry run complete. No video was created.", stdout.getvalue())
+            self.assertFalse(output.exists())
+
+    def test_max_questions_validation_and_prepare_render_cap(self) -> None:
+        from trivia_countdown.app import validate_options
+
+        validate_options(RenderOptions(max_questions=None))
+        validate_options(RenderOptions(max_questions=1))
+        for invalid in (0, -3, True):
+            with self.assertRaises(ValueError):
+                validate_options(RenderOptions(max_questions=invalid))  # type: ignore[arg-type]
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video = root / "countdown.mp4"
+            csv_file = root / "trivia.csv"
+            output = root / "out.mp4"
+            video.write_bytes(b"fake")
+            csv_file.write_text(CSV_CONTENT, encoding="utf-8")
+
+            with (
+                patch("trivia_countdown.app.require_executable"),
+                patch("trivia_countdown.app.get_video_dimensions", return_value=VideoDimensions(1920, 1080)),
+                patch("trivia_countdown.app.get_video_duration", return_value=120.0),
+                patch("trivia_countdown.app.get_video_fps", return_value=30.0),
+            ):
+                prepared = prepare_render(
+                    RenderRequest(video, csv_file, output, RenderOptions(max_questions=1))
+                )
+
+            self.assertEqual(prepared.validated_question_count, 2)
+            self.assertEqual(len(prepared.questions), 1)
 
 
 if __name__ == "__main__":

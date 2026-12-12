@@ -30,14 +30,34 @@ from .lib.cancellation import CancellationToken, RenderCancelled
 from .lib.models import TriviaQuestion
 from .lib.overlays import render_question_image
 from .lib.progress import format_duration
+from .lib.trivia import max_full_questions_for_video
 from .lib.video import extract_video_still, get_video_dimensions, get_video_duration, require_executable
-from .resources import is_frozen, resource_path
+from .resources import is_frozen, resource_path, windows_package_full_name
 
 
 def quote_cli_argument(value: str) -> str:
     if sys.platform == "win32":
         return "'" + value.replace("'", "''") + "'"
     return shlex.quote(value)
+
+
+def format_preview_summary(
+    selected_index: int,
+    timestamp: float,
+    total_questions: int,
+    capacity: int,
+    video_duration: float,
+) -> str:
+    """Format the Main-tab preview caption with question position and video capacity."""
+    base = f"Question {selected_index + 1} at {timestamp:.1f}s"
+    duration_label = format_duration(video_duration)
+    if capacity <= 0:
+        return f"{base} | 0 questions fit ({duration_label} video)"
+    used = min(total_questions, capacity)
+    summary = f"{base} | {used} of {total_questions} questions fit ({duration_label} video)"
+    if selected_index >= capacity:
+        return f"{summary} — selected question is beyond video length"
+    return summary
 
 
 def validate_tk_runtime() -> None:
@@ -61,6 +81,8 @@ class QuestionTable(ttk.Frame):
         self._on_select = on_select
         self._selected_index: Optional[int] = None
         self._questions: list[TriviaQuestion] = []
+        self._filtered_indices: list[int] = []
+        self._filter_query = ""
         self._page = 0
         self._row_widgets: list[list[tk.Label]] = []
         self._row_colors: list[list[tuple[str, str]]] = []
@@ -117,12 +139,32 @@ class QuestionTable(ttk.Frame):
 
     def set_questions(self, questions: list[TriviaQuestion]) -> None:
         self._questions = questions
+        self._filter_query = ""
+        self._filtered_indices = list(range(len(questions)))
         self._page = 0
         self._selected_index = None
         self._render_page()
 
+    def set_filter(self, query: str) -> None:
+        cleaned = query.strip().casefold()
+        if cleaned == self._filter_query:
+            return
+        self._filter_query = cleaned
+        if not cleaned:
+            self._filtered_indices = list(range(len(self._questions)))
+        else:
+            self._filtered_indices = [
+                index
+                for index, question in enumerate(self._questions)
+                if cleaned in question.question.casefold()
+                or any(cleaned in answer.casefold() for answer in question.answers)
+            ]
+        self._page = 0
+        self._render_page()
+
     def _change_page(self, direction: int) -> None:
-        page_count = max(1, (len(self._questions) + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
+        visible_count = len(self._filtered_indices)
+        page_count = max(1, (visible_count + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
         page = min(max(0, self._page + direction), page_count - 1)
         if page != self._page:
             self._page = page
@@ -146,10 +188,11 @@ class QuestionTable(ttk.Frame):
                 width=width,
             )
             label.grid(row=0, column=column, sticky="nsew", padx=1, pady=1)
+        visible = self._filtered_indices
         start = self._page * self.PAGE_SIZE
-        end = min(start + self.PAGE_SIZE, len(self._questions))
-        for row, question in enumerate(self._questions[start:end], start=1):
-            index = start + row - 1
+        end = min(start + self.PAGE_SIZE, len(visible))
+        for row, index in enumerate(visible[start:end], start=1):
+            question = self._questions[index]
             values = (str(index + 1), question.question, *question.answers, str(question.correct_answer))
             row_widgets: list[tk.Label] = []
             row_colors: list[tuple[str, str]] = []
@@ -176,13 +219,21 @@ class QuestionTable(ttk.Frame):
                 row_colors.append((background, foreground))
             self._row_widgets.append(row_widgets)
             self._row_colors.append(row_colors)
-        page_count = max(1, (len(self._questions) + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
-        self._page_status.set(
-            f"Questions {start + 1}-{end} of {len(self._questions)} | Page {self._page + 1} of {page_count}"
-            if self._questions else "No questions loaded"
-        )
+        page_count = max(1, (len(visible) + self.PAGE_SIZE - 1) // self.PAGE_SIZE)
+        if not self._questions:
+            status_text = "No questions loaded"
+        elif not visible:
+            status_text = f"No matching questions ({len(self._questions)} total)"
+        elif self._filter_query:
+            status_text = (
+                f"Showing {start + 1}-{end} of {len(visible)} matching "
+                f"({len(self._questions)} total) | Page {self._page + 1} of {page_count}"
+            )
+        else:
+            status_text = f"Questions {start + 1}-{end} of {len(self._questions)} | Page {self._page + 1} of {page_count}"
+        self._page_status.set(status_text)
         self._previous_button.configure(state="normal" if self._page else "disabled")
-        self._next_button.configure(state="normal" if end < len(self._questions) else "disabled")
+        self._next_button.configure(state="normal" if end < len(visible) else "disabled")
         self._canvas.xview_moveto(0)
         self._canvas.yview_moveto(0)
         self._highlight_selection()
@@ -191,8 +242,12 @@ class QuestionTable(ttk.Frame):
         if not 0 <= index < len(self._questions):
             return
         self._selected_index = index
-        if index // self.PAGE_SIZE != self._page:
-            self._page = index // self.PAGE_SIZE
+        try:
+            position = self._filtered_indices.index(index)
+        except ValueError:
+            position = None
+        if position is not None and position // self.PAGE_SIZE != self._page:
+            self._page = position // self.PAGE_SIZE
             self._render_page()
         else:
             self._highlight_selection()
@@ -203,10 +258,24 @@ class QuestionTable(ttk.Frame):
             for label, (background, foreground) in zip(row_widgets, row_colors):
                 label.configure(background=background, foreground=foreground, highlightthickness=0)
         if self._selected_index is not None:
-            row = self._selected_index - self._page * self.PAGE_SIZE
-            if 0 <= row < len(self._row_widgets):
+            start = self._page * self.PAGE_SIZE
+            page_indices = self._filtered_indices[start : start + self.PAGE_SIZE]
+            if self._selected_index in page_indices:
+                row = page_indices.index(self._selected_index)
                 for label in self._row_widgets[row]:
                     label.configure(background="#d9f2df", foreground="#123b23", highlightthickness=0)
+
+
+def window_title() -> str:
+    """Distinguish side-by-side Windows builds without assuming Store signing."""
+    title = "Trivia Countdown"
+    if sys.platform != "win32" or not is_frozen():
+        return title
+    try:
+        package = windows_package_full_name()
+    except OSError:
+        return title
+    return f"{title} (MSIX)" if package else f"{title} (Standalone)"
 
 
 class TriviaCountdownApp(ttk.Frame):
@@ -215,7 +284,7 @@ class TriviaCountdownApp(ttk.Frame):
     def __init__(self, root: tk.Tk) -> None:
         super().__init__(root, padding=12)
         self.root = root
-        self.root.title("Trivia Countdown")
+        self.root.title(window_title())
         self.root.geometry("1440x810")
         self.root.minsize(1152, 648)
         with Image.open(resource_path("assets", "app_icon.png")) as icon:
@@ -239,6 +308,7 @@ class TriviaCountdownApp(ttk.Frame):
         self.status_text = tk.StringVar(value="Choose a source video and trivia CSV to begin.")
         self.preview_text = tk.StringVar(value="Preview appears after both inputs are selected.")
         self.question_status = tk.StringVar(value="Select a row to update the preview.")
+        self.question_filter = tk.StringVar(value="")
         self.include_default_parameters = tk.BooleanVar(value=True)
         self.cli_status = tk.StringVar(value="")
         self.overlay_progress_text = tk.StringVar(value="0%")
@@ -248,16 +318,29 @@ class TriviaCountdownApp(ttk.Frame):
 
         self._build_variables()
         self._build_interface()
+        if sys.platform == "win32":
+            # Tk measures the notebook after its geometry managers have run.
+            self._fit_windows_minimum()
         self.output_path.trace_add("write", self._output_changed)
         self.video_path.trace_add("write", self._video_changed)
         self.trivia_path.trace_add("write", self._refresh_cli_command)
+        self.question_filter.trace_add("write", self._question_filter_changed)
         self.root.after(100, self._poll_events)
+
+    def _fit_windows_minimum(self) -> None:
+        self.root.update_idletasks()
+        maximum_width, maximum_height = self.root.maxsize()
+        self.root.minsize(
+            min(maximum_width, max(1152, self.winfo_reqwidth())),
+            min(maximum_height, max(648, self.winfo_reqheight())),
+        )
 
     def _build_variables(self) -> None:
         defaults = RenderOptions()
         self.randomize = tk.BooleanVar(value=defaults.randomize)
         self.keep_overlays = tk.BooleanVar(value=False)
         self.seed = tk.StringVar(value="")
+        self.max_questions = tk.StringVar(value="")
         self.overlay_directory = tk.StringVar(value="")
         self.option_values = {
             "question_duration": tk.StringVar(value=str(defaults.question_duration)),
@@ -371,6 +454,10 @@ class TriviaCountdownApp(ttk.Frame):
         seed_entry = ttk.Entry(question_order, textvariable=self.seed, width=18)
         seed_entry.grid(row=1, column=1, sticky="w", pady=4)
         seed_entry.bind("<FocusOut>", lambda _event: self._questions_changed())
+        ttk.Label(question_order, text="Max questions (optional)").grid(row=2, column=0, sticky="w")
+        max_questions_entry = ttk.Entry(question_order, textvariable=self.max_questions, width=18)
+        max_questions_entry.grid(row=2, column=1, sticky="w", pady=4)
+        max_questions_entry.bind("<FocusOut>", lambda _event: self._options_changed())
 
         overlay_output = ttk.LabelFrame(self.advanced_tab, text="Overlay Output", padding=10)
         overlay_output.grid(row=1, column=0, sticky="new", padx=(0, 8))
@@ -420,17 +507,29 @@ class TriviaCountdownApp(ttk.Frame):
         entry.bind("<FocusOut>", lambda _event: self._options_changed())
 
     def _build_questions_tab(self) -> None:
-        self.questions_tab.rowconfigure(1, weight=1)
+        self.questions_tab.rowconfigure(2, weight=1)
         self.questions_tab.columnconfigure(0, weight=1)
         ttk.Label(
             self.questions_tab,
             text="Select a question to update the preview. The highlighted answer is the CSV's correct answer.",
         ).grid(row=0, column=0, sticky="w", pady=(0, 8))
-        self.question_table = QuestionTable(self.questions_tab, self._question_selected)
-        self.question_table.grid(row=1, column=0, sticky="nsew")
-        ttk.Label(self.questions_tab, textvariable=self.question_status, anchor="w").grid(
-            row=2, column=0, sticky="ew", pady=(8, 0)
+        filter_bar = ttk.Frame(self.questions_tab)
+        filter_bar.grid(row=1, column=0, sticky="ew", pady=(0, 8))
+        filter_bar.columnconfigure(1, weight=1)
+        ttk.Label(filter_bar, text="Filter:").grid(row=0, column=0, sticky="w", padx=(0, 6))
+        ttk.Entry(filter_bar, textvariable=self.question_filter).grid(row=0, column=1, sticky="ew")
+        ttk.Button(filter_bar, text="Clear", command=lambda: self.question_filter.set("")).grid(
+            row=0, column=2, sticky="e", padx=(6, 0)
         )
+        self.question_table = QuestionTable(self.questions_tab, self._question_selected)
+        self.question_table.grid(row=2, column=0, sticky="nsew")
+        ttk.Label(self.questions_tab, textvariable=self.question_status, anchor="w").grid(
+            row=3, column=0, sticky="ew", pady=(8, 0)
+        )
+
+    def _question_filter_changed(self, *_args: object) -> None:
+        if hasattr(self, "question_table"):
+            self.question_table.set_filter(self.question_filter.get())
 
     def _build_cli_tab(self) -> None:
         self.cli_tab.rowconfigure(2, weight=1)
@@ -569,6 +668,8 @@ class TriviaCountdownApp(ttk.Frame):
             command.append("--random")
         if options.seed is not None:
             command.extend(("--seed", str(options.seed)))
+        if options.max_questions is not None:
+            command.extend(("--max-questions", str(options.max_questions)))
         for option_name, attribute in (
             ("--duration", "question_duration"),
             ("--answer-duration", "answer_duration"),
@@ -608,11 +709,13 @@ class TriviaCountdownApp(ttk.Frame):
     def _render_options(self) -> RenderOptions:
         try:
             seed_text = self.seed.get().strip()
+            max_questions_text = self.max_questions.get().strip()
             values = {name: float(variable.get().strip()) for name, variable in self.option_values.items()}
             overlay_directory = self.overlay_directory.get().strip()
             return RenderOptions(
                 randomize=self.randomize.get(),
                 seed=int(seed_text) if seed_text else None,
+                max_questions=int(max_questions_text) if max_questions_text else None,
                 overlay_dir=(
                     Path(overlay_directory) if overlay_directory else self._default_overlay_directory()
                 )
@@ -621,7 +724,9 @@ class TriviaCountdownApp(ttk.Frame):
                 **values,
             )
         except ValueError as exc:
-            raise ValueError("Advanced options must contain valid numbers and an optional integer seed") from exc
+            raise ValueError(
+                "Advanced options must contain valid numbers, an optional integer seed, and an optional positive max questions limit"
+            ) from exc
 
     def _questions_changed(self) -> None:
         if not self.trivia_path.get():
@@ -636,6 +741,7 @@ class TriviaCountdownApp(ttk.Frame):
             self._refresh_cli_command()
             return
         self._selected_question = 0
+        self.question_filter.set("")
         self.question_table.set_questions(self._questions)
         self.status_text.set(f"Loaded {len(self._questions)} trivia question(s).")
         self.question_status.set("Select a row to update the preview.")
@@ -652,6 +758,7 @@ class TriviaCountdownApp(ttk.Frame):
         self.randomize.set(defaults.randomize)
         self.keep_overlays.set(False)
         self.seed.set("")
+        self.max_questions.set("")
         self.overlay_directory.set("")
         for name, variable in self.option_values.items():
             value = getattr(defaults, name)
@@ -682,6 +789,15 @@ class TriviaCountdownApp(ttk.Frame):
                 require_executable("ffmpeg")
                 dimensions = get_video_dimensions(video_file)
                 duration = get_video_duration(video_file)
+                capacity = max_full_questions_for_video(
+                    duration,
+                    options.question_duration,
+                    options.answer_duration,
+                    start_delay=options.start_delay,
+                    end_early=options.end_early,
+                )
+                if options.max_questions is not None:
+                    capacity = min(capacity, options.max_questions)
                 timestamp = min(
                     max(0.0, options.start_delay + selected_index * (options.question_duration + options.answer_duration)),
                     max(0.0, duration - 0.05),
@@ -690,7 +806,9 @@ class TriviaCountdownApp(ttk.Frame):
                 overlay = render_question_image(question, dimensions, reveal_answer=reveal_answer)
                 if frame.size != overlay.size:
                     frame = frame.resize(overlay.size, Image.Resampling.LANCZOS)
-                self._events.put(("preview", (generation, Image.alpha_composite(frame, overlay), timestamp)))
+                self._events.put(
+                    ("preview", (generation, Image.alpha_composite(frame, overlay), timestamp, duration, capacity))
+                )
             except (OSError, RuntimeError, ValueError) as exc:
                 self._events.put(("preview_error", (generation, str(exc))))
 
@@ -754,9 +872,9 @@ class TriviaCountdownApp(ttk.Frame):
             while True:
                 kind, payload = self._events.get_nowait()
                 if kind == "preview":
-                    generation, image, timestamp = payload  # type: ignore[misc]
+                    generation, image, timestamp, duration, capacity = payload  # type: ignore[misc]
                     if generation == self._preview_generation:
-                        self._show_preview(image, timestamp)
+                        self._show_preview(image, timestamp, duration, capacity)
                 elif kind == "preview_error":
                     generation, message = payload  # type: ignore[misc]
                     if generation == self._preview_generation:
@@ -778,10 +896,18 @@ class TriviaCountdownApp(ttk.Frame):
             pass
         self.root.after(100, self._poll_events)
 
-    def _show_preview(self, image: Image.Image, timestamp: float) -> None:
+    def _show_preview(self, image: Image.Image, timestamp: float, duration: float, capacity: int) -> None:
         self._preview_image = image
         self._display_preview()
-        self.preview_text.set(f"Question {self._selected_question + 1} at {timestamp:.1f}s")
+        self.preview_text.set(
+            format_preview_summary(
+                self._selected_question,
+                timestamp,
+                len(self._questions),
+                capacity,
+                duration,
+            )
+        )
 
     def _resize_preview(self, _event: tk.Event) -> None:
         self._display_preview()

@@ -6,7 +6,9 @@ Create an MP4 trivia countdown by placing question and answer panels over an exi
 
 The currently downloadable app runs locally on your Mac. It does not upload your video or trivia questions, and it does not modify the source video.
 
-[Privacy Policy](PRIVACY.md)
+[Mac installation](docs/01-installation.md#install-the-mac-app) · [View five sample questions](sample_objects/sample_of_5_trivia_questions.csv) · [Privacy policy](PRIVACY.md)
+
+**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition is awaiting certification and is not yet available for download.
 
 ## Quick Start: Mac App
 
@@ -26,6 +28,8 @@ The Main tab shows a static source-video frame with the selected trivia overlay 
 ## For Developers
 
 Developers can run the GUI or command line from a source checkout on macOS or Windows. The repository pins its uv environment to Python 3.12; this advanced path also requires Tcl/Tk support and FFmpeg. See the [source installation instructions](docs/01-installation.md#install-from-source).
+
+To check a question set before choosing a video, run `uv run python -m trivia_countdown.check_csv sample_objects/sample_of_5_trivia_questions.csv`. See [CSV validation](docs/02-preparing-trivia.md#check-a-csv-from-source).
 
 The source GUI includes a **CLI** tab that generates the equivalent command. The packaged app does not include this developer-only tab.
 
@@ -47,7 +51,7 @@ Use [Installation](docs/01-installation.md#install-from-source) for setup and [U
 
 ### Maintainers
 
-The [Distribution and Release Roadmap](tasks/distribution_and_release.md) tracks the next release from `master`, optional Homebrew installation, Microsoft Store packaging/submissions, and an installation website. Its manually triggered Microsoft Store connection check is read-only and does not submit or publish an app. Mac Developer ID signing and notarization are deferred; the roadmap records planned channels, not additional downloads already available.
+The [Distribution and Release Roadmap](tasks/distribution_and_release.md) tracks the next release from `master`, optional Homebrew installation, Microsoft Store packaging/submissions, and the static GitHub Pages website (`site/`, built and previewed locally with `uv run python scripts/build_site.py --serve`). Its manually triggered Microsoft Store connection check is read-only and does not submit or publish an app. Mac Developer ID signing and notarization are deferred; the roadmap records planned channels, not additional downloads already available.
 
 Use [Building and Releasing](docs/06-building-and-releasing.md) for unsigned DMG artifacts, Windows installer candidates and frozen-render checks, and GitHub prereleases. The Windows installer bundles source-built FFmpeg and ffprobe; end users will not install them separately. The build also generates the matching source archive. Windows publication remains gated on source/license review, build provenance, and the [separate live-installation qualification checklist](tasks/windows_preview_qualification.md). Branch builds do not publish releases; matching new version tags prepare draft prereleases only.
 

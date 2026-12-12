@@ -37,6 +37,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--seed", type=int, help="Seed for repeatable randomized question order.")
     parser.add_argument(
+        "--max-questions",
+        type=positive_int,
+        help="Maximum number of questions to render, even if the video has room for more.",
+    )
+    parser.add_argument(
         "--duration",
         type=positive_float,
         default=10.0,
@@ -106,7 +111,22 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Disable live progress updates. Final timing summaries are still shown.",
     )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate inputs, inspect video capacity, and print the render plan without creating a video.",
+    )
     return parser.parse_args()
+
+
+def positive_int(value: str) -> int:
+    try:
+        parsed = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"{value!r} is not an integer") from exc
+    if parsed <= 0:
+        raise argparse.ArgumentTypeError("value must be greater than 0")
+    return parsed
 
 
 def positive_float(value: str) -> float:
@@ -137,6 +157,7 @@ def main() -> int:
     options = RenderOptions(
         randomize=args.randomize,
         seed=args.seed,
+        max_questions=args.max_questions,
         question_duration=args.duration,
         answer_duration=args.answer_duration,
         answer_flash_duration=args.answer_flash_duration,
@@ -178,13 +199,20 @@ def main() -> int:
         print(f"Question order: randomized{seed_note}")
     else:
         print("Question order: CSV order")
+    if args.max_questions is not None:
+        print(f"Max questions limit: {args.max_questions}")
     if len(prepared.questions) < prepared.validated_question_count:
+        reason = "max questions limit and video length" if args.max_questions is not None else "video length"
         print(
-            f"Using {len(prepared.questions)} of {prepared.validated_question_count} question(s) based on video length."
+            f"Using {len(prepared.questions)} of {prepared.validated_question_count} question(s) based on {reason}."
         )
     else:
         print(f"Using all {len(prepared.questions)} question(s).")
     sys.stdout.flush()
+
+    if args.dry_run:
+        print("Dry run complete. No video was created.")
+        return 0
 
     phase_starts: dict[str, float] = {}
 
