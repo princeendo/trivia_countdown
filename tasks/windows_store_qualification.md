@@ -13,8 +13,8 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
 - SDK/MakeAppx version/path, WACK version: CI `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\makeappx.exe`; local SDK `10.0.26100.0`, WACK `10.0.26100.7705`
 - Original unsigned MSIX filename/SHA-256: `Trivia-Countdown-1.0.1.0-Windows-x64.msix` / `35e4940bddec59e2c9c7af65f05e7e92585ea9ddeb2abf8508efcced82df449d`
 - Original CI archive and SHA-256: `Trivia-Countdown-FFmpeg-9.0.1-Windows-x64-sources.tar.gz` / `5056e3ce320c242d505ea646518589287fe15735acf5172d4089157c362b51cb`
-- Planned public Store copy (private draft, same bytes) at
-  `https://github.com/princeendo/trivia_countdown/releases/download/v0.1.1/Trivia-Countdown-Store-1.0.1.0-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`.
+- Proposed independent source release (staged locally, unpublished) at
+  `https://github.com/princeendo/trivia_countdown/releases/download/store-source-1.0.1.0/Trivia-Countdown-Store-1.0.1.0-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`.
   Keep this asset and `Store-1.0.1.0-SHA256SUMS.txt` available across future releases.
   After publication, download both anonymously and compare to the hash above.
 - Test-signed copy hash and temporary certificate thumbprint: `32c6a67f930376b6416831fe2509fdd09012f11c9857c01fd1df0af9c65ed308` / temporary cert `7CB24C2F6F0F8042E3C051ED5E0E37FBF88E0344`
@@ -49,7 +49,7 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
   GitHub draft. The [source verifier](../docs/06-building-and-releasing.md)
   passed locally against the original unsigned MSIX. Anonymous access to
   the checksum returned HTTP 404 while the release was a draft. Repeat
-  without `--directory` after GitHub publication and retain the public result.
+  with `--source-only` after independent publication and retain the public result.
 - [x] On 2026-12-13, freshly downloaded the versioned archive and checksum
   from the private v0.1.1 draft. Both passed the local source verifier against
   the original MSIX. All 22 license and notice files including the app LICENSE

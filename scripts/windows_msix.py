@@ -169,7 +169,8 @@ def verify(root: Path, package: Path) -> dict:
     return report
 
 
-def verify_source(package: Path, directory: Path | None = None) -> dict[str, str]:
+def verify_source(package: Path, directory: Path | None = None, *,
+                  source_only: bool = False) -> dict[str, str]:
     """Check Store release bytes against the retained MSIX, independently of the checkout."""
     with ZipFile(package) as archive:
         metadata = json.loads(archive.read("StoreBuild.json"))
@@ -184,7 +185,8 @@ def verify_source(package: Path, directory: Path | None = None) -> dict[str, str
         raise ValueError("Invalid Store source metadata in StoreBuild.json")
     name = original.replace("Trivia-Countdown-", f"Trivia-Countdown-Store-{version}-", 1)
     checksum = f"Store-{version}-SHA256SUMS.txt"
-    base = f"https://github.com/princeendo/trivia_countdown/releases/download/v{app}/"
+    tag = f"store-source-{version}" if source_only else f"v{app}"
+    base = f"https://github.com/princeendo/trivia_countdown/releases/download/{tag}/"
 
     def asset(filename):
         if directory is not None:
@@ -215,7 +217,10 @@ def main() -> None:
     verification.add_argument("--package", type=Path, required=True)
     source = commands.add_parser("verify-source", help="Check Store source assets against an original MSIX")
     source.add_argument("--package", type=Path, required=True)
-    source.add_argument("--directory", type=Path, help="Check local files instead of anonymous GitHub downloads")
+    location = source.add_mutually_exclusive_group()
+    location.add_argument("--source-only", action="store_true",
+                          help="Verify the independent store-source-<package version> GitHub release")
+    location.add_argument("--directory", type=Path, help="Check local files instead of anonymous GitHub downloads")
     args = parser.parse_args()
     try:
         if args.command == "versions":
@@ -224,7 +229,7 @@ def main() -> None:
         elif args.command == "stage":
             print(stage(ROOT, args.application_directory))
         elif args.command == "verify-source":
-            print(json.dumps(verify_source(args.package, args.directory), indent=2))
+            print(json.dumps(verify_source(args.package, args.directory, source_only=args.source_only), indent=2))
         else:
             print(json.dumps(verify(ROOT, args.package), indent=2))
     except (OSError, ValueError, KeyError, BadZipFile) as exc:

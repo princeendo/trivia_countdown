@@ -323,13 +323,17 @@ in and record the URL in the [Store checklist](../tasks/windows_store_qualificat
 
 Use the retained original unsigned MSIX from the verified CI run as the
 reference. Before publication, check a directory containing both downloaded
-draft assets. After the GitHub release is public, omit `--directory` to
-download both assets anonymously and hash the archive without saving a copy.
+draft assets. To release the Store sources independently, use a GitHub
+prerelease tagged `store-source-1.0.1.0` at the submitted build commit
+`5bc6f631cced7302704315ee3687a59e3ac665a1`. Attach only the two versioned
+Store files above. Keep the desktop release in draft. After publication,
+use `--source-only` to download both assets anonymously and hash the archive
+without saving a copy. Omitting both options checks the app tag (`v0.1.1`).
 
 ```powershell
 $msix = 'build/verification/ci-windows-48879251003/trivia-countdown-windows-store-x64/Trivia-Countdown-1.0.1.0-Windows-x64.msix'
 uv run --frozen python scripts/windows_msix.py verify-source --package $msix --directory build/verification/draft-store-v0.1.1
-uv run --frozen python scripts/windows_msix.py verify-source --package $msix
+uv run --frozen python scripts/windows_msix.py verify-source --package $msix --source-only
 ```
 
 Only a passing `public` result confirms anonymous access. A private draft

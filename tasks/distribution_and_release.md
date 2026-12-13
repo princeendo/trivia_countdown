@@ -11,7 +11,10 @@ is enabled. Keep the Store on hold pending source access and qualification.
 
 The [private v0.1.1 draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
 targets `5bc6f63` with eight verified assets from the runs below and the
-Store-specific copy and checksum. No tag was pushed. After qualification,
+Store-specific copy and checksum. No tag was pushed. The proposed
+[Store source release](windows_store_qualification.md) can publish the two
+Store source assets independently after approval. Verify anonymous access
+and retain that release even if the desktop prerelease is delayed. After qualification,
 compare the tag workflow outputs against the tested files and repeat verification
 for changed assets. Preserve the Store copy. Publish only with maintainer approval,
 then verify anonymous access and record the source URL before Store distribution.

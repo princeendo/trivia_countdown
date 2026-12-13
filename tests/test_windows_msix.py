@@ -93,6 +93,14 @@ class WindowsMsixTests(unittest.TestCase):
             self.assertEqual(report["source"], base + name)
             self.assertEqual([call.args[0] for call in download.call_args_list],
                              [base + checksum.name, base + name])
+        with patch("scripts.windows_msix.urlopen", side_effect=[
+            BytesIO(checksum.read_bytes()), BytesIO(source.read_bytes())
+        ]) as download:
+            report = verify_source(package, source_only=True)
+            base = f"https://github.com/princeendo/trivia_countdown/releases/download/store-source-{version}/"
+            self.assertEqual(report["source"], base + name)
+            self.assertEqual([call.args[0] for call in download.call_args_list],
+                             [base + checksum.name, base + name])
         source.write_bytes(b"damaged")
         with self.assertRaisesRegex(ValueError, "differs from"):
             verify_source(package, self.root)
