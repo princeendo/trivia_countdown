@@ -406,14 +406,24 @@ class TriviaCountdownApp(ttk.Frame):
 
         self.preview_label = ttk.Label(preview, anchor="center", justify="center")
         self.preview_label.grid(row=0, column=0, sticky="nsew")
+        preview_controls = ttk.Frame(preview)
+        preview_controls.grid(row=1, column=0, sticky="ew", pady=(6, 0))
+        preview_controls.columnconfigure(0, weight=1)
         self.reveal_preview_check = ttk.Checkbutton(
-            preview,
+            preview_controls,
             text="Show answer reveal in preview",
             variable=self.reveal_answer,
             command=self._start_preview,
         )
-        self.reveal_preview_check.grid(row=1, column=0, sticky="w", pady=(6, 0))
+        self.reveal_preview_check.grid(row=0, column=0, sticky="w")
         self.reveal_preview_check.grid_remove()
+        self.save_preview_button = ttk.Button(
+            preview_controls,
+            text="Save Preview PNG...",
+            command=self._save_preview_png,
+            state="disabled",
+        )
+        self.save_preview_button.grid(row=0, column=1, sticky="e")
         ttk.Label(preview, textvariable=self.preview_text, anchor="center").grid(row=2, column=0, sticky="ew", pady=(4, 0))
 
         progress = ttk.LabelFrame(self.main_tab, text="Render Progress", padding=10)
@@ -987,8 +997,27 @@ class TriviaCountdownApp(ttk.Frame):
             pass
         self.root.after(100, self._poll_events)
 
+    def _save_preview_png(self) -> None:
+        if self._preview_image is None:
+            return
+        path = filedialog.asksaveasfilename(
+            title="Save preview image",
+            initialfile=f"question_{self._selected_question + 1:04d}_preview.png",
+            defaultextension=".png",
+            filetypes=(("PNG image", "*.png"), ("All files", "*")),
+        )
+        if not path:
+            return
+        try:
+            self._preview_image.save(Path(path), format="PNG")
+        except OSError as exc:
+            messagebox.showerror("Could not save preview", str(exc), parent=self.root)
+            return
+        self.status_text.set(f"Saved preview image: {Path(path).name}")
+
     def _show_preview(self, image: Image.Image, timestamp: float, duration: float, capacity: int) -> None:
         self._preview_image = image
+        self.save_preview_button.configure(state="normal")
         self._display_preview()
         self.preview_text.set(
             format_preview_summary(

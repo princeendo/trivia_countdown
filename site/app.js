@@ -96,6 +96,13 @@
   const simPrevBtn = document.getElementById("sim-prev");
   const simNextBtn = document.getElementById("sim-next");
   const simAutoplayBtn = document.getElementById("sim-autoplay");
+  const simThemeSelect = document.getElementById("sim-theme");
+
+  if (simThemeSelect && interactivePanel) {
+    simThemeSelect.addEventListener("change", () => {
+      interactivePanel.setAttribute("data-theme", simThemeSelect.value);
+    });
+  }
 
   let simIndex = 0;
   let simRevealed = false;

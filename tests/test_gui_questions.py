@@ -229,6 +229,26 @@ class QuestionBrowserTests(unittest.TestCase):
             self.assertEqual(app.option_values["question_duration"].get(), "14.0")
             self.assertEqual(app.option_values["start_delay"].get(), "12.0")
 
+    def test_save_preview_png_exports_full_resolution_image(self):
+        from tempfile import TemporaryDirectory
+        from PIL import Image
+
+        app = TriviaCountdownApp(self.root)
+        self.assertTrue(app.save_preview_button.instate(["disabled"]))
+        sample_image = Image.new("RGBA", (320, 180), (11, 34, 82, 255))
+        app._questions = [self.question]
+        app._selected_question = 0
+        app._show_preview(sample_image, 10.0, 60.0, 4)
+        self.assertFalse(app.save_preview_button.instate(["disabled"]))
+
+        with TemporaryDirectory() as tmp:
+            out_png = Path(tmp) / "preview.png"
+            with patch("trivia_countdown.gui.filedialog.asksaveasfilename", return_value=str(out_png)):
+                app._save_preview_png()
+            self.assertTrue(out_png.is_file())
+            with Image.open(out_png) as saved:
+                self.assertEqual(saved.size, (320, 180))
+
     @unittest.skipUnless(os.name == "nt", "Windows path display")
     def test_windows_network_paths_keep_their_network_prefix(self):
         app = TriviaCountdownApp(self.root)

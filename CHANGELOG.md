@@ -27,7 +27,10 @@
   the GUI **Advanced** tab, and saved in JSON presets).
 - Add five curated overlay color themes (`classic`, `midnight`, `emerald`,
   `crimson`, `light`) selectable via `--theme`, the GUI **Advanced** tab (with
-  live preview updates), and JSON presets.
+  live preview updates), and JSON presets, plus an interactive theme picker on
+  the product website.
+- Add **Save Preview PNG...** on the GUI **Main** tab to export the full-size
+  composited preview frame.
 
 ## 0.1.1 — Unreleased candidate
 
