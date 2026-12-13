@@ -30,7 +30,7 @@ from .app import (
 )
 from .lib.cancellation import CancellationToken, RenderCancelled
 from .lib.models import TriviaQuestion
-from .lib.overlays import render_question_image
+from .lib.overlays import OVERLAY_THEMES, render_question_image
 from .lib.progress import format_duration
 from .lib.trivia import max_full_questions_for_video
 from .lib.video import extract_video_still, get_video_dimensions, get_video_duration, require_executable
@@ -346,6 +346,7 @@ class TriviaCountdownApp(ttk.Frame):
         self.topic_filter = tk.StringVar(value="")
         self.min_difficulty = tk.StringVar(value="")
         self.max_difficulty = tk.StringVar(value="")
+        self.theme = tk.StringVar(value=defaults.theme)
         self.overlay_directory = tk.StringVar(value="")
         self.option_values = {
             "question_duration": tk.StringVar(value=str(defaults.question_duration)),
@@ -515,6 +516,16 @@ class TriviaCountdownApp(ttk.Frame):
         )
         for row, (name, label) in enumerate(effect_fields):
             self._option_row(effects, row, name, label)
+        ttk.Label(effects, text="Overlay color theme").grid(row=len(effect_fields), column=0, sticky="w", pady=4)
+        theme_combo = ttk.Combobox(
+            effects,
+            textvariable=self.theme,
+            values=tuple(OVERLAY_THEMES),
+            state="readonly",
+            width=16,
+        )
+        theme_combo.grid(row=len(effect_fields), column=1, sticky="w", padx=(8, 0), pady=4)
+        theme_combo.bind("<<ComboboxSelected>>", lambda _event: self._options_changed())
         advanced_actions = ttk.Frame(self.advanced_tab)
         advanced_actions.grid(row=2, column=0, columnspan=2, sticky="w", pady=(8, 0))
         ttk.Button(advanced_actions, text="Reset Defaults", command=self._reset_defaults).pack(side="left")
@@ -711,6 +722,8 @@ class TriviaCountdownApp(ttk.Frame):
             value = getattr(options, attribute)
             if self.include_default_parameters.get() or value != getattr(defaults, attribute):
                 command.extend((option_name, f"{value:g}"))
+        if self.include_default_parameters.get() or options.theme != defaults.theme:
+            command.extend(("--theme", options.theme))
         if options.overlay_dir is not None:
             command.extend(("--overlay-dir", str(options.overlay_dir)))
         prefix = "& " if sys.platform == "win32" else ""
@@ -749,6 +762,7 @@ class TriviaCountdownApp(ttk.Frame):
                 topic_filter=topic_text or None,
                 min_difficulty=int(min_diff_text) if min_diff_text else None,
                 max_difficulty=int(max_diff_text) if max_diff_text else None,
+                theme=self.theme.get().strip() or RenderOptions().theme,
                 overlay_dir=(
                     Path(overlay_directory) if overlay_directory else self._default_overlay_directory()
                 )
@@ -793,6 +807,7 @@ class TriviaCountdownApp(ttk.Frame):
         self.topic_filter.set(options.topic_filter or "")
         self.min_difficulty.set("" if options.min_difficulty is None else str(options.min_difficulty))
         self.max_difficulty.set("" if options.max_difficulty is None else str(options.max_difficulty))
+        self.theme.set(options.theme)
         for name, variable in self.option_values.items():
             value = getattr(options, name)
             variable.set("" if value is None else str(value))
@@ -879,7 +894,7 @@ class TriviaCountdownApp(ttk.Frame):
                     max(0.0, duration - 0.05),
                 )
                 frame = extract_video_still(video_file, timestamp)
-                overlay = render_question_image(question, dimensions, reveal_answer=reveal_answer)
+                overlay = render_question_image(question, dimensions, reveal_answer=reveal_answer, theme=options.theme)
                 if frame.size != overlay.size:
                     frame = frame.resize(overlay.size, Image.Resampling.LANCZOS)
                 self._events.put(

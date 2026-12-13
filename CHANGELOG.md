@@ -25,6 +25,9 @@
 - Add optional `topic` and `difficulty` CSV filtering (`--topic`,
   `--min-difficulty`, `--max-difficulty` in CLI and under **Question Order** in
   the GUI **Advanced** tab, and saved in JSON presets).
+- Add five curated overlay color themes (`classic`, `midnight`, `emerald`,
+  `crimson`, `light`) selectable via `--theme`, the GUI **Advanced** tab (with
+  live preview updates), and JSON presets.
 
 ## 0.1.1 — Unreleased candidate
 

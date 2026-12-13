@@ -9,7 +9,7 @@ from typing import Callable, Optional
 
 from .cancellation import check_cancelled
 from .models import RenderTimings, TriviaQuestion, VideoDimensions
-from .overlays import render_overlays
+from .overlays import DEFAULT_THEME, render_overlays
 from .video import compose_video
 
 
@@ -30,6 +30,7 @@ def render_and_compose(
     fade_out_time: float,
     mid_question_fade: float,
     overlay_dir: Optional[Path],
+    theme: str = DEFAULT_THEME,
     progress_callback: Optional[Callable[[str, float, str], None]] = None,
     cancel_check: Optional[Callable[[], bool]] = None,
 ) -> tuple[int, Optional[Path], RenderTimings]:
@@ -53,6 +54,7 @@ def render_and_compose(
             video_fps,
             report_overlay_progress,
             cancel_check,
+            theme=theme,
         )
         overlay_seconds = time.monotonic() - overlay_start
 
@@ -90,6 +92,7 @@ def render_and_compose(
             video_fps,
             report_overlay_progress,
             cancel_check,
+            theme=theme,
         )
         overlay_seconds = time.monotonic() - overlay_start
 

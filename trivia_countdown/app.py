@@ -10,6 +10,7 @@ from typing import Any, Callable, Optional
 
 from .lib.cancellation import CancellationToken
 from .lib.models import RenderTimings, TriviaQuestion, VideoDimensions
+from .lib.overlays import DEFAULT_THEME, OVERLAY_THEMES, get_overlay_theme
 from .lib.pipeline import render_and_compose
 from .lib.trivia import filter_questions, load_trivia, max_full_questions_for_video, order_questions
 from .lib.video import (
@@ -38,6 +39,7 @@ class RenderOptions:
     fade_in_time: float = 0.5
     fade_out_time: float = 0.5
     mid_question_fade: float = 0.3
+    theme: str = DEFAULT_THEME
     overlay_dir: Optional[Path] = None
 
 
@@ -127,6 +129,7 @@ def validate_options(options: RenderOptions) -> None:
         and options.min_difficulty > options.max_difficulty
     ):
         raise ValueError("Min difficulty cannot exceed max difficulty")
+    get_overlay_theme(options.theme)
 
 
 def load_questions(trivia_file: Path, options: RenderOptions) -> list[TriviaQuestion]:
@@ -156,6 +159,7 @@ PRESET_FIELDS = (
     "fade_in_time",
     "fade_out_time",
     "mid_question_fade",
+    "theme",
 )
 
 
@@ -187,6 +191,10 @@ def render_options_from_dict(data: dict[str, Any]) -> RenderOptions:
                 raise ValueError("Preset 'topic_filter' must be a string or null")
             else:
                 kwargs[key] = value.strip() or None
+        elif key == "theme":
+            if not isinstance(value, str):
+                raise ValueError("Preset 'theme' must be a string")
+            kwargs[key] = value
         elif key in ("seed", "max_questions", "min_difficulty", "max_difficulty"):
             if value is None:
                 kwargs[key] = None
@@ -286,6 +294,7 @@ def run_render(
         fade_out_time=prepared.request.options.fade_out_time,
         mid_question_fade=prepared.request.options.mid_question_fade,
         overlay_dir=prepared.request.options.overlay_dir,
+        theme=prepared.request.options.theme,
         progress_callback=report,
         cancel_check=cancellation_token.cancelled if cancellation_token else None,
     )

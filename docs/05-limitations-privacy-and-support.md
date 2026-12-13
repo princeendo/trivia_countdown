@@ -6,7 +6,7 @@
 - The Microsoft Store submission for Windows x64 is awaiting certification. Publication is on hold pending qualification and approval. See the [Store qualification checklist](../tasks/windows_store_qualification.md).
 - The Windows candidate bundles source-built FFmpeg/x264/zlib. Its built-in input codecs remain enabled, but optional external decoders such as libaom/libdav1d for AV1 are not included. Source users can use a different FFmpeg installation when an unsupported input codec is needed.
 - The current downloadable preview is ad-hoc signed, but is not signed with an Apple Developer ID or notarized, so macOS may require its per-app **Open Anyway** override on first launch.
-- The panel colors, typography, and lower-screen layout are fixed and are not configurable from either the desktop interface or command line.
+- Typography and the lower-screen panel layout are fixed. Panel colors can be selected from five curated themes (`classic`, `midnight`, `emerald`, `crimson`, `light`) via `--theme` or the GUI **Advanced** tab, but arbitrary custom colors are not yet supported.
 - The layout is intended primarily for landscape video. Portrait and unusual aspect ratios may not produce an ideal composition.
 - Text fitting is automatic, but very long wording may become too small for comfortable viewing.
 - One source video and one trivia CSV are processed per command.

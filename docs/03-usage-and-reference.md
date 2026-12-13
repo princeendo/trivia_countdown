@@ -153,6 +153,7 @@ All timing values are measured in seconds and accept decimals.
 | `--fade-in-time` | `0.5` | `0` or greater | Time for the first trivia panel to fade in. Set to `0` to disable. |
 | `--fade-out-time` | `0.5` | `0` or greater | Time for the final trivia panel to fade out. Set to `0` to disable. |
 | `--mid-question-fade` | `0.3` | `0` through `--answer-duration` | Time used to crossfade from an answer reveal to the next question. Set to `0` to disable. |
+| `--theme` | `classic` | `classic`, `midnight`, `emerald`, `crimson`, `light` | Curated overlay color theme. Also selectable under **Reveal and Transition Effects** on the GUI **Advanced** tab and stored in JSON presets. |
 
 Values under one second are accepted. The tool prints a warning when the main question or answer duration may be too brief to read or notice. Either flash option set to `0` disables answer flashing.
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable, Optional
 
 from PIL import Image, ImageDraw, ImageFont
@@ -9,6 +11,72 @@ from PIL import Image, ImageDraw, ImageFont
 from ..resources import resource_path
 from .cancellation import check_cancelled
 from .models import Font, PanelLayout, RenderedOverlay, TransitionFrame, TriviaQuestion, VideoDimensions
+
+RGBA = tuple[int, int, int, int]
+
+
+@dataclass(frozen=True)
+class PanelTheme:
+    panel_fill: RGBA
+    panel_outline: RGBA
+    text_fill: RGBA
+    highlight_fill: RGBA
+    highlight_outline: RGBA
+    highlight_text_fill: RGBA
+
+
+DEFAULT_THEME = "classic"
+
+OVERLAY_THEMES: dict[str, PanelTheme] = {
+    "classic": PanelTheme(
+        panel_fill=(11, 34, 82, 220),
+        panel_outline=(60, 177, 255, 255),
+        text_fill=(255, 255, 255, 255),
+        highlight_fill=(255, 224, 36, 230),
+        highlight_outline=(255, 239, 124, 255),
+        highlight_text_fill=(24, 24, 24, 255),
+    ),
+    "midnight": PanelTheme(
+        panel_fill=(18, 24, 38, 228),
+        panel_outline=(137, 160, 250, 255),
+        text_fill=(255, 255, 255, 255),
+        highlight_fill=(255, 224, 36, 235),
+        highlight_outline=(255, 239, 124, 255),
+        highlight_text_fill=(20, 22, 28, 255),
+    ),
+    "emerald": PanelTheme(
+        panel_fill=(12, 54, 44, 224),
+        panel_outline=(74, 222, 168, 255),
+        text_fill=(255, 255, 255, 255),
+        highlight_fill=(255, 224, 36, 235),
+        highlight_outline=(255, 239, 124, 255),
+        highlight_text_fill=(20, 24, 22, 255),
+    ),
+    "crimson": PanelTheme(
+        panel_fill=(74, 16, 30, 224),
+        panel_outline=(255, 138, 128, 255),
+        text_fill=(255, 255, 255, 255),
+        highlight_fill=(255, 224, 36, 235),
+        highlight_outline=(255, 239, 124, 255),
+        highlight_text_fill=(24, 18, 20, 255),
+    ),
+    "light": PanelTheme(
+        panel_fill=(245, 248, 255, 235),
+        panel_outline=(24, 58, 122, 255),
+        text_fill=(18, 28, 48, 255),
+        highlight_fill=(255, 214, 10, 242),
+        highlight_outline=(184, 134, 11, 255),
+        highlight_text_fill=(18, 18, 18, 255),
+    ),
+}
+
+
+def get_overlay_theme(name: str = DEFAULT_THEME) -> PanelTheme:
+    try:
+        return OVERLAY_THEMES[name]
+    except KeyError as exc:
+        valid = ", ".join(OVERLAY_THEMES)
+        raise ValueError(f"Unknown overlay theme {name!r}. Choose from: {valid}") from exc
 
 
 def scale_rect(rect: tuple[int, int, int, int], dimensions: VideoDimensions) -> tuple[int, int, int, int]:
@@ -151,9 +219,11 @@ def draw_panel_box(
     layout: PanelLayout,
     *,
     highlighted: bool = False,
+    palette: Optional[PanelTheme] = None,
 ) -> None:
-    fill = (255, 224, 36, 230) if highlighted else (11, 34, 82, 220)
-    outline = (255, 239, 124, 255) if highlighted else (60, 177, 255, 255)
+    colors = palette or OVERLAY_THEMES[DEFAULT_THEME]
+    fill = colors.highlight_fill if highlighted else colors.panel_fill
+    outline = colors.highlight_outline if highlighted else colors.panel_outline
     draw.rounded_rectangle(
         box,
         radius=layout.corner_radius,
@@ -163,10 +233,15 @@ def draw_panel_box(
     )
 
 
-def draw_clean_panel(draw: ImageDraw.ImageDraw, layout: PanelLayout) -> None:
-    draw_panel_box(draw, layout.question_box, layout)
+def draw_clean_panel(
+    draw: ImageDraw.ImageDraw,
+    layout: PanelLayout,
+    *,
+    palette: Optional[PanelTheme] = None,
+) -> None:
+    draw_panel_box(draw, layout.question_box, layout, palette=palette)
     for answer_box in layout.answer_boxes:
-        draw_panel_box(draw, answer_box, layout)
+        draw_panel_box(draw, answer_box, layout, palette=palette)
 
 
 def render_question_overlay(
@@ -175,8 +250,9 @@ def render_question_overlay(
     output_path: Path,
     *,
     reveal_answer: bool,
+    theme: str = DEFAULT_THEME,
 ) -> None:
-    render_question_image(question, dimensions, reveal_answer=reveal_answer).save(output_path)
+    render_question_image(question, dimensions, reveal_answer=reveal_answer, theme=theme).save(output_path)
 
 
 def render_question_image(
@@ -184,26 +260,28 @@ def render_question_image(
     dimensions: VideoDimensions,
     *,
     reveal_answer: bool,
+    theme: str = DEFAULT_THEME,
 ) -> Image.Image:
+    palette = get_overlay_theme(theme)
     layout = build_panel_layout(dimensions)
     image = Image.new("RGBA", (dimensions.width, dimensions.height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
 
-    draw_clean_panel(draw, layout)
+    draw_clean_panel(draw, layout, palette=palette)
     draw_centered_text(
         draw,
         question.question,
         layout.question_box,
         layout.question_font_size,
-        (255, 255, 255, 255),
+        palette.text_fill,
         bold=True,
     )
 
     for index, answer_box in enumerate(layout.answer_boxes, start=1):
         highlighted = reveal_answer and index == question.correct_answer
         if highlighted:
-            draw_panel_box(draw, answer_box, layout, highlighted=True)
-        text_fill = (24, 24, 24, 255) if highlighted else (255, 255, 255, 255)
+            draw_panel_box(draw, answer_box, layout, highlighted=True, palette=palette)
+        text_fill = palette.highlight_text_fill if highlighted else palette.text_fill
         draw_centered_text(
             draw,
             question.answers[index - 1],
@@ -253,6 +331,7 @@ def render_overlays(
     video_fps: float,
     progress_callback: Optional[Callable[[int, int], None]] = None,
     cancel_check: Optional[Callable[[], bool]] = None,
+    theme: str = DEFAULT_THEME,
 ) -> list[RenderedOverlay]:
     output_directory.mkdir(parents=True, exist_ok=True)
     rendered_paths: list[RenderedOverlay] = []
@@ -263,11 +342,11 @@ def render_overlays(
         check_cancelled(cancel_check)
         normal_path = output_directory / f"question_{index:04d}_normal.png"
         reveal_path = output_directory / f"question_{index:04d}_reveal.png"
-        render_question_overlay(question, dimensions, normal_path, reveal_answer=False)
+        render_question_overlay(question, dimensions, normal_path, reveal_answer=False, theme=theme)
         completed_images += 1
         if progress_callback:
             progress_callback(completed_images, total_images)
-        render_question_overlay(question, dimensions, reveal_path, reveal_answer=True)
+        render_question_overlay(question, dimensions, reveal_path, reveal_answer=True, theme=theme)
         completed_images += 1
         if progress_callback:
             progress_callback(completed_images, total_images)

@@ -758,6 +758,27 @@ class VideoIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "difficulty"):
             load_questions(sample_5, RenderOptions(min_difficulty=1))
 
+    def test_overlay_themes_render_distinct_palettes_and_validate(self) -> None:
+        from trivia_countdown.app import validate_options
+        from trivia_countdown.lib.models import TriviaQuestion
+        from trivia_countdown.lib.overlays import OVERLAY_THEMES, render_question_image
+
+        question = TriviaQuestion("Sample question?", ("A", "B", "C", "D"), 2)
+        dimensions = VideoDimensions(640, 360)
+
+        rendered_bytes = {}
+        for theme_name in OVERLAY_THEMES:
+            validate_options(RenderOptions(theme=theme_name))
+            image = render_question_image(question, dimensions, reveal_answer=True, theme=theme_name)
+            self.assertEqual(image.size, (640, 360))
+            rendered_bytes[theme_name] = image.tobytes()
+
+        # Every curated theme should produce a visually distinct overlay image
+        self.assertEqual(len(set(rendered_bytes.values())), len(OVERLAY_THEMES))
+
+        with self.assertRaisesRegex(ValueError, "Unknown overlay theme"):
+            validate_options(RenderOptions(theme="neon-invalid"))
+
 
 if __name__ == "__main__":
     unittest.main()
