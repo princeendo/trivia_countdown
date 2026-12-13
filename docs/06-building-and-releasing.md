@@ -323,10 +323,9 @@ in and record the URL in the [Store checklist](../tasks/windows_store_qualificat
 
 Use the retained original unsigned MSIX from the verified CI run as the
 reference. Before publication, check a directory containing both downloaded
-draft assets. To release the Store sources independently, use a GitHub
-prerelease tagged `store-source-1.0.1.0` at the submitted build commit
-`5bc6f631cced7302704315ee3687a59e3ac665a1`. Attach only the two versioned
-Store files above. Keep the desktop release in draft. After publication,
+draft assets. The [independent source release](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) is public at the submitted build commit
+`5bc6f631cced7302704315ee3687a59e3ac665a1`. Retain the two versioned
+Store files independently of the desktop draft. To repeat verification,
 use `--source-only` to download both assets anonymously and hash the archive
 without saving a copy. Omitting both options checks the app tag (`v0.1.1`).
 

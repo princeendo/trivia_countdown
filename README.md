@@ -8,7 +8,7 @@ The currently downloadable app runs locally on your Mac. It does not upload your
 
 [Mac installation](docs/01-installation.md#install-the-mac-app) · [View five sample questions](sample_objects/sample_of_5_trivia_questions.csv) · [Privacy policy](PRIVACY.md)
 
-**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition passed certification and is awaiting publication.
+**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition passed certification and is awaiting publication. [Store 1.0.1.0 FFmpeg sources and build instructions](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) are available.
 
 ## Quick Start: Mac App
 

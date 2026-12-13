@@ -74,7 +74,9 @@ Record before testing:
 - [ ] Inspect installed `_internal\licenses\`, `_internal\THIRD_PARTY_NOTICES.md`,
   and `_internal\LICENSE`. Confirm Python, Tcl/Tk, Pillow/native-library,
   PyInstaller, Noto Sans, FFmpeg, x264, zlib, MinGW, and GCC runtime notices.
-- [ ] Record the source/license reviewer's approval and any follow-up concerns.
+- [x] The maintainer approved the shared source and license materials on
+  2026-12-13. See [Store sign-off](windows_store_qualification.md#approval).
+  Desktop binary publication remains separate.
 
 ### Local candidate evidence (2026-12-13)
 

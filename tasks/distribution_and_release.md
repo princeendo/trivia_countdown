@@ -6,18 +6,16 @@ work, not the availability or approval of those distribution channels.
 
 ## Release preparation (2026-12-13)
 
-Submission 1 passed Microsoft certification. Manual publishing
-is enabled. Keep the Store on hold pending source access and qualification.
+Submission 1 passed certification. The maintainer approved the source
+materials and accepted the [installation results](windows_store_qualification.md#approval)
+with detailed DPI, upgrade and uninstall testing deferred. The
+[Store source release](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) is public. Both assets passed anonymous
+verification against the original MSIX. Keep them available for version 1.0.1.0.
 
-The [private v0.1.1 draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
-targets `5bc6f63` with eight verified assets from the runs below and the
-Store-specific copy and checksum. No tag was pushed. The proposed
-[Store source release](windows_store_qualification.md) can publish the two
-Store source assets independently after approval. Verify anonymous access
-and retain that release even if the desktop prerelease is delayed. After qualification,
-compare the tag workflow outputs against the tested files and repeat verification
-for changed assets. Preserve the Store copy. Publish only with maintainer approval,
-then verify anonymous access and record the source URL before Store distribution.
+The [desktop draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
+remains private at `5bc6f63`. Compare future desktop tag builds with the
+tested artifacts and repeat verification for changed files. Neither the
+desktop binaries nor the Store app have been approved for publication.
 
 ## Historical handoff snapshot (2026-12-11, before submission)
 
@@ -339,8 +337,8 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 ### STORE-006 — Complete certification and verify Store installation
 
 - [ ] **Status: IN PROGRESS. Dependencies: STORE-005.**
-- Partner Center showed **Ready to publish** on 2026-12-13. After source access
-  and qualification sign-off, obtain approval, publish the free listing and install from
+- Partner Center showed **Ready to publish** on 2026-12-13. Obtain Store
+  publication approval, publish the free listing and install from
   the actual Store. Recheck launch, preview, render, sample access, and updates
   when a newer Store version is available.
 - **Done when:** certification and public listing are confirmed, a Store-installed

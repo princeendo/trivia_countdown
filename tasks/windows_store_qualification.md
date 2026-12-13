@@ -3,20 +3,21 @@
 **Status: CERTIFICATION PASSED. PUBLICATION ON HOLD.**
 The Windows CI build and local automated installed-package checks passed.
 WACK reported an optional failure and a DPI warning. Manual publishing remains enabled.
-Manual checks, source/license approval and live-system qualification remain open.
+The maintainer approved the source and accepted the limited installation tests.
+Store publication requires a separate decision. See [Approval](#approval).
 The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not check an unobserved result.
 
 ## Candidate identity and build
 
-- Tester/date and Windows edition/build/native x64 architecture: 2026-12-11, Microsoft Windows 11 Pro `10.0.26300` (64-bit x64) — local dev machine (separate live system still required for final sign-off)
+- Tester/date and Windows edition/build/native x64 architecture: 2026-12-11, Microsoft Windows 11 Pro `10.0.26300` (64-bit x64) — local dev machine (test-signed MSIX)
 - App version, four-part Store version, commit and CI run URL: `0.1.1` / `1.0.1.0`, commit `5bc6f631cced7302704315ee3687a59e3ac665a1`, [Windows CI run 48879251003](https://github.com/princeendo/trivia_countdown/actions/runs/48879251003) (macOS regression [run 48879255415](https://github.com/princeendo/trivia_countdown/actions/runs/48879255415))
 - SDK/MakeAppx version/path, WACK version: CI `C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\makeappx.exe`; local SDK `10.0.26100.0`, WACK `10.0.26100.7705`
 - Original unsigned MSIX filename/SHA-256: `Trivia-Countdown-1.0.1.0-Windows-x64.msix` / `35e4940bddec59e2c9c7af65f05e7e92585ea9ddeb2abf8508efcced82df449d`
 - Original CI archive and SHA-256: `Trivia-Countdown-FFmpeg-9.0.1-Windows-x64-sources.tar.gz` / `5056e3ce320c242d505ea646518589287fe15735acf5172d4089157c362b51cb`
-- Proposed independent source release (staged locally, unpublished) at
+- Published [Store sources and checksum](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) with archive at
   `https://github.com/princeendo/trivia_countdown/releases/download/store-source-1.0.1.0/Trivia-Countdown-Store-1.0.1.0-FFmpeg-9.0.1-Windows-x64-sources.tar.gz`.
   Keep this asset and `Store-1.0.1.0-SHA256SUMS.txt` available across future releases.
-  After publication, download both anonymously and compare to the hash above.
+  Both assets were verified anonymously on 2026-12-13.
 - Test-signed copy hash and temporary certificate thumbprint: `32c6a67f930376b6416831fe2509fdd09012f11c9857c01fd1df0af9c65ed308` / temporary cert `7CB24C2F6F0F8042E3C051ED5E0E37FBF88E0344`
 - Partner Center product `9PBDS94C8XD0`, Submission 1 ID `1152921505702164943`
 
@@ -32,7 +33,7 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
   GitHub provenance for MSIX, sources, and the MSIX checksum file.
   (Verified on 2026-12-11 with `gh attestation verify` constrained to
   `princeendo/trivia_countdown/.github/workflows/windows-installer.yml`.)
-- [ ] Review installed licenses and the matching native source archive; retain
+- [x] Review installed licenses and the matching native source archive; retain
   the human source/license approval required by the shared
   [Windows qualification](windows_preview_qualification.md#artifact-and-source-review).
 - [x] Checked the three CI checksum manifests and verified original artifact
@@ -55,7 +56,7 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
   the original MSIX. All 22 license and notice files including the app LICENSE
   in the test installation matched the unsigned package. See the
   [source comparison](windows_preview_qualification.md#local-candidate-evidence-2026-12-13).
-- [ ] Publish and verify durable public source/build-instruction links for this
+- [x] Publish and verify durable public source/build-instruction links for this
   exact Store version before it is distributed. Record retention for old versions.
 
 ## Installed MSIX checks
@@ -97,9 +98,8 @@ on Windows 10 22H2 or Windows 11 x64. A staged EXE launch is not an MSIX install
   and render. Record both hashes/versions; a same-version reinstall is insufficient.
 - [ ] Uninstall via Settings and confirm user videos/CSVs/outputs/retained
   overlays survive. Remove only the temporary test certificates and test copies.
-- [ ] Retain separate-live-system results/sign-off and shared source/license
-  approval; [the existing Windows environment blocker](port_to_windows.md#blocker-register)
-  still applies. EXE-specific installer steps do not replace these MSIX checks.
+- [x] Record the [guest EXE results](windows_preview_qualification.md) and
+  scoped maintainer acceptance below. No guest MSIX test is claimed.
 
 ## Local verification and reviewer handoff (2026-12-11)
 
@@ -206,8 +206,8 @@ The standalone installer and Store-signed build require separate testing.
 - [x] Rechecked on 2026-12-13. The local Store source verifier passed against
   the original CI MSIX. The archive hash matched the Store asset digest in the
   private v0.1.1 draft. The anonymous checksum request still returned HTTP 404.
-- [ ] Verify the public Store-specific source link and finish outstanding approvals
-  before choosing **Publish now**. No separate-machine or human review is implied.
+- [x] Verified the independent public source release and recorded source
+  and installation sign-off. The desktop draft remains private.
 - [ ] Obtain publication approval and record the verified public listing URL.
 - [ ] Install the actual Store-signed release and repeat Start launch, sample
   export, preview/render/playback; test a later Store update when available.
@@ -263,6 +263,18 @@ launch, sample export, preview and render.
 
 ## Approval
 
-Approval, date, approved hashes, public source URL, and remaining caveats:
+On 2026-12-13 the maintainer approved the reviewed source and license materials
+for the unsigned MSIX and archive hashes in [Candidate identity and build](#candidate-identity-and-build).
+The maintainer accepted the installation testing as sufficient, deferring
+detailed DPI, upgrade and uninstall testing. The guest tested the standalone
+EXE. Local MSIX evidence covers the test-signed copy only.
 
-**Pending.**
+The [source-only prerelease](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) points to the original CI commit.
+Anonymous verification of the checksum and archive passed against the original
+MSIX. Retain both files permanently for this package version. The public report
+is under `build/verification/store-source-1.0.1.0-public.json`. The pinned
+rebuild guide, privacy policy and support page also returned HTTP 200.
+
+Partner Center showed **Ready to publish** for Submission 1. Store publication
+has not been authorized. After approval, use **Publish now** on that submission,
+then verify the public listing and test the Store-signed package.

@@ -24,7 +24,7 @@
       "package_version": "1.0.1.0",
       "platform": "Windows 10 22H2 / Windows 11 (x64)",
       "store_url": null,
-      "note": "Microsoft certified the app. Publication is on hold until release checks are complete. Once published, this Microsoft-signed Store edition will be the recommended path for Windows users."
+      "note": "Microsoft certified the app. Publication awaits maintainer authorization. Once published, this Microsoft-signed Store edition will be the recommended path for Windows users."
     },
     "windows_exe": {
       "status": "pending",
