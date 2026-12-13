@@ -91,7 +91,7 @@ test is not sufficient.
 | BLK-003 | Installer implementation has not been selected | Decision | `RESOLVED` | None | Inno Setup 7.1.0 x64 is selected. |
 | BLK-005 | Windows FFconcat behavior for UNC paths and long paths is unverified | Technical | `RESOLVED` | WIN-103 | The selected bundled FFmpeg build passed the UNC and long-path render matrix on Windows. |
 | BLK-006 | Authenticode certificate is unavailable | Signing | `ACCEPTED` | Production release only | Does not block the unsigned preview; revisit after preview qualification. |
-| BLK-007 | Separate Windows guest qualification pending | Test environment | `OPEN` | WIN-304, WIN-504, WIN-505, release | On 2026-12-13 the maintainer chose a Windows 11 Hyper-V guest. Keep the candidate unpublished until [guest qualification](windows_preview_qualification.md#hyper-v-test-procedure) and sign-off are complete. |
+| BLK-007 | Full Windows release qualification pending | Test environment | `OPEN` | WIN-304, WIN-504, WIN-505, release | The [installation smoke test](windows_preview_qualification.md) passed in a Windows 11 Hyper-V guest on 2026-12-13. The maintainer closed the session and deferred detailed DPI, upgrade and uninstall checks. Keep the candidate unpublished until [guest qualification](windows_preview_qualification.md#hyper-v-test-procedure) and sign-off are complete. |
 
 ## Phase 1: Runtime Portability
 

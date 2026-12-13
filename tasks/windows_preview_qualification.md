@@ -1,7 +1,16 @@
 # Windows Preview Qualification
 
-**Status: NOT APPROVED FOR PUBLICATION.** The separate Windows test
-environment is pending qualification. Local automation and CI do not replace the checks below.
+**Installation smoke test passed on 2026-12-13. Publication approval remains pending.**
+
+The maintainer confirmed that the standalone 0.1.1 installer worked in the
+Windows 11 Hyper-V guest and closed this test session. Installation required
+no elevation. Launch, icons, all three tabs, audio and silent exports, playback,
+cancellation, overwrite protection and locked-file recovery worked as reported below.
+
+The maintainer limited this session to installation and basic use. Detailed
+DPI testing, version-changing upgrade and uninstall were deferred. Unchecked
+items remain unverified. This session covered the standalone EXE only.
+
 Keep the existing published `v0.1.0` release unchanged; use a new project version
 and matching tag for the eventual Windows preview.
 
