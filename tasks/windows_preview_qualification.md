@@ -90,6 +90,38 @@ Record before testing:
   this machine is still 0.1.0. Candidate installation, human review and
   separate-system qualification remain open.
 
+### Hyper-V browser download and launch (2026-12-13)
+
+The tester reported that Edge flagged the unsigned 0.1.1 installer as
+untrusted and required two **Keep** confirmations in the guest. The exact
+warning text was not captured. The tester confirmed that the downloaded
+installer matched the candidate SHA-256 above and reported no warnings
+when launching it. Installation required no administrator prompt.
+The tester reported that all icons looked correct and that Main, Advanced
+and Questions were visible. The default path and dependency checks remain open.
+
+### Hyper-V rendering (2026-12-13)
+
+The tester confirmed that the AUDIO.MP4 render completed, all five questions
+displayed correctly, audio played and no command prompt windows flashed.
+The 90-second SILENT.MP4 input has one video stream and no audio stream.
+The tester confirmed a 90-second silent export with all five questions,
+working answer reveals and transitions, and no overlays at the end. Both
+progress bars worked and no console windows flashed during the silent render.
+
+The tester used a copy of the silent export named `Protection Test.mp4`
+with AUDIO.MP4 as input. The SHA-256 matched the original after declining
+replacement, cancelling overlay generation and cancelling composition.
+It changed after a completed overwrite. The app stayed responsive and
+the tester found no partial files. Temporary overlay directory cleanup
+was not separately confirmed.
+
+With the audio export held open for reading in PowerShell, the tester
+attempted to replace it using SILENT.MP4. The app advised closing the
+application using the file and retrying. The SHA-256 matched the baseline
+after the failed replacement and changed after releasing the lock and
+completing the retry. The tester found no partial files.
+
 ## Install, Launch, and Render
 
 - [ ] Launch the unsigned installer as a standard user. Record SmartScreen or
@@ -107,7 +139,7 @@ Record before testing:
   or reduce the timing settings for a shorter video.
 - [ ] Generate the preview, select another question, and toggle answer reveal.
   Confirm legible regular/bold fonts and correctly highlighted answers.
-- [ ] Complete a render with source audio and one without audio. Observe the
+- [x] Complete a render with source audio and one without audio. Observe the
   two progress bars and confirm no child console windows flash.
 - [ ] Play the completed files in a normal Windows video player. Inspect the
   opening delay, question order, answer flashing/reveal, transitions, final
@@ -116,9 +148,9 @@ Record before testing:
 - [ ] Cancel during overlay generation and again during video composition.
   Confirm responsiveness, unchanged existing output, and no leftover partial
   MP4s or temporary overlay directories.
-- [ ] Decline an overwrite prompt and confirm the existing output is unchanged.
+- [x] Decline an overwrite prompt and confirm the existing output is unchanged.
   Then accept an overwrite and confirm only successful completion replaces it.
-- [ ] Lock the output in another program and confirm a useful error, preserved
+- [x] Lock the output in another program and confirm a useful error, preserved
   original output, and successful retry after closing the other program.
 
 ## Display Scaling
