@@ -80,7 +80,7 @@ test is not sufficient.
 | DEC-102 | Select a Windows FFmpeg build and pinned version | `P0` | `VERIFIED` | None | Build FFmpeg 9.0.1, x264, and zlib from the commits in `scripts/build_ffmpeg_windows.sh`; disable external-library autodetection and retain matching sources/build instructions. Replaces Gyan Essentials. |
 | DEC-103 | Select a redistributable regular and bold font | `P0` | `VERIFIED` | None | Noto Sans Regular and Bold from `notofonts/noto-fonts` revision `20bc5918912503bc1537a407a694738c33c048aa`, SIL OFL 1.1. |
 | DEC-104 | Define the minimum supported Windows 10 release | `P1` | `VERIFIED` | None | Windows 10 22H2 x64. |
-| DEC-105 | Define the live installer qualification environment | `P1` | `VERIFIED` | None | Install and test on a separate live Windows 10 22H2 or Windows 11 x64 system. VM images and pristine-system checks are not required. |
+| DEC-105 | Define the live installer qualification environment | `P1` | `VERIFIED` | None | Install and test on a separate live Windows 10 22H2 or Windows 11 x64 system. A separately installed Hyper-V guest is acceptable. Record virtual hardware limitations. |
 
 ## Blocker Register
 
@@ -91,7 +91,7 @@ test is not sufficient.
 | BLK-003 | Installer implementation has not been selected | Decision | `RESOLVED` | None | Inno Setup 7.1.0 x64 is selected. |
 | BLK-005 | Windows FFconcat behavior for UNC paths and long paths is unverified | Technical | `RESOLVED` | WIN-103 | The selected bundled FFmpeg build passed the UNC and long-path render matrix on Windows. |
 | BLK-006 | Authenticode certificate is unavailable | Signing | `ACCEPTED` | Production release only | Does not block the unsigned preview; revisit after preview qualification. |
-| BLK-007 | Separate live Windows qualification system is unavailable | Test environment | `OPEN` | WIN-304, WIN-504, WIN-505, release | User confirmed on 2026-10-17 that another live Windows x64 machine is not available. Keep the candidate unpublished; complete [the qualification checklist](windows_preview_qualification.md) when a system is available. |
+| BLK-007 | Separate Windows guest qualification pending | Test environment | `OPEN` | WIN-304, WIN-504, WIN-505, release | On 2026-12-13 the maintainer chose a Windows 11 Hyper-V guest. Keep the candidate unpublished until [guest qualification](windows_preview_qualification.md#hyper-v-test-procedure) and sign-off are complete. |
 
 ## Phase 1: Runtime Portability
 

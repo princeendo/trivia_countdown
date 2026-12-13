@@ -1,7 +1,7 @@
 # Windows Preview Qualification
 
-**Status: NOT APPROVED FOR PUBLICATION.** A separate live Windows machine is
-not currently available. Local automation and CI do not replace the checks below.
+**Status: NOT APPROVED FOR PUBLICATION.** The separate Windows test
+environment is pending qualification. Local automation and CI do not replace the checks below.
 Keep the existing published `v0.1.0` release unchanged; use a new project version
 and matching tag for the eventual Windows preview.
 
@@ -11,9 +11,26 @@ separately. Neither packaging path is approved by changing the version.
 
 Copy this checklist into a qualification report and retain the completed report
 with the release evidence. Do not tick a box without observing its result.
-Use a separate live Windows 10 22H2 or Windows 11 x64 system; a VM or pristine
-account is not required. Do not overwrite an existing installation without the
+Use a separate live Windows 10 22H2 or Windows 11 x64 system. A separately
+installed Hyper-V guest on the development PC qualifies as a separate system.
+A pristine account is optional. Do not overwrite an existing installation without the
 owner's approval. Never disable SmartScreen or other Windows security controls.
+
+## Hyper-V test procedure
+
+Record the guest build, virtual CPU count, memory, display resolution, session
+mode and audio redirection. Download the candidate in the guest browser.
+Keep the guest isolated from host development tools and use copies of test
+media. Keep the standalone installer and test-signed MSIX results separate.
+
+- Record the scaling reported by Windows in the guest for each DPI check.
+  Viewer zoom does not change the guest DPI. Mark inaccessible scales untested.
+- Check actual playback with working guest audio. Record limitations of the
+  virtual display and audio path. A VM cannot verify physical monitor changes
+  or hardware-specific behavior.
+- Test an older version followed by the candidate in the same guest. Verify
+  file preservation after uninstall before restoring any checkpoint. Save
+  reports and screenshots outside the guest before reverting it.
 
 ## Candidate Identity
 

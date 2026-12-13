@@ -60,6 +60,9 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
 
 ## Installed MSIX checks
 
+For a separate Hyper-V installation, follow the [guest test procedure](windows_preview_qualification.md#hyper-v-test-procedure).
+Keep the test-signed installation separate from the later Store-signed test.
+
 Follow [the local test procedure](../docs/06-building-and-releasing.md#local-msix-installation-and-verification)
 on Windows 10 22H2 or Windows 11 x64. A staged EXE launch is not an MSIX install.
 

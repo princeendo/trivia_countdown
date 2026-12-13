@@ -168,7 +168,7 @@ The script builds or verifies the cached source-built FFmpeg tools, requires all
 
 Before publishing, review and attach the matching Windows source archive with its build script, instructions, licenses, and notices. The self-built Windows media executables use GPLv2-or-later; the former supplier's GPLv3 build and the macOS source archive are not substitutes. Verify the installer and source archive checksums and run `gh attestation verify <artifact> --repo princeendo/trivia_countdown` for each artifact after CI. A local source build does not establish CI provenance or complete release qualification.
 
-Then install the release candidate on a separate live Windows 10 22H2 or Windows 11 x64 system and complete the install, launch, render, playback, upgrade, uninstall, and icon checks. VM images and pristine-system qualification are not required. Document Microsoft Defender SmartScreen accurately: it may warn because the installer is unsigned and has little reputation. Direct users to verify the release checksum and provenance; never advise disabling SmartScreen or Windows security controls.
+Then install the release candidate on a separate live Windows 10 22H2 or Windows 11 x64 system and complete the install, launch, render, playback, upgrade, uninstall, and icon checks. A separately installed Hyper-V guest can be used. Follow the [guest test procedure](../tasks/windows_preview_qualification.md#hyper-v-test-procedure) and record any untested hardware behavior. Document Microsoft Defender SmartScreen accurately: it may warn because the installer is unsigned and has little reputation. Direct users to verify the release checksum and provenance; never advise disabling SmartScreen or Windows security controls.
 
 ## Microsoft Store MSIX Candidate
 
