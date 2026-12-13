@@ -50,6 +50,11 @@ The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not c
   passed locally against the original unsigned MSIX. Anonymous access to
   the checksum returned HTTP 404 while the release was a draft. Repeat
   without `--directory` after GitHub publication and retain the public result.
+- [x] On 2026-12-13, freshly downloaded the versioned archive and checksum
+  from the private v0.1.1 draft. Both passed the local source verifier against
+  the original MSIX. All 22 license and notice files including the app LICENSE
+  in the test installation matched the unsigned package. See the
+  [source comparison](windows_preview_qualification.md#local-candidate-evidence-2026-12-13).
 - [ ] Publish and verify durable public source/build-instruction links for this
   exact Store version before it is distributed. Record retention for old versions.
 

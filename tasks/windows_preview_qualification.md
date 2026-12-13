@@ -36,12 +36,12 @@ Record before testing:
   Download through a browser for the final check so Windows download-security
   behavior is exercised. GitHub's automatic repository source downloads are not
   the FFmpeg corresponding-source archive.
-- [ ] Verify both SHA-256 entries using the PowerShell instructions in
+- [x] Verify both SHA-256 entries using the PowerShell instructions in
   [Installation](../docs/01-installation.md#windows-preview-candidates).
-- [ ] Verify GitHub provenance for **all three files** using
+- [x] Verify GitHub provenance for **all three files** using
   `gh attestation verify '<filename>' --repo princeendo/trivia_countdown`.
   Record the workflow and commit reported by the verifier.
-- [ ] Review the archive against
+- [x] Review the archive against
   [the source manifest and rebuild guide](../packaging/FFMPEG_WINDOWS_SOURCE_README.md).
   Confirm the pinned FFmpeg, x264, and zlib trees, actual build script,
   configurations, package/compiler inventory, and license/exception texts.
@@ -49,6 +49,27 @@ Record before testing:
   and `_internal\LICENSE`. Confirm Python, Tcl/Tk, Pillow/native-library,
   PyInstaller, Noto Sans, FFmpeg, x264, zlib, MinGW, and GCC runtime notices.
 - [ ] Record the source/license reviewer's approval and any follow-up concerns.
+
+### Local candidate evidence (2026-12-13)
+
+- Downloaded the three Windows installer assets from the private v0.1.1
+  draft with GitHub CLI. All matched the retained CI files. PowerShell
+  verified both checksum entries. The browser download check remains open.
+- Verified all three installer files and all three original Store workflow
+  files with GitHub attestations restricted to
+  `.github/workflows/windows-installer.yml` and the full candidate commit above.
+  The six results and clean checkout log are under
+  `build/verification/release-review-20261213/` on the review machine.
+- Compared every regular source file in the Store archive against Git archives
+  of the three pinned commits with automatic line ending conversion disabled.
+  All 10,422 FFmpeg, 270 x264 and 262 zlib files matched. The build script
+  matched the candidate exactly and the rebuild guide matched after line ending
+  normalization. Confirmed configuration, compiler and package records and
+  compared all 13 native license files with the unsigned MSIX.
+- A clean local clone at the candidate commit passed frozen sync, compilation,
+  CLI help and test discovery (55 passed, 2 skipped). The standalone app on
+  this machine is still 0.1.0. Candidate installation, human review and
+  separate-system qualification remain open.
 
 ## Install, Launch, and Render
 
@@ -101,7 +122,7 @@ If a setting cannot be tested, leave its box empty and record the limitation.
   uninstall registration are correct. A same-version reinstall is insufficient.
 - [ ] Uninstall through Windows Settings. Confirm app files, shortcuts, and
   uninstall registration are removed, while user videos/CSVs/outputs remain.
-- [ ] Follow the documented source setup from a fresh checkout with
+- [x] Follow the documented source setup from a fresh checkout with
   `uv sync --frozen`, compilation, test discovery, and CLI help.
 - [ ] In the source GUI, copy the CLI command and run it in PowerShell using
   paths with spaces, Unicode, and apostrophes. Confirm successful output and
