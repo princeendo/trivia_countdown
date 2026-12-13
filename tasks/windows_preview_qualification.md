@@ -67,7 +67,9 @@ Record before testing:
   normalization. Confirmed configuration, compiler and package records and
   compared all 13 native license files with the unsigned MSIX.
 - A clean local clone at the candidate commit passed frozen sync, compilation,
-  CLI help and test discovery (55 passed, 2 skipped). The standalone app on
+  CLI help and test discovery (55 passed, 2 skipped). A targeted rerun passed
+  the long-path render. The UNC render still needs a writable share.
+  The standalone app on
   this machine is still 0.1.0. Candidate installation, human review and
   separate-system qualification remain open.
 
