@@ -40,7 +40,7 @@ class TestStaticSiteBuild(unittest.TestCase):
             expected_counts = {
                 "sample_of_5_trivia_questions.csv": 5,
                 "trivia_set_001.csv": 23,
-                "master_trivia.csv": 895,
+                "master_trivia.csv": 919,
             }
             for filename, expected_count in expected_counts.items():
                 csv_path = out_dir / "downloads" / filename

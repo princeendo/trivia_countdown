@@ -381,7 +381,7 @@ Open `http://127.0.0.1:8000/` in a browser to inspect the page, interactive prev
 
 Channel availability and exact versioned links are tracked in `site/releases.json` (mirrored in the static fallback HTML in `site/index.html`). Do not use GitHub's `releases/latest` URL for prereleases, and keep unpublished channels clearly marked until their release or Store qualification is complete.
 
-`.github/workflows/pages.yml` builds, tests (`tests/test_site.py`), and deploys `build/site/` to GitHub Pages when changes to the website land on `master` or when triggered manually via **Actions > Deploy GitHub Pages site**. Ensure repository **Settings > Pages > Source** is set to **GitHub Actions** before the first deployment.
+`.github/workflows/pages.yml` builds, tests (`tests/test_site.py`), and deploys `build/site/` to GitHub Pages when changes to the website land on `master` or when triggered manually via **Actions > Deploy GitHub Pages site**. Both Pages jobs run on Ubuntu 26.04. The build requests Python `3.12` so GitHub Actions can select a compatible patch release. Ensure repository **Settings > Pages > Source** is set to **GitHub Actions** before the first deployment.
 
 ## Future Signed Releases
 

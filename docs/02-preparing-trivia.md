@@ -87,8 +87,8 @@ leaves the current CSV selection unchanged. See
 
 The source checkout also includes a curated Bible and church-trivia collection:
 
-- [`sample_objects/master_trivia.csv`](../sample_objects/master_trivia.csv): 895 questions, including 100 new additions reviewed against the original batches.
-- [`sample_objects/sets/`](../sample_objects/sets/): 38 numbered files containing exactly 23 questions each, plus [`trivia_remainder.csv`](../sample_objects/sets/trivia_remainder.csv) with the remaining 21 questions.
+- [`sample_objects/master_trivia.csv`](../sample_objects/master_trivia.csv) contains 919 questions across eight topics.
+- [`sample_objects/sets/`](../sample_objects/sets/) contains 39 numbered files of 23 questions each, plus [`trivia_remainder.csv`](../sample_objects/sets/trivia_remainder.csv) with the remaining 22 questions.
 
 The master and numbered sets include optional `topic` and `difficulty` columns. Each question has one of eight topics and an editorial rating from 1 (easiest) to 10 (hardest). For random samples, select the master and enable **Randomize question order**. The numbered sets mix topics and progress from easier to harder questions. With the default timings, a video needs to be at least 312.5 seconds long to show all 23 questions in a set.
 

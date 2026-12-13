@@ -1,8 +1,8 @@
 source_file,source_row,question,status,master_row,notes
 archive/sample_batch_02.csv,2,Which church father is known for his work Against Heresies?,retained,361,
 archive/sample_batch_02.csv,3,Which Old Testament prophet was a contemporary of Haggai?,retained,663,
-archive/sample_batch_02.csv,4,Who succeeded Moses as leader of Israel?,retained,877,
-archive/sample_batch_02.csv,5,Which council condemned Arius?,retained,888,
+archive/sample_batch_02.csv,4,Who succeeded Moses as leader of Israel?,retained,899,
+archive/sample_batch_02.csv,5,Which council condemned Arius?,retained,892,
 archive/sample_batch_02.csv,6,What was the name of Ruth's mother-in-law?,retained,351,
 archive/sample_batch_02.csv,7,Which king ordered the rebuilding of the Temple after the exile?,retained_clarified,701,See clarifications.csv for original and final wording.
 archive/sample_batch_02.csv,8,Who wrote the majority of the New Testament epistles?,retained_clarified,370,See clarifications.csv for original and final wording.
@@ -55,7 +55,7 @@ archive/sample_batch_02.csv,54,Which apostle was a tax collector?,retained,485,
 archive/sample_batch_02.csv,55,Who taught Apollos more accurately?,retained,240,
 archive/sample_batch_02.csv,56,Which prophet challenged Baal's prophets on Mount Carmel?,retained,353,
 archive/sample_batch_02.csv,57,What was the name of Isaac's wife?,retained,53,
-archive/sample_batch_02.csv,58,Which church father wrote On the Incarnation?,retained,892,
+archive/sample_batch_02.csv,58,Which church father wrote On the Incarnation?,retained,896,
 archive/sample_batch_02.csv,59,Who carried Jesus' cross?,retained,628,
 archive/sample_batch_02.csv,60,Which king was struck with leprosy for entering the Temple improperly?,retained,729,
 archive/sample_batch_02.csv,61,Who was the high priest when Samuel was a child?,retained,260,
@@ -65,7 +65,7 @@ archive/sample_batch_02.csv,64,Which church father was martyred in Smyrna?,retai
 archive/sample_batch_02.csv,65,Who hid the spies in Jericho?,retained,791,
 archive/sample_batch_02.csv,66,Which apostle preached to the Ethiopian eunuch?,retained_clarified,397,See clarifications.csv for original and final wording.
 archive/sample_batch_02.csv,67,Who was Jacob's oldest son?,retained,813,
-archive/sample_batch_02.csv,68,Which book contains the Hall of Faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_02.csv,68,Which book contains the Hall of Faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
 archive/sample_batch_02.csv,69,Who was known as the weeping prophet?,retained,9,
 archive/sample_batch_02.csv,70,Which church father defended the Trinity against Arianism?,retained_clarified,638,See clarifications.csv for original and final wording.
 archive/sample_batch_02.csv,71,Who succeeded Elijah?,retained,166,
@@ -82,7 +82,7 @@ archive/sample_batch_02.csv,81,Which prophet interpreted Nebuchadnezzar's dreams
 archive/sample_batch_02.csv,82,Who was Lydia?,retained,401,
 archive/sample_batch_02.csv,83,Which church father taught Gregory Nazianzen and Basil?,excluded_ambiguous,,Vague teacher attribution with a none-of-these answer; no clear historical referent.
 archive/sample_batch_02.csv,84,Who was David's closest friend among Saul's family?,retained,557,
-archive/sample_batch_02.csv,85,Which New Testament book is addressed to Theophilus?,retained_clarified,887,See clarifications.csv for original and final wording.
+archive/sample_batch_02.csv,85,Which New Testament book is addressed to Theophilus?,retained_clarified,912,See clarifications.csv for original and final wording.
 archive/sample_batch_02.csv,86,Who was the judge who made a rash vow concerning his daughter?,retained,677,
 archive/sample_batch_02.csv,87,Which council produced the definition of Christ's two natures?,retained,407,
 archive/sample_batch_02.csv,88,Who was the mother of King Lemuel according to Proverbs 31?,retained_clarified,862,See clarifications.csv for original and final wording.
@@ -90,8 +90,8 @@ archive/sample_batch_02.csv,89,Which apostle brought Nathanael to Jesus?,retaine
 archive/sample_batch_02.csv,90,Who was the Roman centurion converted in Acts 10?,retained,120,
 archive/sample_batch_02_part_001.csv,2,Which church father is known for his work Against Heresies?,duplicate_prompt,361,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_001.csv,3,Which Old Testament prophet was a contemporary of Haggai?,duplicate_prompt,663,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_02_part_001.csv,4,Who succeeded Moses as leader of Israel?,duplicate_prompt,877,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_02_part_001.csv,5,Which council condemned Arius?,duplicate_prompt,888,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_02_part_001.csv,4,Who succeeded Moses as leader of Israel?,duplicate_prompt,899,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_02_part_001.csv,5,Which council condemned Arius?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_001.csv,6,What was the name of Ruth's mother-in-law?,duplicate_prompt,351,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_001.csv,7,Which king ordered the rebuilding of the Temple after the exile?,duplicate_prompt,701,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_001.csv,8,Who wrote the majority of the New Testament epistles?,duplicate_prompt,370,Matching normalized prompt; choices or difficulty may differ.
@@ -144,7 +144,7 @@ archive/sample_batch_02_part_003.csv,10,Which apostle was a tax collector?,dupli
 archive/sample_batch_02_part_003.csv,11,Who taught Apollos more accurately?,duplicate_prompt,240,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,12,Which prophet challenged Baal's prophets on Mount Carmel?,duplicate_prompt,353,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,13,What was the name of Isaac's wife?,duplicate_prompt,53,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_02_part_003.csv,14,Which church father wrote On the Incarnation?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_02_part_003.csv,14,Which church father wrote On the Incarnation?,duplicate_prompt,896,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,15,Who carried Jesus' cross?,duplicate_prompt,628,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,16,Which king was struck with leprosy for entering the Temple improperly?,duplicate_prompt,729,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,17,Who was the high priest when Samuel was a child?,duplicate_prompt,260,Matching normalized prompt; choices or difficulty may differ.
@@ -154,7 +154,7 @@ archive/sample_batch_02_part_003.csv,20,Which church father was martyred in Smyr
 archive/sample_batch_02_part_003.csv,21,Who hid the spies in Jericho?,duplicate_prompt,791,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,22,Which apostle preached to the Ethiopian eunuch?,duplicate_prompt,397,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_003.csv,23,Who was Jacob's oldest son?,duplicate_prompt,813,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_02_part_004.csv,2,Which book contains the Hall of Faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_02_part_004.csv,2,Which book contains the Hall of Faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
 archive/sample_batch_02_part_004.csv,3,Who was known as the weeping prophet?,duplicate_prompt,9,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,4,Which church father defended the Trinity against Arianism?,duplicate_prompt,638,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,5,Who succeeded Elijah?,duplicate_prompt,166,Matching normalized prompt; choices or difficulty may differ.
@@ -171,13 +171,13 @@ archive/sample_batch_02_part_004.csv,15,Which prophet interpreted Nebuchadnezzar
 archive/sample_batch_02_part_004.csv,16,Who was Lydia?,duplicate_prompt,401,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,17,Which church father taught Gregory Nazianzen and Basil?,excluded_ambiguous,,Vague teacher attribution with a none-of-these answer; no clear historical referent.
 archive/sample_batch_02_part_004.csv,18,Who was David's closest friend among Saul's family?,duplicate_prompt,557,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_02_part_004.csv,19,Which New Testament book is addressed to Theophilus?,duplicate_prompt,887,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_02_part_004.csv,19,Which New Testament book is addressed to Theophilus?,duplicate_prompt,912,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,20,Who was the judge who made a rash vow concerning his daughter?,duplicate_prompt,677,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,21,Which council produced the definition of Christ's two natures?,duplicate_prompt,407,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,22,Who was the mother of King Lemuel according to Proverbs 31?,duplicate_prompt,862,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,23,Which apostle brought Nathanael to Jesus?,duplicate_prompt,36,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_02_part_004.csv,24,Who was the Roman centurion converted in Acts 10?,duplicate_prompt,120,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03.csv,2,Who led Israel into Canaan after Moses died?,duplicate_fact,877,Same tested fact as: Who succeeded Moses as leader of Israel?
+archive/sample_batch_03.csv,2,Who led Israel into Canaan after Moses died?,duplicate_fact,899,Same tested fact as: Who succeeded Moses as leader of Israel?
 archive/sample_batch_03.csv,3,Which city did Israel march around before its walls fell?,retained,831,
 archive/sample_batch_03.csv,4,Who was the mother of Samuel?,duplicate_prompt,464,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,5,Which Gospel begins with 'In the beginning was the Word'?,retained,164,
@@ -225,7 +225,7 @@ archive/sample_batch_03.csv,46,Which New Testament book is addressed to a runawa
 archive/sample_batch_03.csv,47,Who taught Apollos more accurately?,duplicate_prompt,240,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,48,Who was Timothy's mother?,retained,194,
 archive/sample_batch_03.csv,49,Who was Timothy's grandmother?,retained,632,
-archive/sample_batch_03.csv,50,Which New Testament book is addressed to Theophilus?,duplicate_prompt,887,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03.csv,50,Which New Testament book is addressed to Theophilus?,duplicate_prompt,912,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,51,Who was the Roman centurion converted in Acts 10?,duplicate_prompt,120,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,52,Which judge defeated Midian with 300 men?,duplicate_fact,743,Same tested fact as: Who was the judge that defeated Midian with 300 men?
 archive/sample_batch_03.csv,53,Which judge made a rash vow concerning his daughter?,duplicate_fact,677,Same tested fact as: Who was the judge who made a rash vow concerning his daughter?
@@ -269,7 +269,7 @@ archive/sample_batch_03.csv,90,Which man wanted to buy the power to give the Hol
 archive/sample_batch_03.csv,91,Which silversmith stirred up opposition to Paul in Ephesus?,retained,548,
 archive/sample_batch_03.csv,92,Which ruler heard Paul's defense with Bernice?,retained,639,
 archive/sample_batch_03.csv,93,Which proconsul dismissed charges against Paul in Corinth?,retained,594,
-archive/sample_batch_03.csv,94,Which book contains the Hall of Faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_03.csv,94,Which book contains the Hall of Faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
 archive/sample_batch_03.csv,95,Which epistle emphasizes that faith without works is dead?,retained,652,
 archive/sample_batch_03.csv,96,Which book says all Scripture is breathed out by God?,retained,609,
 archive/sample_batch_03.csv,97,Which church was told it had abandoned its first love in Revelation?,retained,35,
@@ -295,7 +295,7 @@ archive/sample_batch_03.csv,116,Which church father wrote Against Heresies?,dupl
 archive/sample_batch_03.csv,117,Which church father translated the Bible into Latin in the Vulgate tradition?,duplicate_fact,80,Same tested fact as: Which church father translated the Bible into Latin (the Vulgate)?
 archive/sample_batch_03.csv,118,Which church father wrote The City of God?,duplicate_prompt,724,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,119,Which church father was known as the 'Golden-Mouthed' preacher?,duplicate_prompt,19,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03.csv,120,Which church father wrote On the Incarnation?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03.csv,120,Which church father wrote On the Incarnation?,duplicate_prompt,896,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,121,Which church father was bishop of Hippo?,duplicate_prompt,127,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,122,Which church father was a disciple of the apostle John according to early tradition?,duplicate_fact,662,Same tested fact as: Which church father was a disciple of the Apostle John according to tradition?
 archive/sample_batch_03.csv,123,Which church father was martyred in Smyrna?,duplicate_prompt,861,Matching normalized prompt; choices or difficulty may differ.
@@ -310,7 +310,7 @@ archive/sample_batch_03.csv,131,Which church father defended Nicene orthodoxy ag
 archive/sample_batch_03.csv,132,Which early Christian writing begins with a greeting from the church of Rome to the church of Corinth?,retained,321,
 archive/sample_batch_03.csv,133,Which early Christian manual begins by describing the Two Ways?,retained,270,
 archive/sample_batch_03.csv,134,Which church father wrote letters on the way to martyrdom in Rome around the early second century?,retained,759,
-archive/sample_batch_03.csv,135,Which council condemned Arius?,duplicate_prompt,888,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03.csv,135,Which council condemned Arius?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03.csv,136,Which council affirmed the full deity of the Holy Spirit in the Nicene-Constantinopolitan Creed?,duplicate_fact,502,Same tested fact as: Which council affirmed the full deity of the Holy Spirit?
 archive/sample_batch_03.csv,137,Which council condemned Nestorius?,retained,68,
 archive/sample_batch_03.csv,138,Which council produced the Definition concerning Christ's two natures?,duplicate_fact,407,Same tested fact as: Which council produced the definition of Christ's two natures?
@@ -342,7 +342,7 @@ archive/sample_batch_03.csv,163,Which Hebrew word is often rendered 'peace' and 
 archive/sample_batch_03.csv,164,Which Hebrew term is often used for covenant loyalty or steadfast love?,retained,309,
 archive/sample_batch_03.csv,165,Which doctrine concerns God's final judgment and the last things?,retained,380,
 archive/sample_batch_03.csv,166,Which doctrine concerns salvation?,retained,81,
-archive/sample_batch_03_part_001.csv,2,Who led Israel into Canaan after Moses died?,duplicate_fact,877,Same tested fact as: Who succeeded Moses as leader of Israel?
+archive/sample_batch_03_part_001.csv,2,Who led Israel into Canaan after Moses died?,duplicate_fact,899,Same tested fact as: Who succeeded Moses as leader of Israel?
 archive/sample_batch_03_part_001.csv,3,Which city did Israel march around before its walls fell?,duplicate_prompt,831,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_001.csv,4,Who was the mother of Samuel?,duplicate_prompt,464,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_001.csv,5,Which Gospel begins with 'In the beginning was the Word'?,duplicate_prompt,164,Matching normalized prompt; choices or difficulty may differ.
@@ -390,7 +390,7 @@ archive/sample_batch_03_part_002.csv,23,Which New Testament book is addressed to
 archive/sample_batch_03_part_002.csv,24,Who taught Apollos more accurately?,duplicate_prompt,240,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_003.csv,2,Who was Timothy's mother?,duplicate_prompt,194,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_003.csv,3,Who was Timothy's grandmother?,duplicate_prompt,632,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03_part_003.csv,4,Which New Testament book is addressed to Theophilus?,duplicate_prompt,887,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03_part_003.csv,4,Which New Testament book is addressed to Theophilus?,duplicate_prompt,912,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_003.csv,5,Who was the Roman centurion converted in Acts 10?,duplicate_prompt,120,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_003.csv,6,Which judge defeated Midian with 300 men?,duplicate_fact,743,Same tested fact as: Who was the judge that defeated Midian with 300 men?
 archive/sample_batch_03_part_003.csv,7,Which judge made a rash vow concerning his daughter?,duplicate_fact,677,Same tested fact as: Who was the judge who made a rash vow concerning his daughter?
@@ -434,7 +434,7 @@ archive/sample_batch_03_part_004.csv,21,Which man wanted to buy the power to giv
 archive/sample_batch_03_part_004.csv,22,Which silversmith stirred up opposition to Paul in Ephesus?,duplicate_prompt,548,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_004.csv,23,Which ruler heard Paul's defense with Bernice?,duplicate_prompt,639,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_004.csv,24,Which proconsul dismissed charges against Paul in Corinth?,duplicate_prompt,594,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03_part_005.csv,2,Which book contains the Hall of Faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_03_part_005.csv,2,Which book contains the Hall of Faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
 archive/sample_batch_03_part_005.csv,3,Which epistle emphasizes that faith without works is dead?,duplicate_prompt,652,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_005.csv,4,Which book says all Scripture is breathed out by God?,duplicate_prompt,609,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_005.csv,5,Which church was told it had abandoned its first love in Revelation?,duplicate_prompt,35,Matching normalized prompt; choices or difficulty may differ.
@@ -460,7 +460,7 @@ archive/sample_batch_03_part_005.csv,24,Which church father wrote Against Heresi
 archive/sample_batch_03_part_006.csv,2,Which church father translated the Bible into Latin in the Vulgate tradition?,duplicate_fact,80,Same tested fact as: Which church father translated the Bible into Latin (the Vulgate)?
 archive/sample_batch_03_part_006.csv,3,Which church father wrote The City of God?,duplicate_prompt,724,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,4,Which church father was known as the 'Golden-Mouthed' preacher?,duplicate_prompt,19,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03_part_006.csv,5,Which church father wrote On the Incarnation?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03_part_006.csv,5,Which church father wrote On the Incarnation?,duplicate_prompt,896,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,6,Which church father was bishop of Hippo?,duplicate_prompt,127,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,7,Which church father was a disciple of the apostle John according to early tradition?,duplicate_fact,662,Same tested fact as: Which church father was a disciple of the Apostle John according to tradition?
 archive/sample_batch_03_part_006.csv,8,Which church father was martyred in Smyrna?,duplicate_prompt,861,Matching normalized prompt; choices or difficulty may differ.
@@ -475,7 +475,7 @@ archive/sample_batch_03_part_006.csv,16,Which church father defended Nicene orth
 archive/sample_batch_03_part_006.csv,17,Which early Christian writing begins with a greeting from the church of Rome to the church of Corinth?,duplicate_prompt,321,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,18,Which early Christian manual begins by describing the Two Ways?,duplicate_prompt,270,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,19,Which church father wrote letters on the way to martyrdom in Rome around the early second century?,duplicate_prompt,759,Matching normalized prompt; choices or difficulty may differ.
-archive/sample_batch_03_part_006.csv,20,Which council condemned Arius?,duplicate_prompt,888,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_03_part_006.csv,20,Which council condemned Arius?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,21,Which council affirmed the full deity of the Holy Spirit in the Nicene-Constantinopolitan Creed?,duplicate_fact,502,Same tested fact as: Which council affirmed the full deity of the Holy Spirit?
 archive/sample_batch_03_part_006.csv,22,Which council condemned Nestorius?,duplicate_prompt,68,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_03_part_006.csv,23,Which council produced the Definition concerning Christ's two natures?,duplicate_fact,407,Same tested fact as: Which council produced the definition of Christ's two natures?
@@ -511,7 +511,7 @@ archive/sample_batch_04_part_001.csv,2,Who was the first son born to Adam and Ev
 archive/sample_batch_04_part_001.csv,3,Which animal spoke to Balaam?,retained,577,
 archive/sample_batch_04_part_001.csv,4,Who was the father of King Solomon?,retained,809,
 archive/sample_batch_04_part_001.csv,5,Which sea did Moses lead Israel through?,retained,48,
-archive/sample_batch_04_part_001.csv,6,Who was the mother of Isaac?,retained,878,
+archive/sample_batch_04_part_001.csv,6,Who was the mother of Isaac?,retained,877,
 archive/sample_batch_04_part_001.csv,7,Which disciple walked on water toward Jesus?,retained,416,
 archive/sample_batch_04_part_001.csv,8,Which book tells the story of Queen Esther?,retained,49,
 archive/sample_batch_04_part_001.csv,9,Who was the high priest when Hannah prayed for a son?,duplicate_fact,260,Same tested fact as: Who was the high priest when Samuel was a child?
@@ -526,7 +526,7 @@ archive/sample_batch_04_part_001.csv,17,Which Old Testament book begins with the
 archive/sample_batch_04_part_001.csv,18,Which prophet bought a field at Anathoth?,retained,311,
 archive/sample_batch_04_part_001.csv,19,Who was the father of King Hezekiah?,retained,500,
 archive/sample_batch_04_part_001.csv,20,Which council affirmed the term Theotokos for Mary?,retained,799,
-archive/sample_batch_04_part_001.csv,21,Which church father wrote On the Incarnation?,duplicate_prompt,892,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_batch_04_part_001.csv,21,Which church father wrote On the Incarnation?,duplicate_prompt,896,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_batch_04_part_001.csv,22,Which prophet saw four horns and four craftsmen?,retained,524,
 archive/sample_batch_04_part_001.csv,23,Which New Testament letter mentions Onesimus by name?,duplicate_fact,658,Same tested fact as: Which epistle is addressed to a runaway slave's master?
 archive/sample_batch_04_part_001.csv,24,Which Persian official opposed Nehemiah with Sanballat?,retained_clarified,477,See clarifications.csv for original and final wording.
@@ -542,7 +542,7 @@ archive/sample_batch_04_part_002.csv,9,Which woman was a seller of purple cloth?
 archive/sample_batch_04_part_002.csv,10,Which king dreamed of a statue with feet of iron and clay?,retained,102,
 archive/sample_batch_04_part_002.csv,11,Who replaced Judas among the twelve apostles?,retained,536,
 archive/sample_batch_04_part_002.csv,12,Which book contains the armor of God passage?,retained,651,
-archive/sample_batch_04_part_002.csv,13,Who was Moses' father-in-law?,retained_clarified,886,See clarifications.csv for original and final wording.
+archive/sample_batch_04_part_002.csv,13,Who was Moses' father-in-law?,retained_clarified,890,See clarifications.csv for original and final wording.
 archive/sample_batch_04_part_002.csv,14,Which prophet was told to name his son Maher-shalal-hash-baz?,retained,727,
 archive/sample_batch_04_part_002.csv,15,Which city was destroyed along with Sodom?,retained,601,
 archive/sample_batch_04_part_002.csv,16,Which apostle raised Tabitha from the dead?,retained,611,
@@ -561,10 +561,10 @@ archive/sample_batch_04_part_003.csv,4,Who was sold by his brothers into Egypt?,
 archive/sample_batch_04_part_003.csv,5,Which river did John the Baptist use for baptizing?,retained,647,
 archive/sample_batch_04_part_003.csv,6,Who was the sister of Mary and Lazarus?,retained,718,
 archive/sample_batch_04_part_003.csv,7,Which king spared Agag and lost God's favor?,retained,857,
-archive/sample_batch_04_part_003.csv,8,Which prophet succeeded Moses as leader only after Moses died?,duplicate_fact,877,Same tested fact as: Who succeeded Moses as leader of Israel?
+archive/sample_batch_04_part_003.csv,8,Which prophet succeeded Moses as leader only after Moses died?,duplicate_fact,899,Same tested fact as: Who succeeded Moses as leader of Israel?
 archive/sample_batch_04_part_003.csv,9,What was the name of Abraham's servant who sought a wife for Isaac?,excluded_ambiguous,,The servant in Genesis 24 is unnamed; identifying him with Eliezer is an inference.
 archive/sample_batch_04_part_003.csv,10,Which apostle was also called Didymus?,retained,146,
-archive/sample_batch_04_part_003.csv,11,Which book records Paul's shipwreck on Malta?,retained,880,
+archive/sample_batch_04_part_003.csv,11,Which book records Paul's shipwreck on Malta?,retained,879,
 archive/sample_batch_04_part_003.csv,12,Who helped Paul after his conversion in Jerusalem?,retained,470,
 archive/sample_batch_04_part_003.csv,13,Which prophet confronted King Ahab about Naboth's vineyard?,retained,495,
 archive/sample_batch_04_part_003.csv,14,Which son of David rebelled and was caught by his hair?,retained_clarified,354,See clarifications.csv for original and final wording.
@@ -581,7 +581,7 @@ archive/sample_batch_04_part_003.csv,24,Which king of Assyria captured Samaria?,
 archive/sample_batch_04_part_003.csv,25,Which Latin phrase means from the Son in the Nicene Creed controversy?,retained,528,
 archive/sample_batch_04_part_004.csv,2,Who interpreted dreams while imprisoned in Egypt?,retained,738,
 archive/sample_batch_04_part_004.csv,3,What was the name of Adam's wife?,retained,646,
-archive/sample_batch_04_part_004.csv,4,Who led Israel in song after crossing the sea?,retained_clarified,881,See clarifications.csv for original and final wording.
+archive/sample_batch_04_part_004.csv,4,Who led Israel in song after crossing the sea?,retained_clarified,903,See clarifications.csv for original and final wording.
 archive/sample_batch_04_part_004.csv,5,Which apostle was the brother of John?,retained,534,
 archive/sample_batch_04_part_004.csv,6,Which Gospel was written by a physician according to tradition?,duplicate_fact,578,Same tested fact as: Which Gospel was written by a physician?
 archive/sample_batch_04_part_004.csv,7,Who was the father of Isaac?,retained,695,
@@ -614,8 +614,8 @@ archive/sample_batch_04_part_005.csv,9,Which priest found the Book of the Law un
 archive/sample_batch_04_part_005.csv,10,Which woman drove a tent peg through Sisera?,duplicate_fact,497,Same tested fact as: Who killed Sisera?
 archive/sample_batch_04_part_005.csv,11,Which apostle was known as the son of encouragement?,retained_clarified,489,See clarifications.csv for original and final wording.
 archive/sample_batch_04_part_005.csv,12,Which king of Israel built Samaria?,retained,88,
-archive/sample_batch_04_part_005.csv,13,Which New Testament book contains the hall of faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
-archive/sample_batch_04_part_005.csv,14,Which prophet ministered during the days of Uzziah Jotham Ahaz and Hezekiah?,retained,889,
+archive/sample_batch_04_part_005.csv,13,Which New Testament book contains the hall of faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_04_part_005.csv,14,Which prophet ministered during the days of Uzziah Jotham Ahaz and Hezekiah?,retained,913,
 archive/sample_batch_04_part_005.csv,15,Who was the scribe sent by Artaxerxes to teach the Law?,retained,629,
 archive/sample_batch_04_part_005.csv,16,Which book includes the phrase vanity of vanities?,retained_clarified,538,See clarifications.csv for original and final wording.
 archive/sample_batch_04_part_005.csv,17,Which apostle met Jesus on the road to Damascus?,retained,50,
@@ -681,7 +681,7 @@ archive/sample_batch_05_part_003.csv,4,Which wisdom book tells of a righteous ma
 archive/sample_batch_05_part_003.csv,5,In the standard Christian Old Testament ordering which book comes immediately after Proverbs?,retained_clarified,187,See clarifications.csv for original and final wording.
 archive/sample_batch_05_part_003.csv,6,Which prophet described himself as a shepherd from Tekoa?,retained,423,
 archive/sample_batch_05_part_003.csv,7,How many friends initially came together to comfort Job?,retained,535,
-archive/sample_batch_05_part_003.csv,8,Which book says that the fear of the Lord is the beginning of knowledge?,retained,883,
+archive/sample_batch_05_part_003.csv,8,Which book says that the fear of the Lord is the beginning of knowledge?,retained,904,
 archive/sample_batch_05_part_003.csv,9,What touched Isaiah's lips in his Temple vision?,retained,421,
 archive/sample_batch_05_part_003.csv,10,How many of Daniel's companions were thrown into the fiery furnace?,retained,97,
 archive/sample_batch_05_part_003.csv,11,Which book says there is a time for every purpose under heaven?,retained,561,
@@ -750,7 +750,7 @@ archive/sample_batch_05_part_005.csv,25,With which neighboring church were the C
 archive/sample_batch_05_part_006.csv,2,According to Hebrews who is the great high priest who passed through the heavens?,retained,347,
 archive/sample_batch_05_part_006.csv,3,How many churches receive individual messages in Revelation chapters 2 and 3?,retained,117,
 archive/sample_batch_05_part_006.csv,4,Which New Testament book describes a new heaven and a new earth near its end?,retained,417,
-archive/sample_batch_05_part_006.csv,5,In which chapter of Hebrews is the long catalog of witnesses of faith?,duplicate_fact,884,Same tested fact as: Which chapter is often called the 'faith chapter'?
+archive/sample_batch_05_part_006.csv,5,In which chapter of Hebrews is the long catalog of witnesses of faith?,duplicate_fact,885,Same tested fact as: Which chapter is often called the 'faith chapter'?
 archive/sample_batch_05_part_006.csv,6,According to James what should a person ask God for when lacking it?,retained,672,
 archive/sample_batch_05_part_006.csv,7,Which general epistle calls believers a chosen race and a royal priesthood?,retained,493,
 archive/sample_batch_05_part_006.csv,8,In Hebrews what is sharper than any two-edged sword?,retained,512,
@@ -823,7 +823,7 @@ archive/sample_batch_05_part_009.csv,2,Who founded the Salvation Army with Cathe
 archive/sample_batch_05_part_009.csv,3,Who was the principal founder of the Society of Jesus?,retained,57,
 archive/sample_batch_05_part_009.csv,4,Which emperor issued the Edict of Thessalonica jointly with Gratian and Valentinian II in 380?,retained,364,
 archive/sample_batch_05_part_009.csv,5,What year conventionally marks the Great Schism between Rome and Constantinople?,retained,265,
-archive/sample_batch_05_part_009.csv,6,Who led the Methodist movement alongside his brother Charles?,retained,879,
+archive/sample_batch_05_part_009.csv,6,Who led the Methodist movement alongside his brother Charles?,retained,900,
 archive/sample_batch_05_part_009.csv,7,Who baptized Augustine in Milan?,retained,819,
 archive/sample_batch_05_part_009.csv,8,Who wrote the Summa Theologiae?,retained_clarified,59,See clarifications.csv for original and final wording.
 archive/sample_batch_05_part_009.csv,9,Which council clarified Roman Catholic doctrine in response to the Protestant Reformation?,retained,425,
@@ -834,7 +834,7 @@ archive/sample_batch_05_part_009.csv,13,What issue stood at the center of Byzant
 archive/sample_batch_05_part_009.csv,14,Who developed a satisfaction account of the atonement in Cur Deus Homo?,retained,198,
 archive/sample_batch_05_part_009.csv,15,Which medieval abbess wrote the visionary work Scivias?,retained,133,
 archive/sample_batch_05_part_009.csv,16,Which ecumenical council convened in 553 under Justinian I?,retained,91,
-archive/sample_batch_05_part_009.csv,17,Which theologian defended two wills in Christ and suffered the loss of his tongue and right hand?,retained,896,
+archive/sample_batch_05_part_009.csv,17,Which theologian defended two wills in Christ and suffered the loss of his tongue and right hand?,retained,898,
 archive/sample_batch_05_part_009.csv,18,Which Burgundian abbey became the center of a major tenth-century monastic reform?,retained,568,
 archive/sample_batch_05_part_009.csv,19,Which council in 1215 defined transubstantiation and required annual confession?,retained,433,
 archive/sample_batch_05_part_009.csv,20,At which council was Jan Hus condemned in 1415?,retained,182,
@@ -851,7 +851,7 @@ archive/sample_batch_05_part_010.csv,6,Whose servant was Gehazi?,retained,77,
 archive/sample_batch_05_part_010.csv,7,Who was the chief tabernacle craftsman from the tribe of Judah?,retained,382,
 archive/sample_batch_05_part_010.csv,8,For how many years had Aeneas been bedridden before Peter healed him?,retained,367,
 archive/sample_batch_05_part_010.csv,9,Which daughter-in-law of Judah gave birth to Perez and Zerah?,retained,815,
-archive/sample_batch_05_part_010.csv,10,Who produced the first complete printed English Bible in 1535?,retained,890,
+archive/sample_batch_05_part_010.csv,10,Who produced the first complete printed English Bible in 1535?,retained,895,
 archive/sample_batch_05_part_010.csv,11,Which count sponsored the Moravian renewal at Herrnhut?,retained,158,
 archive/sample_batch_05_part_010.csv,12,What name is given to the ancient Greek translation of the Hebrew Scriptures?,retained,447,
 archive/sample_batch_05_part_010.csv,13,Which monk wrote the Rule that became influential in Western monasticism?,retained,217,
@@ -861,7 +861,7 @@ archive/sample_batch_05_part_010.csv,16,Whom did Paul call his fellow prisoner i
 archive/sample_batch_05_part_010.csv,17,Which Syriac theologian and hymn writer is known as the Harp of the Holy Spirit?,retained,619,
 archive/sample_batch_05_part_010.csv,18,Which surviving work by Patrick recounts his calling and mission in Ireland?,retained,312,
 archive/sample_batch_05_part_010.csv,19,Which English synod in 664 chose the Roman calculation of Easter?,retained,161,
-archive/sample_batch_05_part_010.csv,20,Whose sayings form Proverbs chapter 30?,retained,894,
+archive/sample_batch_05_part_010.csv,20,Whose sayings form Proverbs chapter 30?,retained,897,
 archive/sample_batch_05_part_010.csv,21,Which American Baptist missionary translated the Bible into Burmese?,retained,65,
 archive/sample_batch_05_part_010.csv,22,According to Zephaniah 1:1 who was the prophet's father?,retained,438,
 archive/sample_batch_05_part_010.csv,23,Which second-century apologist wrote A Plea for the Christians?,retained,874,
@@ -885,7 +885,7 @@ archive/sample_batch_06_part_001.csv,16,How many cycles of seven years were coun
 archive/sample_batch_06_part_001.csv,17,What happened to a clay pot used to boil a sin offering?,retained,20,
 archive/sample_batch_06_part_001.csv,18,In which month was the delayed Passover observed?,retained,228,
 archive/sample_batch_06_part_001.csv,19,When did Deuteronomy require a body hung on a tree to be buried?,retained,150,
-archive/sample_batch_06_part_001.csv,20,Which plant accompanied the birds and cedarwood in a cleansing rite?,retained,893,
+archive/sample_batch_06_part_001.csv,20,Which plant accompanied the birds and cedarwood in a cleansing rite?,retained,919,
 archive/sample_batch_06_part_001.csv,21,Which numbered herd or flock animal passing under the rod became holy to the Lord?,retained,725,
 archive/sample_batch_06_part_001.csv,22,What event allowed a protected manslayer to return home?,retained,547,
 archive/sample_batch_06_part_001.csv,23,What coated the stones on which Israel was to write the Law?,retained,829,
@@ -932,7 +932,7 @@ archive/sample_batch_06_part_003.csv,15,How many warriors form the guard in Solo
 archive/sample_batch_06_part_003.csv,16,How many psalms carry the heading A Song of Ascents?,retained,641,
 archive/sample_batch_06_part_003.csv,17,Whose men copied the proverbs beginning in Proverbs 25?,retained,824,
 archive/sample_batch_06_part_003.csv,18,In Ecclesiastes' story of a besieged little city who had the wisdom to deliver it?,retained,434,
-archive/sample_batch_06_part_003.csv,19,In Song of Songs which city joins Jerusalem in a comparison of the beloved?,retained,895,
+archive/sample_batch_06_part_003.csv,19,In Song of Songs which city joins Jerusalem in a comparison of the beloved?,retained,920,
 archive/sample_batch_06_part_003.csv,20,Who is named as Elihu's father in Job?,retained,346,
 archive/sample_batch_06_part_003.csv,21,Who is named in Psalm 7's superscription as a Benjaminite?,retained,576,
 archive/sample_batch_06_part_003.csv,22,Who is named as Agur's father in Proverbs 30?,retained,805,
@@ -995,7 +995,7 @@ archive/sample_batch_06_part_006.csv,6,Why did John weep before the Lamb appeare
 archive/sample_batch_06_part_006.csv,7,James compares a hearer who does not act to someone doing what?,retained,282,
 archive/sample_batch_06_part_006.csv,8,Which prophet in Acts predicted a severe famine during Claudius's reign?,retained,85,
 archive/sample_batch_06_part_006.csv,9,Whose people told the writer of 1 Corinthians about quarrels in the church?,retained,404,
-archive/sample_batch_06_part_006.csv,10,In Galatians which coworker was not compelled to be circumcised?,retained,891,
+archive/sample_batch_06_part_006.csv,10,In Galatians which coworker was not compelled to be circumcised?,retained,918,
 archive/sample_batch_06_part_006.csv,11,What was under the feet of the woman clothed with the sun in Revelation 12?,retained,838,
 archive/sample_batch_06_part_006.csv,12,Which god did the Lystra crowd identify with Paul because he was the chief speaker?,retained,243,
 archive/sample_batch_06_part_006.csv,13,Who is sent in Ephesians to report the writer's circumstances and encourage the church?,retained,757,
@@ -1119,7 +1119,7 @@ archive/sample_of_100_trivia_questions.csv,10,Which apostle denied Jesus three t
 archive/sample_of_100_trivia_questions.csv,11,Which book immediately follows Obadiah in the Protestant Old Testament?,retained,752,
 archive/sample_of_100_trivia_questions.csv,12,Who was Joshua's father?,retained,490,
 archive/sample_of_100_trivia_questions.csv,13,Which woman hid the Israelite spies in Jericho?,duplicate_fact,791,Same tested fact as: Who hid the spies in Jericho?
-archive/sample_of_100_trivia_questions.csv,14,Who was Moses' father-in-law?,duplicate_prompt,886,Matching normalized prompt; choices or difficulty may differ.
+archive/sample_of_100_trivia_questions.csv,14,Who was Moses' father-in-law?,duplicate_prompt,890,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_of_100_trivia_questions.csv,15,Which tribe was set apart for priestly service in Israel?,duplicate_fact,10,Same tested fact as: Which tribe was set apart for service at the Tabernacle?
 archive/sample_of_100_trivia_questions.csv,16,Who was the first high priest of Israel?,retained,443,
 archive/sample_of_100_trivia_questions.csv,17,Which king of Judah found the Book of the Law during temple repairs?,duplicate_fact,125,Same tested fact as: Which king was known for discovering the Book of the Law during Temple repairs?
@@ -1148,7 +1148,7 @@ archive/sample_of_100_trivia_questions.csv,39,Who was the first Christian martyr
 archive/sample_of_100_trivia_questions.csv,40,Who accompanied Paul on his first missionary journey?,duplicate_fact,608,Same tested fact as: Who was Paul's companion on his first missionary journey?
 archive/sample_of_100_trivia_questions.csv,41,Which runaway slave is central to Paul's letter to Philemon?,duplicate_fact,658,Same tested fact as: Which epistle is addressed to a runaway slave's master?
 archive/sample_of_100_trivia_questions.csv,42,Which New Testament book is addressed to 'the twelve tribes in the Dispersion'?,retained,704,
-archive/sample_of_100_trivia_questions.csv,43,Which chapter is often called the 'faith chapter'?,retained,884,
+archive/sample_of_100_trivia_questions.csv,43,Which chapter is often called the 'faith chapter'?,retained,885,
 archive/sample_of_100_trivia_questions.csv,44,Which book contains the fruit of the Spirit?,duplicate_prompt,6,Matching normalized prompt; choices or difficulty may differ.
 archive/sample_of_100_trivia_questions.csv,45,Which epistle contains the armor of God passage?,duplicate_fact,651,Same tested fact as: Which book contains the armor of God passage?
 archive/sample_of_100_trivia_questions.csv,46,Which church in Revelation was described as lukewarm?,duplicate_fact,168,Same tested fact as: Which church in Revelation was lukewarm?
@@ -1163,7 +1163,7 @@ archive/sample_of_100_trivia_questions.csv,54,What doctrine teaches that Scriptu
 archive/sample_of_100_trivia_questions.csv,55,Which Reformer wrote Institutes of the Christian Religion?,duplicate_fact,816,Same tested fact as: Which theologian wrote Institutes of the Christian Religion?
 archive/sample_of_100_trivia_questions.csv,56,Which man is widely associated with beginning the Protestant Reformation in 1517?,duplicate_fact,533,Same tested fact as: Which Reformer posted the Ninety-Five Theses?
 archive/sample_of_100_trivia_questions.csv,57,What document is Martin Luther traditionally said to have posted in 1517?,duplicate_fact,533,Same tested fact as: Which Reformer posted the Ninety-Five Theses?
-archive/sample_of_100_trivia_questions.csv,58,Which council addressed Arianism in AD 325?,duplicate_fact,888,Same tested fact as: Which council condemned Arius?
+archive/sample_of_100_trivia_questions.csv,58,Which council addressed Arianism in AD 325?,duplicate_fact,892,Same tested fact as: Which council condemned Arius?
 archive/sample_of_100_trivia_questions.csv,59,Which fourth-century bishop strongly opposed Arianism?,duplicate_fact,638,Same tested fact as: Which church father defended the Trinity against Arianism?
 archive/sample_of_100_trivia_questions.csv,60,Which church father wrote Confessions and City of God?,duplicate_fact,724,Same tested fact as: Which church father wrote The City of God?
 archive/sample_of_100_trivia_questions.csv,61,Which church father is known for a sermon condemning slavery and slave markets?,retained,252,
