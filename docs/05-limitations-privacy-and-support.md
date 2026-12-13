@@ -3,7 +3,7 @@
 ## Current Limitations
 
 - The downloadable app supports Apple Silicon Macs running macOS 14 or later. A Windows x64 installer preview is under qualification for Windows 10 22H2 and Windows 11; it is not yet a published download.
-- The Microsoft Store submission for Windows x64 is awaiting certification. Publication is on hold pending qualification and approval. See the [Store qualification checklist](../tasks/windows_store_qualification.md).
+- The Microsoft Store submission for Windows x64 passed certification. Publication is on hold pending qualification and approval. See the [Store qualification checklist](../tasks/windows_store_qualification.md).
 - The Windows candidate bundles source-built FFmpeg/x264/zlib. Its built-in input codecs remain enabled, but optional external decoders such as libaom/libdav1d for AV1 are not included. Source users can use a different FFmpeg installation when an unsupported input codec is needed.
 - The current downloadable preview is ad-hoc signed, but is not signed with an Apple Developer ID or notarized, so macOS may require its per-app **Open Anyway** override on first launch.
 - Typography and the lower-screen panel layout are fixed. Panel colors can be selected from five curated themes (`classic`, `midnight`, `emerald`, `crimson`, `light`) via `--theme` or the GUI **Advanced** tab, but arbitrary custom colors are not yet supported.

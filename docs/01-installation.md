@@ -112,8 +112,8 @@ records the remaining checks; installing a candidate is not release approval.
 
 ## Microsoft Store MSIX Candidates
 
-**The Microsoft Store app is not published yet.** Maintainers are preparing app
-`0.1.1` as Store package `1.0.1.0`. The separate
+**The Microsoft Store app is not published yet.** Microsoft certified Store package
+`1.0.1.0` (app `0.1.1`). The separate
 `trivia-countdown-windows-store-x64` workflow artifact contains the unsigned MSIX,
 matching FFmpeg source archive, and an MSIX-specific checksum file. It is a Store
 upload artifact, not a double-click-installable public download. Do not use the

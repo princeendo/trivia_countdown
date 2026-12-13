@@ -4,9 +4,9 @@ Recorded on 2026-10-18. This roadmap tracks the next release, Homebrew,
 Microsoft Store distribution, and an installation website. It records planned
 work, not the availability or approval of those distribution channels.
 
-## Release preparation (2026-12-11)
+## Release preparation (2026-12-13)
 
-Submission 1 entered certification before the GitHub prerelease. Manual publishing
+Submission 1 passed Microsoft certification. Manual publishing
 is enabled. Keep the Store on hold pending source access and qualification.
 
 The [private v0.1.1 draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
@@ -336,7 +336,8 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 ### STORE-006 — Complete certification and verify Store installation
 
 - [ ] **Status: IN PROGRESS. Dependencies: STORE-005.**
-- Resolve certification feedback, publish the free listing, and install from
+- Partner Center showed **Ready to publish** on 2026-12-13. After source access
+  and qualification sign-off, obtain approval, publish the free listing and install from
   the actual Store. Recheck launch, preview, render, sample access, and updates
   when a newer Store version is available.
 - **Done when:** certification and public listing are confirmed, a Store-installed

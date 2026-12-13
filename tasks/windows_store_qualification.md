@@ -1,8 +1,8 @@
 # Microsoft Store MSIX Qualification
 
-**Status: IN CERTIFICATION. PUBLICATION ON HOLD.**
+**Status: CERTIFICATION PASSED. PUBLICATION ON HOLD.**
 The Windows CI build and local automated installed-package checks passed.
-WACK reported an optional failure and a DPI warning. Partner Center showed Submission 1 in certification with manual publishing enabled.
+WACK reported an optional failure and a DPI warning. Manual publishing remains enabled.
 Manual checks, source/license approval and live-system qualification remain open.
 The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not check an unobserved result.
 
@@ -191,11 +191,16 @@ The standalone installer and Store-signed build require separate testing.
   verified **Complete** on the overview while Submission 1 remained **In draft**.
 - [x] Saved the runFullTrust explanation and manual hold. Partner Center marked
   Properties and Store listings complete. The maintainer submitted Submission 1
-  before the planned qualification sequence was complete. Certification is pending.
+  before the planned qualification sequence was complete.
+- [x] On 2026-12-13, [Partner Center](https://partner.microsoft.com/en-us/dashboard/products/9PBDS94C8XD0/overview)
+  confirmed that Submission 1 passed certification and showed **Ready to publish**.
+  Publishing requires a manual action.
+- [x] Rechecked on 2026-12-13. The local Store source verifier passed against
+  the original CI MSIX. The archive hash matched the Store asset digest in the
+  private v0.1.1 draft. The anonymous checksum request still returned HTTP 404.
 - [ ] Verify the public Store-specific source link and finish outstanding approvals
   before choosing **Publish now**. No separate-machine or human review is implied.
-- [ ] Record certification outcome separately from successful upload. Resolve
-  feedback, obtain publication approval, and record the public listing URL.
+- [ ] Obtain publication approval and record the verified public listing URL.
 - [ ] Install the actual Store-signed release and repeat Start launch, sample
   export, preview/render/playback; test a later Store update when available.
 

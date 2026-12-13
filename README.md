@@ -8,7 +8,7 @@ The currently downloadable app runs locally on your Mac. It does not upload your
 
 [Mac installation](docs/01-installation.md#install-the-mac-app) · [View five sample questions](sample_objects/sample_of_5_trivia_questions.csv) · [Privacy policy](PRIVACY.md)
 
-**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition is awaiting certification and is not yet available for download.
+**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition passed certification and is awaiting publication.
 
 ## Quick Start: Mac App
 
