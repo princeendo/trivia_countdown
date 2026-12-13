@@ -56,7 +56,7 @@ new_question,master_row,question,correct_answer_text,reference,source_url
 55,99,How many of the ten wedding attendants were described as wise in Matthew 25?,Five,Matthew 25:2,https://www.biblegateway.com/passage/?search=Matthew%2025%3A2&version=KJV
 56,141,Which seed did Jesus compare to the kingdom of heaven as it grows into a large plant?,Mustard seed,Matthew 13:31-32,https://www.biblegateway.com/passage/?search=Matthew%2013%3A31-32&version=KJV
 57,2,How many sheep did the shepherd have before one became lost in Luke 15?,One hundred,Luke 15:4,https://www.biblegateway.com/passage/?search=Luke%2015%3A4&version=KJV
-58,882,How many silver coins did the woman have before losing one in Luke 15?,Ten,Luke 15:8,https://www.biblegateway.com/passage/?search=Luke%2015%3A8&version=KJV
+58,883,How many silver coins did the woman have before losing one in Luke 15?,Ten,Luke 15:8,https://www.biblegateway.com/passage/?search=Luke%2015%3A8&version=KJV
 59,785,What animal's food did the hungry prodigal son long to eat?,Pigs' food,Luke 15:16,https://www.biblegateway.com/passage/?search=Luke%2015%3A16&version=KJV
 60,307,How much did the good Samaritan give the innkeeper before leaving?,Two denarii,Luke 10:35,https://www.biblegateway.com/passage/?search=Luke%2010%3A35&version=KJV
 61,350,"Of the ten lepers Jesus healed in Luke 17, how many returned to thank him?",One,Luke 17:15-18,https://www.biblegateway.com/passage/?search=Luke%2017%3A15-18&version=KJV
@@ -92,10 +92,34 @@ new_question,master_row,question,correct_answer_text,reference,source_url
 91,827,Which pope wrote the Tome addressed to Flavian?,Leo I,Church history / hymn reference,https://www.newadvent.org/fathers/3604028.htm
 92,396,Which saint founded the Order of Friars Minor?,Francis of Assisi,Church history / hymn reference,https://www.newadvent.org/cathen/06221a.htm
 93,472,Who founded the Order of Preachers?,Dominic,Church history / hymn reference,https://www.newadvent.org/cathen/05106a.htm
-94,885,Which saint gave her name to the Poor Clares?,Clare of Assisi,Church history / hymn reference,https://www.newadvent.org/cathen/04004a.htm
+94,911,Which saint gave her name to the Poor Clares?,Clare of Assisi,Church history / hymn reference,https://www.newadvent.org/cathen/04004a.htm
 95,750,Which Jesuit missionary arrived in Japan in 1549?,Francis Xavier,Church history / hymn reference,https://www.newadvent.org/cathen/06233b.htm
 96,865,In which German city was Gutenberg's 42-line Bible printed?,Mainz,Church history / hymn reference,https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html
 97,848,Which Gloucester newspaper publisher helped popularize Sunday schools in the 1780s?,Robert Raikes,Church history / hymn reference,https://en.wikipedia.org/wiki/Robert_Raikes
 98,149,Which German pastor wrote The Cost of Discipleship?,Dietrich Bonhoeffer,Church history / hymn reference,https://en.wikipedia.org/wiki/The_Cost_of_Discipleship
 99,78,"Whose Christian memoir, co-written with John and Elizabeth Sherrill, is titled The Hiding Place?",Corrie ten Boom,Church history / hymn reference,https://en.wikipedia.org/wiki/The_Hiding_Place_(biography)
 100,706,Who was the chief architect of the 1974 Lausanne Covenant?,John Stott,Church history / hymn reference,https://lausanne.org/statement/lausanne-covenant
+101,882,Which two objects comfort the traveler in the dark valley of Psalm 23?,A rod and a staff,Psalm 23:4,https://ebible.org/engwebp/PSA023.htm
+102,901,"In Psalm 42, what does a deer searching for water picture?",The soul longing for God,Psalm 42:1–2,https://ebible.org/engwebp/PSA042.htm
+103,884,What does Psalm 119 compare to a lamp that lights a person's path?,God's word,Psalm 119:105,https://ebible.org/engwebp/PSA119.htm
+104,909,What does the distance from east to west illustrate in Psalm 103?,How far God removes our sins,Psalm 103:12,https://ebible.org/engwebp/PSA103.htm
+105,886,"In Proverbs 15:1, what kind of reply can calm an angry exchange?",A gentle answer,Proverbs 15:1,https://ebible.org/engwebp/PRO15.htm
+106,905,Which workshop image does Proverbs 27 use to describe the influence friends have on each other?,Iron sharpening iron,Proverbs 27:17,https://ebible.org/engwebp/PRO27.htm
+107,893,What habit does Proverbs 6 commend in the ant?,Storing food in season without a supervisor,Proverbs 6:6–8,https://ebible.org/engwebp/PRO06.htm
+108,914,What does Proverbs 25 compare to a cold drink for someone who is thirsty?,Good news from a distant land,Proverbs 25:25,https://ebible.org/engwebp/PRO25.htm
+109,887,What does the opening of Proverbs 22 say is worth choosing over great wealth?,A good reputation,Proverbs 22:1,https://ebible.org/engwebp/PRO22.htm
+110,915,Which object illustrates the strength of standing together in Ecclesiastes 4?,A cord of three strands,Ecclesiastes 4:12,https://ebible.org/study/content/texts/engwebp/EC4.html
+111,894,How did Job's friends spend their first seven days with him after they saw his suffering?,Sitting beside him in silence,Job 2:13,https://ebible.org/engwebp/JOB02.htm
+112,916,"In Song of Songs 8, what do even floodwaters fail to sweep away?",Love,Song of Songs 8:7,https://ebible.org/engwebp/SNG08.htm
+113,878,What does the Lord's Prayer ask to be done on earth as it is in heaven?,God's will,Matthew 6:10,https://ebible.org/engwebp/MAT06.htm
+114,902,"When worshipers ask for forgiveness in the Lord's Prayer, what do they also say they do?",Forgive those who have wronged them,Matthew 6:12,https://ebible.org/engwebp/MAT06.htm
+115,889,What gift closes the priestly blessing that begins by asking the Lord to bless and keep his people?,Peace,Numbers 6:24–26,https://ebible.org/engwebp/NUM06.htm
+116,910,"In Paul's account of the Lord's Supper, what do believers proclaim by sharing the bread and cup?",The Lord's death,1 Corinthians 11:26,https://ebible.org/engwebp/1CO11.htm
+117,891,"According to the Nicene Creed, through whom has the Holy Spirit spoken?",The prophets,"Nicene Creed, profession of faith",https://www.usccb.org/committees/divine-worship/policies/mass-settings-texts
+118,906,What are worshipers asking for when they sing Kyrie eleison?,The Lord's mercy,"Kyrie, Order of Mass",https://www.usccb.org/committees/divine-worship/policies/mass-settings-texts
+119,880,Which season of the Western church year includes the four Sundays leading up to Christmas?,Advent,"USCCB, What is Advent?",https://www.usccb.org/prayer-worship/liturgical-year/advent
+120,907,Which event does a Palm Sunday procession recall?,Jesus entering Jerusalem,"The United Methodist Church, Why do we observe Passion/Palm Sunday?",https://www.umc.org/content/ask-the-umc-why-do-we-observe-passion-palm-sunday
+121,881,"In the first stanza of Amazing Grace, which change accompanies being lost and then found?",Blindness giving way to sight,"Amazing Grace, stanza 1",https://hymnary.org/text/amazing_grace_how_sweet_the_sound
+122,908,"In the opening line of It Is Well with My Soul, what is compared to a river?",Peace,"It Is Well with My Soul, stanza 1",https://hymnary.org/text/when_peace_like_a_river_attendeth_my_way
+123,888,"In the hymn Holy, Holy, Holy, what do the saints lay down around the glassy sea?",Golden crowns,"Holy, Holy, Holy! Lord God Almighty!, stanza 2",https://hymnary.org/text/holy_holy_holy_lord_god_almighty_early
+124,917,"In the hymn Come, Thou Fount of Every Blessing, what does the singer ask to have bound to God?",A wandering heart,"Come, Thou Fount of Every Blessing, stanza 3",https://hymnary.org/text/come_thou_fount_of_every_blessing
