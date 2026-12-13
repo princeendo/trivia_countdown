@@ -238,6 +238,16 @@ these startup sizes in pixels.
 These measurements exclude native dialogs and monitor transitions. They do
 not qualify the submitted MSIX or resolve its WACK warning.
 
+## Store availability check (2026-12-13)
+
+The [public product page](https://apps.microsoft.com/detail/9PBDS94C8XD0)
+returned HTTP 410 after redirects. An exact winget lookup in the msstore
+source found no package. Neither result establishes the certification outcome.
+The installed 1.0.1.0 package has SignatureKind Developer. Keep its test
+results separate from STORE-006. After manual publication, verify the listing
+and record the Store installation's version and signature before testing
+launch, sample export, preview and render.
+
 ## Approval
 
 Approval, date, approved hashes, public source URL, and remaining caveats:

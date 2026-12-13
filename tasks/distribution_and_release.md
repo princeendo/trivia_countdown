@@ -314,7 +314,7 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 
 ### STORE-005 — Build in GitHub Actions and make the first submission
 
-- [ ] **Status: PLANNED. Dependencies: REL-002, STORE-003, STORE-004.**
+- [x] **Status: SUBMITTED. Dependencies: REL-002, STORE-003, STORE-004.**
 - Add reproducible MSIX artifact generation and validation to Windows CI.
   Download the verified package and upload the first submission manually in
   Partner Center; check identity and validation results before certification.
@@ -331,11 +331,11 @@ Store approval. `RECORDED` above means a product decision, not tested software.
   WACK reported an optional failure and a DPI warning. On 2026-12-11 Partner Center marked Packages
   complete in Submission 1 with a restricted capability warning for `runFullTrust`.
   The justification was saved and the submission entered certification.
-  See [Store qualification](windows_store_qualification.md) for the draft ID and open checks.
+  See [Store qualification](windows_store_qualification.md) for the submission ID and open checks.
 
 ### STORE-006 — Complete certification and verify Store installation
 
-- [ ] **Status: PLANNED. Dependencies: STORE-005.**
+- [ ] **Status: IN PROGRESS. Dependencies: STORE-005.**
 - Resolve certification feedback, publish the free listing, and install from
   the actual Store. Recheck launch, preview, render, sample access, and updates
   when a newer Store version is available.
