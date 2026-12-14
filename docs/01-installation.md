@@ -1,10 +1,10 @@
 # Installation
 
-The downloadable Trivia Countdown app is the recommended installation for normal users. It supports Apple Silicon Macs running macOS 14 Sonoma or later. Intel Macs are not currently supported.
+On Windows x64, [get Trivia Countdown from the Microsoft Store](https://apps.microsoft.com/detail/9PBDS94C8XD0). On Apple Silicon Macs, [install the Mac app](#install-the-mac-app).
 
 ## Requirements
 
-- An Apple Silicon Mac with macOS 14 or later
+- Windows 10 22H2 or Windows 11 on x64, or an Apple Silicon Mac with macOS 14 or later
 - A countdown or background video supported by the bundled FFmpeg tools, such as an MP4
 - A CSV file containing trivia questions
 - Enough free disk space for a newly encoded copy of the video
@@ -54,6 +54,14 @@ Replace the filename with the version you downloaded. A valid attestation ties t
 After installation, launch **Trivia Countdown** from Applications. The app already contains Python, Tcl/Tk, Pillow, FFmpeg, and ffprobe. Normal app users do not need Homebrew, uv, Python, or Terminal.
 
 The desktop window contains Main, Advanced, and Questions tabs. Choose a source video and CSV on Main, review the generated output path, and select **Create Video**.
+
+## Install from the Microsoft Store
+
+1. Open [Trivia Countdown by Colin White](https://apps.microsoft.com/detail/9PBDS94C8XD0) and select **Get** or **Install**.
+2. Select **Open** in Microsoft Store or launch Trivia Countdown from Start.
+3. On **Main**, select **Save sample CSV...** to save and load five editable questions. Choose a video and a writable output location, then select **Create Video**.
+
+The free Store app includes Python, FFmpeg and ffprobe. See the [Store package 1.0.1.0 sources and licenses](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0). Maintainers can follow the [local MSIX test procedure](06-building-and-releasing.md#local-msix-installation-and-verification).
 
 ## Windows Preview Candidates
 
@@ -110,28 +118,9 @@ and output on Main, then select **Create Video**. Uninstall through Windows
 Settings > Apps. The [qualification checklist](../tasks/windows_preview_qualification.md)
 records the remaining checks; installing a candidate is not release approval.
 
-## Microsoft Store MSIX Candidates
-
-**The Microsoft Store app is not published yet.** Maintainers are preparing app
-`0.1.1` as Store package `1.0.1.0`. The separate
-`trivia-countdown-windows-store-x64` workflow artifact contains the unsigned MSIX,
-matching FFmpeg source archive, and an MSIX-specific checksum file. It is a Store
-upload artifact, not a double-click-installable public download. Do not use the
-EXE install steps above for this package.
-
-For local candidate testing, follow the maintainer's
-[MSIX signing and installation procedure](06-building-and-releasing.md#local-msix-installation-and-verification).
-The eventual Store version will be signed by Microsoft. Both Windows packages
-bundle Python and FFmpeg and target Windows 10 22H2 / Windows 11 x64.
-
-The packaged Windows app has a **Save sample CSV...** button on Main. Use it to
-save an editable copy in Documents, then choose your own source video and output.
-This avoids browsing or editing the protected MSIX installation directory. User
-inputs, outputs, and retained overlays should live outside the app installation.
-
 ## Install From Source
 
-This is an advanced alternative for developers who want the command-line interface, want to modify the project, or cannot use the packaged Apple Silicon app. The repository's `.python-version` pins uv to Python 3.12. It also requires Tcl/Tk support and FFmpeg; macOS source GUI use requires Tcl/Tk 8.6 or later. The downloadable app remains Mac-only until the Windows preview passes its separate qualification process. That Windows installer will include its own FFmpeg and ffprobe executables; the manual FFmpeg setup below applies only to source users.
+This is an advanced alternative for developers who want the command-line interface, want to modify the project, or cannot use the packaged Apple Silicon app. The repository's `.python-version` pins uv to Python 3.12. It also requires Tcl/Tk support and FFmpeg; macOS source GUI use requires Tcl/Tk 8.6 or later. The manual FFmpeg setup below applies only to source users.
 
 ### macOS
 
@@ -166,7 +155,7 @@ uv run python make_trivia_countdown.py --help
 
 ### Windows PowerShell
 
-The Windows source workflow targets Windows 10 22H2 and Windows 11 on x64 hardware. It is intended for developers while the packaged Windows preview is being qualified.
+The Windows source workflow targets Windows 10 22H2 and Windows 11 on x64 hardware.
 
 1. Download or clone the repository, then open its folder in PowerShell.
 2. Install Python with Tcl/Tk support, [uv](https://docs.astral.sh/uv/getting-started/installation/), and an FFmpeg build that provides `ffmpeg.exe` and `ffprobe.exe` on `PATH`. The repository's `.python-version` selects Python 3.12 for uv commands.

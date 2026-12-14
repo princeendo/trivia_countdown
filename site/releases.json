@@ -18,13 +18,13 @@
       "note": "Ad-hoc signed preview (not Apple Developer ID signed or notarized). Intel Macs are not supported."
     },
     "windows_store": {
-      "status": "pending",
-      "badge": "Awaiting Certification",
+      "status": "available",
+      "badge": "Available · Free",
       "app_version": "0.1.1",
       "package_version": "1.0.1.0",
       "platform": "Windows 10 22H2 / Windows 11 (x64)",
-      "store_url": null,
-      "note": "Submitted for certification and not yet publicly available. Once published, this Microsoft-signed Store edition will be the recommended path for Windows users."
+      "store_url": "https://apps.microsoft.com/detail/9PBDS94C8XD0",
+      "note": "Free Microsoft Store download with Python and FFmpeg included."
     },
     "windows_exe": {
       "status": "pending",

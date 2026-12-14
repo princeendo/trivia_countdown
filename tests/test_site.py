@@ -56,9 +56,12 @@ class TestStaticSiteBuild(unittest.TestCase):
         self.assertIn("releases/download/v0.1.0/", channels["macos_dmg"]["download_url"])
         self.assertNotIn("releases/latest", channels["macos_dmg"]["download_url"])
 
-        # Unpublished channels must not expose live download/store URLs
-        self.assertNotEqual(channels["windows_store"]["status"], "available")
-        self.assertIsNone(channels["windows_store"]["store_url"])
+        store = channels["windows_store"]
+        self.assertEqual(store["status"], "available")
+        self.assertEqual(store["store_url"], "https://apps.microsoft.com/detail/9PBDS94C8XD0")
+        html = (REPO_ROOT / "site/index.html").read_text(encoding="utf-8")
+        self.assertGreaterEqual(html.count(f'href="{store["store_url"]}"'), 2)
+        self.assertIn(store["store_url"], (REPO_ROOT / "README.md").read_text(encoding="utf-8"))
 
         self.assertNotEqual(channels["windows_exe"]["status"], "available")
         self.assertIsNone(channels["windows_exe"]["download_url"])

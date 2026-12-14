@@ -42,7 +42,8 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#install" data-select-tab="macos-dmg">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PBDS94C8XD0">Get for Windows</a>
+            <a class="btn btn-secondary" href="#install" data-select-tab="macos-dmg">
               Install for Mac (v0.1.0)
             </a>
             <a class="btn btn-secondary" href="#samples">
@@ -228,7 +229,7 @@
             data-channel="windows-store"
           >
             <span class="tab-title">Microsoft Store</span>
-            <span class="status-pill status-pending" data-channel-badge="windows_store">Awaiting Certification</span>
+            <span class="status-pill status-available" data-channel-badge="windows_store">Available · Free</span>
           </button>
 
           <button
@@ -358,32 +359,23 @@
             <div class="panel-top">
               <div>
                 <div class="panel-meta-row">
-                  <span class="status-pill status-pending">Awaiting Certification</span>
+                  <span class="status-pill status-available">Available · Free</span>
                   <span class="platform-req">Windows 10 22H2 / Windows 11 (x64)</span>
                 </div>
-                <h3>Microsoft Store Edition (Coming Soon)</h3>
-                <p>
-                  The Microsoft Store package (app <code>0.1.1</code> / Store package <code>1.0.1.0</code>) is awaiting certification and qualification and is <strong>not yet available for download</strong>.
-                </p>
+                <h3>Trivia Countdown for Windows</h3>
+                <p>Install the free app from the Microsoft Store. Python and FFmpeg are included.</p>
               </div>
               <div class="panel-cta-group">
-                <button type="button" class="btn btn-secondary" data-select-tab="source">
-                  Run from Source on Windows
-                </button>
+                <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9PBDS94C8XD0">Get it from Microsoft Store</a>
               </div>
             </div>
-
             <div class="info-box" role="note">
-              <h4>Why wait for the Microsoft Store edition?</h4>
-              <p>
-                Once published, the Microsoft Store version will be signed by Microsoft, install cleanly with automatic updates, bundle Python and source-built FFmpeg/ffprobe, and include a <strong>Save sample CSV&hellip;</strong> button on the Main tab. It will be the recommended installation path for ordinary Windows users.
-              </p>
+              <h4>Make your first video</h4>
+              <p>Select <strong>Get</strong> or <strong>Install</strong>, then <strong>Open</strong>. On the Main tab, choose <strong>Save sample CSV&hellip;</strong> to load five questions. Pick your countdown video, choose an output file and select <strong>Create Video</strong>.</p>
             </div>
-
             <ul class="detail-list">
-              <li><strong>Requirements:</strong> Windows 10 22H2 or Windows 11 on native x64 hardware (ARM64 is not currently targeted).</li>
-              <li><strong>Corresponding FFmpeg source:</strong> Every Store release will link to a durable public FFmpeg/x264/zlib source archive and license notices on GitHub Releases.</li>
-              <li><strong>Progress tracking:</strong> Follow certification and qualification status in <a href="https://github.com/princeendo/trivia_countdown/blob/master/tasks/windows_store_qualification.md" rel="noopener noreferrer">tasks/windows_store_qualification.md</a>.</li>
+              <li>App 0.1.1 &middot; Store package 1.0.1.0 &middot; Published by Colin White</li>
+              <li><a href="https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0">FFmpeg sources, licenses and rebuild instructions</a></li>
             </ul>
           </article>
 
@@ -467,7 +459,7 @@
                 </div>
                 <h3>Run from Source (GUI &amp; Command Line)</h3>
                 <p>
-                  Available today on both macOS and Windows. Ideal for developers, Windows users who want to try the app before Store certification completes, or anyone automating renders from the CLI. The source GUI also includes a <strong>CLI</strong> tab that generates equivalent commands.
+                  Available today on both macOS and Windows. Ideal for developers, or anyone automating renders from the CLI. The source GUI also includes a <strong>CLI</strong> tab that generates equivalent commands.
                 </p>
               </div>
               <div class="panel-cta-group">
