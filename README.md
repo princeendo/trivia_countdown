@@ -4,11 +4,13 @@ Create an MP4 trivia countdown by placing question and answer panels over an exi
 
 ![Animated example showing a trivia question, answer reveal, and transition to the next question](assets/trivia-demo.gif)
 
-The currently downloadable app runs locally on your Mac. It does not upload your video or trivia questions, and it does not modify the source video.
+Trivia Countdown runs locally on Windows and macOS. It does not upload your video or trivia questions, and it does not modify the source video.
 
 [Mac installation](docs/01-installation.md#install-the-mac-app) · [View five sample questions](sample_objects/sample_of_5_trivia_questions.csv) · [Privacy policy](PRIVACY.md)
 
-**Windows** users can [run from source](docs/01-installation.md#install-from-source). The Microsoft Store edition passed certification and is awaiting publication. [Store 1.0.1.0 FFmpeg sources and build instructions](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) are available.
+**Windows 10 22H2 or Windows 11 (x64)** · [Get Trivia Countdown free from the Microsoft Store](https://apps.microsoft.com/detail/9PBDS94C8XD0)
+
+Select **Get**, then **Open**. On the **Main** tab, choose **Save sample CSV...** to try five questions with your own video. Python and FFmpeg are included. [Installation guide](docs/01-installation.md#install-from-the-microsoft-store) · [FFmpeg sources and build instructions](https://github.com/princeendo/trivia_countdown/releases/tag/store-source-1.0.1.0) · [Website](https://princeendo.github.io/trivia_countdown/)
 
 ## Quick Start: Mac App
 
@@ -53,16 +55,11 @@ Use [Installation](docs/01-installation.md#install-from-source) for setup and [U
 
 The [Distribution and Release Roadmap](tasks/distribution_and_release.md) tracks the next release from `master`, optional Homebrew installation, Microsoft Store packaging/submissions, and the static GitHub Pages website (`site/`, built and previewed locally with `uv run python scripts/build_site.py --serve`). Its manually triggered Microsoft Store connection check is read-only and does not submit or publish an app. Mac Developer ID signing and notarization are deferred; the roadmap records planned channels, not additional downloads already available.
 
-Use [Building and Releasing](docs/06-building-and-releasing.md) for unsigned DMG artifacts, Windows installer candidates and frozen-render checks, and GitHub prereleases. The Windows installer bundles source-built FFmpeg and ffprobe; end users will not install them separately. The build also generates the matching source archive. Windows publication remains gated on source/license review, build provenance, and the [separate live-installation qualification checklist](tasks/windows_preview_qualification.md). Branch builds do not publish releases; matching new version tags prepare draft prereleases only.
+Use [Building and Releasing](docs/06-building-and-releasing.md) for unsigned DMG artifacts, Windows installer candidates and frozen-render checks, and GitHub prereleases. The Windows installer bundles source-built FFmpeg and ffprobe; end users will not install them separately. The build also generates the matching source archive. Standalone EXE publication remains gated on source/license review, build provenance, and the [separate live-installation qualification checklist](tasks/windows_preview_qualification.md). Branch builds do not publish releases; matching new version tags prepare draft prereleases only.
 
 Windows candidate testers: GitHub Actions downloads the `trivia-countdown-windows-x64` artifact as a ZIP. Extract it and run `Trivia-Countdown-<version>-Windows-x64-Setup.exe`, the installer. The inner `Trivia Countdown.exe` in a raw application folder launches the app directly. See [Windows candidate installation](docs/01-installation.md#windows-preview-candidates).
 
-The next app candidate is **0.1.1**, with an independently versioned **1.0.1.0**
-Microsoft Store package. Windows CI is configured to also produce
-`trivia-countdown-windows-store-x64`, containing an unsigned Store-upload MSIX,
-matching FFmpeg sources, and checksums. This packaging path awaits its first
-Windows build and installed-package qualification; there is no published Store
-download yet. See [MSIX build and test instructions](docs/06-building-and-releasing.md#microsoft-store-msix-candidate)
+Microsoft Store package **1.0.1.0** contains app **0.1.1**. The unsigned MSIX from Windows CI is for Store submission only. See [MSIX build and test instructions](docs/06-building-and-releasing.md#microsoft-store-msix-candidate)
 and the [Store qualification checklist](tasks/windows_store_qualification.md).
 
 For a concise list of every command-line option, source users can run:

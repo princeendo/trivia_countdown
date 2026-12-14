@@ -1,6 +1,6 @@
 # Usage and Command Reference
 
-The desktop instructions apply to the installed Mac app and are the recommended workflow for normal users. Command-line examples are for developers using a source checkout and should be run from the Trivia Countdown project folder. On Windows, run source commands in PowerShell.
+The desktop instructions cover the Mac and Microsoft Store apps. Command-line examples are for developers using a source checkout and should be run from the Trivia Countdown project folder. On Windows, run source commands in PowerShell.
 
 If you are using the Mac app, start with [Installation](01-installation.md) and [Preparing Trivia Questions](02-preparing-trivia.md). You do not need to install Python, uv, FFmpeg, or use Terminal.
 
@@ -16,11 +16,7 @@ Open **Trivia Countdown** from the Applications folder. If this is the first lau
 
 On the **Main** tab, choose a source video and trivia CSV. The output path initially defaults to `<source-name>_trivia_countdown.mp4` beside the source video, and can be changed with **Output**. File-dialog selections use native path separators: backslashes on Windows and forward slashes on macOS/Linux. The preview is a static frame extracted near the selected question's calculated position, composited with the normal or answer-reveal overlay; it is not video playback. Use **Save Preview PNG...** to export the full-resolution preview frame as a PNG image. The preview caption also reports how many questions fit within the selected video's duration under the current timing settings and notes when the previewed question falls beyond the video's capacity.
 
-Windows candidate testers launch the installed app from Start. New packaged
-Windows builds have **Save sample CSV...** on Main; it saves a copy at the chosen
-location and loads that copy into Questions. Save inputs, outputs, and retained
-overlays in your own writable folders, not the protected MSIX installation
-directory. The MSIX candidate is [not yet a Store download](01-installation.md#microsoft-store-msix-candidates).
+In the [Microsoft Store app](01-installation.md#install-from-the-microsoft-store), select **Save sample CSV...** on Main to save a copy and load it into Questions. Keep your files in a writable folder such as Documents.
 
 The **Advanced** tab groups settings into Question Order, Overlay Output, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings reset to their defaults when the app is reopened, or you can use **Save Preset...** and **Load Preset...** to reuse portable JSON timing and question-order presets across sessions and machines. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
 
