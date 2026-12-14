@@ -1,10 +1,10 @@
 # Microsoft Store MSIX Qualification
 
-**Status: CERTIFICATION PASSED. PUBLICATION ON HOLD.**
+**Status: PUBLISHED. STORE INSTALLATION VERIFIED.**
 The Windows CI build and local automated installed-package checks passed.
-WACK reported an optional failure and a DPI warning. Manual publishing remains enabled.
+WACK reported an optional failure and a DPI warning. Submission 1 was published manually.
 The maintainer approved the source and accepted the limited installation tests.
-Store publication requires a separate decision. See [Approval](#approval).
+The maintainer authorized Store publication. See [Approval](#approval).
 The selected candidate is app **0.1.1** with Store package **1.0.1.0**. Do not check an unobserved result.
 
 ## Candidate identity and build
@@ -208,9 +208,10 @@ The standalone installer and Store-signed build require separate testing.
   private v0.1.1 draft. The anonymous checksum request still returned HTTP 404.
 - [x] Verified the independent public source release and recorded source
   and installation sign-off. The desktop draft remains private.
-- [ ] Obtain publication approval and record the verified public listing URL.
-- [ ] Install the actual Store-signed release and repeat Start launch, sample
-  export, preview/render/playback; test a later Store update when available.
+- [x] Obtain publication approval and record the verified public listing URL.
+- [x] Install the Store-signed release and check launch via Store Open, sample
+  export, preview, rendering and visual playback.
+- [ ] Check Start activation and upgrades when a later Store version ships.
 
 ## If certification requests clarification
 
@@ -275,6 +276,17 @@ MSIX. Retain both files permanently for this package version. The public report
 is under `build/verification/store-source-1.0.1.0-public.json`. The pinned
 rebuild guide, privacy policy and support page also returned HTTP 200.
 
-Partner Center showed **Ready to publish** for Submission 1. Store publication
-has not been authorized. After approval, use **Publish now** on that submission,
-then verify the public listing and test the Store-signed package.
+## Public Store installation (2026-12-13)
+
+The maintainer authorized publication of Submission 1. The [public listing](https://apps.microsoft.com/detail/9PBDS94C8XD0)
+offered Trivia Countdown by Colin White for free. In the Windows 11 guest,
+WinGet reported a source certificate mismatch. Installation via Get in
+Microsoft Store succeeded. Get-AppxPackage reported ColinWhite.TriviaCountdown
+1.0.1.0, SignatureKind Store and Status Ok.
+
+Store Open launched the app. Exporting the sample loaded five questions.
+The preview highlighted Mars. Rendering AUDIO.MP4 took 30.8 seconds. Windows
+reported a 90-second 1280 x 720 MP4 with one audio channel. Media Player
+showed the opening and the first question at 10.75 seconds. Audio was not
+auditioned. Windows denied external execution of the packaged media tools,
+so no independent full decode is claimed.

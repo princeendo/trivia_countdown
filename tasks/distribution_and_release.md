@@ -14,8 +14,7 @@ verification against the original MSIX. Keep them available for version 1.0.1.0.
 
 The [desktop draft](https://github.com/princeendo/trivia_countdown/releases/tag/untagged-9e0d7468d15c5b1eee7f)
 remains private at `5bc6f63`. Compare future desktop tag builds with the
-tested artifacts and repeat verification for changed files. Neither the
-desktop binaries nor the Store app have been approved for publication.
+tested artifacts and repeat verification for changed files. The Store app is live.
 
 ## Historical handoff snapshot (2026-12-11, before submission)
 
@@ -336,11 +335,10 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 
 ### STORE-006 — Complete certification and verify Store installation
 
-- [ ] **Status: IN PROGRESS. Dependencies: STORE-005.**
-- Partner Center showed **Ready to publish** on 2026-12-13. Obtain Store
-  publication approval, publish the free listing and install from
-  the actual Store. Recheck launch, preview, render, sample access, and updates
-  when a newer Store version is available.
+- [x] **Status: VERIFIED. Dependencies: STORE-005.**
+- On 2026-12-13, [Store package 1.0.1.0](https://apps.microsoft.com/detail/9PBDS94C8XD0)
+  passed a [guest installation and render test](windows_store_qualification.md#public-store-installation-2026-12-13).
+  Verify updates when a newer Store version becomes available.
 - **Done when:** certification and public listing are confirmed, a Store-installed
   render passes, and the public product URL and tested version are recorded.
 
@@ -420,8 +418,10 @@ Store approval. `RECORDED` above means a product decision, not tested software.
 - **Local progress:** Implemented all four channels plus Run from Source in
   `site/index.html` and `site/releases.json`: Mac DMG links directly to
   published `v0.1.0` with accurate Open Anyway and verification commands, while
-  Microsoft Store, Windows EXE, and Homebrew display honest pre-publication
+  Windows EXE and Homebrew display pre-publication
   states without placeholder download buttons.
+- The [live website](https://princeendo.github.io/trivia_countdown/) links
+  to Microsoft Store from the homepage and Windows installation panel.
 
 ### WEB-004 — Keep availability and versions accurate
 
