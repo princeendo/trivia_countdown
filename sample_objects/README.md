@@ -10,6 +10,7 @@ The active collection contains **919 Bible and church-related questions**. It in
 | [`sets/trivia_set_001.csv`](sets/trivia_set_001.csv) through [`sets/trivia_set_039.csv`](sets/trivia_set_039.csv) | 39 numbered files, each containing exactly 23 questions plus a header. |
 | [`sets/trivia_remainder.csv`](sets/trivia_remainder.csv) | The remaining 22 questions plus a header. |
 | [`sample_of_5_trivia_questions.csv`](sample_of_5_trivia_questions.csv) | The separate general-trivia demo used by the Mac DMG and quick-start documentation. |
+| [`christmas/`](christmas/) | A separate 135-question Christmas set with its own guide, sources, and a looping recipe for long videos. |
 | [`archive/`](archive/) | The 42 original batch CSVs, preserved byte-for-byte for reference. |
 | [`audit/`](audit/) | Source mappings, clarification records, and references for all 124 additions. |
 
