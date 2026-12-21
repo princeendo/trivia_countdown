@@ -18,7 +18,7 @@ On the **Main** tab, choose a source video and trivia CSV. The output path initi
 
 In the [Microsoft Store app](01-installation.md#install-from-the-microsoft-store), select **Save sample CSV...** on Main to save a copy and load it into Questions. Keep your files in a writable folder such as Documents.
 
-The **Advanced** tab groups settings into Question Order, Overlay Output, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings reset to their defaults when the app is reopened, or you can use **Save Preset...** and **Load Preset...** to reuse portable JSON timing and question-order presets across sessions and machines. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
+The **Advanced** tab groups settings into Question Order, Overlay Output, Audio, Timing, and Reveal and Transition Effects. It exposes the same defaults as the command line. Settings reset to their defaults when the app is reopened, or you can use **Save Preset...** and **Load Preset...** to reuse portable JSON timing and question-order presets across sessions and machines. **Keep generated overlay PNGs** is off by default. When enabled, use **Browse** to select a directory, type one directly, or let the GUI create `<output-name>_overlays` beside the output MP4.
 
 The **Questions** tab is a read-only table showing at most 25 rows at a time. Use the **Filter** field above the table to search questions and answer choices case-insensitively (select **Clear** to reset) and **Previous** / **Next** to browse pages; the footer shows the visible range, matching/total question count, and current page. Only the current page has table widgets, keeping native widget usage bounded for large collections. Correct answer cells are highlighted, selected rows turn light green, and selecting a row updates the Main preview using its question number across the full collection. Changing pages keeps the current preview and restores the selection highlight when you return. Loading another CSV or changing question order clears the filter and returns to page 1. Only the first rows that fit the video's capacity are used in the final render; filtering and pagination do not limit the render. Use the mouse wheel while hovering over the table to scroll the current page.
 
@@ -130,6 +130,7 @@ uv run python make_trivia_countdown.py VIDEO_FILE TRIVIA_FILE [OPTIONS]
 | `--topic TEXT` | None | Keep only questions whose optional CSV `topic` column contains `TEXT` (case-insensitive). Also available on the GUI **Advanced** tab. |
 | `--min-difficulty INTEGER` | None | Minimum inclusive numeric rating from the optional CSV `difficulty` column. Also available on the GUI **Advanced** tab. |
 | `--max-difficulty INTEGER` | None | Maximum inclusive numeric rating from the optional CSV `difficulty` column. Also available on the GUI **Advanced** tab. |
+| `--reencode-audio` | Off | Re-encode the source audio as AAC instead of copying it. Use it if a player plays the video silently. Also available as **Always re-encode audio as AAC** on the GUI **Advanced** tab and stored in JSON presets. |
 | `--overlay-dir PATH` | Temporary directory | Keep the generated normal, answer-reveal, and transition PNG files for inspection. |
 | `--no-progress` | Off | Hide live progress updates. Final timing summaries are still printed. |
 | `--dry-run` | Off | Validate inputs, inspect video capacity, and print the render plan without creating a video. |
@@ -164,7 +165,8 @@ uv run python make_trivia_countdown.py --help
 - The source video is read but never modified.
 - The output keeps the source video's dimensions and duration.
 - Video is encoded as H.264 in an MP4 container.
-- Source audio is included when present and encoded as AAC. The audio is encoded in a short separate pass before the video, and the render fails instead of saving if the finished file's audio ends early.
+- Source audio is included when present. Audio that MP4 can hold (AAC, MP3, Opus, FLAC, ALAC, AC-3, or E-AC-3) is copied unchanged; other formats are encoded as AAC at 192 kbit/s. `--reencode-audio` always encodes AAC, which some older TVs and players need for Opus or FLAC audio.
+- Audio is prepared in a short separate pass before the video, and the render fails instead of saving if the finished file's audio ends early.
 - Non-video and non-audio streams, such as embedded subtitles, are not copied.
 - Source metadata is copied where FFmpeg supports it.
 - The command line overwrites an existing output file at the selected path without confirmation.

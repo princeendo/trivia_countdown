@@ -31,6 +31,7 @@ def render_and_compose(
     mid_question_fade: float,
     overlay_dir: Optional[Path],
     theme: str = DEFAULT_THEME,
+    reencode_audio: bool = False,
     progress_callback: Optional[Callable[[str, float, str], None]] = None,
     cancel_check: Optional[Callable[[], bool]] = None,
 ) -> tuple[int, Optional[Path], RenderTimings]:
@@ -73,6 +74,7 @@ def render_and_compose(
             start_delay=start_delay,
             fade_in_time=fade_in_time,
             fade_out_time=fade_out_time,
+            reencode_audio=reencode_audio,
             progress_callback=report_compose_progress,
             cancel_check=cancel_check,
         )
@@ -111,6 +113,7 @@ def render_and_compose(
             start_delay=start_delay,
             fade_in_time=fade_in_time,
             fade_out_time=fade_out_time,
+            reencode_audio=reencode_audio,
             progress_callback=report_compose_progress,
             cancel_check=cancel_check,
         )

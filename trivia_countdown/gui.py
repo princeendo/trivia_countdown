@@ -341,6 +341,7 @@ class TriviaCountdownApp(ttk.Frame):
         defaults = RenderOptions()
         self.randomize = tk.BooleanVar(value=defaults.randomize)
         self.keep_overlays = tk.BooleanVar(value=False)
+        self.reencode_audio = tk.BooleanVar(value=defaults.reencode_audio)
         self.seed = tk.StringVar(value="")
         self.max_questions = tk.StringVar(value="")
         self.topic_filter = tk.StringVar(value="")
@@ -536,8 +537,17 @@ class TriviaCountdownApp(ttk.Frame):
         )
         theme_combo.grid(row=len(effect_fields), column=1, sticky="w", padx=(8, 0), pady=4)
         theme_combo.bind("<<ComboboxSelected>>", lambda _event: self._options_changed())
+        audio = ttk.LabelFrame(self.advanced_tab, text="Audio", padding=10)
+        audio.grid(row=2, column=0, sticky="new", padx=(0, 8), pady=(8, 0))
+        ttk.Checkbutton(
+            audio,
+            text="Always re-encode audio as AAC",
+            variable=self.reencode_audio,
+            command=self._refresh_cli_command,
+        ).grid(row=0, column=0, sticky="w")
+        ttk.Label(audio, text="Off: MP4-compatible audio is copied unchanged.").grid(row=1, column=0, sticky="w")
         advanced_actions = ttk.Frame(self.advanced_tab)
-        advanced_actions.grid(row=2, column=0, columnspan=2, sticky="w", pady=(8, 0))
+        advanced_actions.grid(row=3, column=0, columnspan=2, sticky="w", pady=(8, 0))
         ttk.Button(advanced_actions, text="Reset Defaults", command=self._reset_defaults).pack(side="left")
         ttk.Button(advanced_actions, text="Load Preset...", command=self._load_preset).pack(side="left", padx=(8, 0))
         ttk.Button(advanced_actions, text="Save Preset...", command=self._save_preset).pack(side="left", padx=(8, 0))
@@ -734,6 +744,8 @@ class TriviaCountdownApp(ttk.Frame):
                 command.extend((option_name, f"{value:g}"))
         if self.include_default_parameters.get() or options.theme != defaults.theme:
             command.extend(("--theme", options.theme))
+        if options.reencode_audio:
+            command.append("--reencode-audio")
         if options.overlay_dir is not None:
             command.extend(("--overlay-dir", str(options.overlay_dir)))
         prefix = "& " if sys.platform == "win32" else ""
@@ -773,6 +785,7 @@ class TriviaCountdownApp(ttk.Frame):
                 min_difficulty=int(min_diff_text) if min_diff_text else None,
                 max_difficulty=int(max_diff_text) if max_diff_text else None,
                 theme=self.theme.get().strip() or RenderOptions().theme,
+                reencode_audio=self.reencode_audio.get(),
                 overlay_dir=(
                     Path(overlay_directory) if overlay_directory else self._default_overlay_directory()
                 )
@@ -818,6 +831,7 @@ class TriviaCountdownApp(ttk.Frame):
         self.min_difficulty.set("" if options.min_difficulty is None else str(options.min_difficulty))
         self.max_difficulty.set("" if options.max_difficulty is None else str(options.max_difficulty))
         self.theme.set(options.theme)
+        self.reencode_audio.set(options.reencode_audio)
         for name, variable in self.option_values.items():
             value = getattr(options, name)
             variable.set("" if value is None else str(value))

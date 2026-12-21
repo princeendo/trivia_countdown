@@ -131,6 +131,13 @@ def parse_args() -> argparse.Namespace:
         help=f"Overlay color theme ({', '.join(OVERLAY_THEMES)}). Default: classic.",
     )
     parser.add_argument(
+        "--reencode-audio",
+        action="store_true",
+        default=None,
+        help="Re-encode the audio as AAC. By default, audio in an MP4-compatible format "
+        "(such as AAC, MP3 or Opus) is copied unchanged and other formats are converted to AAC.",
+    )
+    parser.add_argument(
         "--overlay-dir",
         type=Path,
         help="Persist generated overlay PNGs in this directory for inspection.",
@@ -211,6 +218,7 @@ def main() -> int:
         fade_out_time=base.fade_out_time if args.fade_out_time is None else args.fade_out_time,
         mid_question_fade=base.mid_question_fade if args.mid_question_fade is None else args.mid_question_fade,
         theme=base.theme if args.theme is None else args.theme,
+        reencode_audio=base.reencode_audio if args.reencode_audio is None else args.reencode_audio,
         overlay_dir=args.overlay_dir,
     )
 
@@ -241,6 +249,7 @@ def main() -> int:
     print(f"Fade out time: {format_seconds(options.fade_out_time)}")
     print(f"Mid-question fade: {format_seconds(options.mid_question_fade)}")
     print(f"Overlay theme: {options.theme}")
+    print(f"Audio: {'re-encode as AAC' if options.reencode_audio else 'copy when MP4-compatible, otherwise AAC'}")
     if options.randomize:
         seed_note = f" with seed {options.seed}" if options.seed is not None else ""
         print(f"Question order: randomized{seed_note}")

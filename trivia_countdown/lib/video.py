@@ -324,6 +324,35 @@ def build_filter_graph(
     return ";".join(filters)
 
 
+# Audio codecs the MP4 muxer accepts, so they can be copied without re-encoding.
+MP4_AUDIO_CODECS = frozenset({"aac", "mp3", "opus", "flac", "alac", "ac3", "eac3"})
+
+
+def probe_audio_codecs(media_file: Path) -> list[str]:
+    """Return the codec name of each audio stream, in order; empty when there is no audio."""
+    result = subprocess.run(
+        [
+            str(executable_path("ffprobe")),
+            "-v",
+            "error",
+            "-select_streams",
+            "a",
+            "-show_entries",
+            "stream=codec_name",
+            "-of",
+            "csv=p=0",
+            str(media_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        **text_subprocess_kwargs(),
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or f"ffprobe failed to inspect the audio in {media_file}")
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+
+
 def probe_audio_duration(media_file: Path) -> str:
     """Return the first audio stream's duration as ffprobe prints it: '' with no audio, 'N/A' if unknown."""
     result = subprocess.run(
@@ -349,8 +378,8 @@ def probe_audio_duration(media_file: Path) -> str:
     return result.stdout.strip()
 
 
-def encode_audio_track(video_file: Path, audio_file: Path, video_duration: float) -> float:
-    """Encode the source audio on its own and return its duration in seconds."""
+def prepare_audio_track(video_file: Path, audio_file: Path, video_duration: float, *, copy: bool) -> float:
+    """Copy or AAC-encode the source audio on its own and return its duration in seconds."""
     result = subprocess.run(
         [
             str(executable_path("ffmpeg")),
@@ -363,10 +392,7 @@ def encode_audio_track(video_file: Path, audio_file: Path, video_duration: float
             "-map",
             "0:a",
             "-vn",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
+            *(["-c:a", "copy"] if copy else ["-c:a", "aac", "-b:a", "192k"]),
             "-t",
             f"{video_duration:.3f}",
             str(audio_file),
@@ -377,11 +403,11 @@ def encode_audio_track(video_file: Path, audio_file: Path, video_duration: float
         **text_subprocess_kwargs(),
     )
     if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip() or "ffmpeg failed to encode the input audio")
+        raise RuntimeError(result.stderr.strip() or "ffmpeg failed to prepare the input audio")
     try:
         return float(probe_audio_duration(audio_file))
     except ValueError as exc:
-        raise RuntimeError("Could not determine the encoded audio duration") from exc
+        raise RuntimeError("Could not determine the prepared audio duration") from exc
 
 
 def compose_video(
@@ -399,6 +425,7 @@ def compose_video(
     start_delay: float,
     fade_in_time: float,
     fade_out_time: float,
+    reencode_audio: bool = False,
     progress_callback: Optional[Callable[[float], None]] = None,
     cancel_check: Optional[Callable[[], bool]] = None,
 ) -> None:
@@ -433,13 +460,15 @@ def compose_video(
             concat_file,
         )
 
-        # Audio is encoded in its own quick pass and copied into the slow video pass: during a
+        # Audio is prepared in its own quick pass and copied into the slow video pass: during a
         # multi-hour 4K render, audio encoded inside that pass stopped at 2h06m while video continued.
         audio_file: Optional[Path] = None
         expected_audio_duration = 0.0
-        if probe_audio_duration(video_file):
-            audio_file = compose_directory_path / "audio.m4a"
-            expected_audio_duration = encode_audio_track(video_file, audio_file, video_duration)
+        audio_codecs = probe_audio_codecs(video_file)
+        if audio_codecs:
+            audio_file = compose_directory_path / "audio.mp4"
+            copy = not reencode_audio and all(codec in MP4_AUDIO_CODECS for codec in audio_codecs)
+            expected_audio_duration = prepare_audio_track(video_file, audio_file, video_duration, copy=copy)
             check_cancelled(cancel_check)
 
         file_descriptor, partial_output_name = mkstemp(

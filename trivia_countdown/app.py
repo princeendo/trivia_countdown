@@ -40,6 +40,7 @@ class RenderOptions:
     fade_out_time: float = 0.5
     mid_question_fade: float = 0.3
     theme: str = DEFAULT_THEME
+    reencode_audio: bool = False
     overlay_dir: Optional[Path] = None
 
 
@@ -160,6 +161,7 @@ PRESET_FIELDS = (
     "fade_out_time",
     "mid_question_fade",
     "theme",
+    "reencode_audio",
 )
 
 
@@ -180,9 +182,9 @@ def render_options_from_dict(data: dict[str, Any]) -> RenderOptions:
     defaults = RenderOptions()
     kwargs: dict[str, Any] = {field: getattr(defaults, field) for field in PRESET_FIELDS}
     for key, value in data.items():
-        if key == "randomize":
+        if key in ("randomize", "reencode_audio"):
             if not isinstance(value, bool):
-                raise ValueError("Preset 'randomize' must be true or false")
+                raise ValueError(f"Preset '{key}' must be true or false")
             kwargs[key] = value
         elif key == "topic_filter":
             if value is None:
@@ -295,6 +297,7 @@ def run_render(
         mid_question_fade=prepared.request.options.mid_question_fade,
         overlay_dir=prepared.request.options.overlay_dir,
         theme=prepared.request.options.theme,
+        reencode_audio=prepared.request.options.reencode_audio,
         progress_callback=report,
         cancel_check=cancellation_token.cancelled if cancellation_token else None,
     )

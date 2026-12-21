@@ -2,6 +2,10 @@
 
 ## Unreleased (0.2.0 preparation)
 
+- Copy source audio unchanged when its format fits in MP4 (such as AAC, MP3 or
+  Opus) instead of re-encoding it. `--reencode-audio`, the GUI **Advanced** tab
+  **Always re-encode audio as AAC** checkbox, and the `reencode_audio` preset key
+  restore AAC encoding.
 - Fix long renders whose audio could stop partway while the video continued
   (seen at 2h06m of a 4.5-hour 4K render). Audio is now encoded in a separate
   quick pass and copied into the video pass, and a render whose output audio

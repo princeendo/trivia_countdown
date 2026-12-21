@@ -130,21 +130,22 @@ class RenderServiceTests(unittest.TestCase):
         root: Path,
         output: Path,
         process: FakeFfmpegProcess,
-        audio_durations: tuple[str, str] = ("", ""),
+        audio_codecs: tuple[str, ...] = (),
+        written_audio: str = "",
         **kwargs,
-    ) -> MagicMock:
-        """audio_durations: what ffprobe reports for the source audio and for the composed output audio."""
+    ) -> tuple[MagicMock, MagicMock]:
+        """audio_codecs: the source's audio streams; written_audio: the composed output's audio duration."""
         normal = root / "normal.png"
         reveal = root / "reveal.png"
         Image.new("RGBA", (16, 16)).save(normal)
         Image.new("RGBA", (16, 16)).save(reveal)
-        source_audio, written_audio = audio_durations
         with patch("trivia_countdown.lib.video.executable_path", return_value=Path("ffmpeg")), patch(
             "trivia_countdown.lib.video.subprocess.Popen", return_value=process
         ) as popen, patch(
-            "trivia_countdown.lib.video.probe_audio_duration",
-            side_effect=lambda path: source_audio if path.name == "source.mp4" else written_audio,
-        ), patch("trivia_countdown.lib.video.encode_audio_track", return_value=60.0):
+            "trivia_countdown.lib.video.probe_audio_codecs", return_value=list(audio_codecs)
+        ), patch("trivia_countdown.lib.video.probe_audio_duration", return_value=written_audio), patch(
+            "trivia_countdown.lib.video.prepare_audio_track", return_value=60.0
+        ) as prepare_audio:
             compose_video(
                 root / "source.mp4",
                 output,
@@ -161,7 +162,7 @@ class RenderServiceTests(unittest.TestCase):
                 fade_out_time=0,
                 **kwargs,
             )
-        return popen
+        return popen, prepare_audio
 
     def test_default_output_path(self) -> None:
         self.assertEqual(
@@ -272,7 +273,7 @@ class RenderServiceTests(unittest.TestCase):
             output = root / "result.mp4"
             output.write_bytes(b"existing output")
             with self.assertRaisesRegex(RuntimeError, "audio stops at 5.0s of an expected 60.0s"):
-                self.compose_test_video(root, output, FakeFfmpegProcess(0), audio_durations=("N/A", "5.0"))
+                self.compose_test_video(root, output, FakeFfmpegProcess(0), audio_codecs=("opus",), written_audio="5.0")
             self.assertEqual(output.read_bytes(), b"existing output")
             self.assertEqual(list(root.glob(".result.*.mp4")), [])
 
@@ -280,12 +281,36 @@ class RenderServiceTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             output = root / "result.mp4"
-            popen = self.compose_test_video(root, output, FakeFfmpegProcess(0), audio_durations=("N/A", "60.0"))
+            popen, prepare_audio = self.compose_test_video(
+                root, output, FakeFfmpegProcess(0), audio_codecs=("opus",), written_audio="60.0"
+            )
             command = popen.call_args.args[0]
             self.assertIn("-nostdin", command)
             self.assertEqual(command[command.index("-map", command.index("[vout]")) + 1], "2:a")
             self.assertEqual(command[command.index("-c:a") + 1], "copy")
             self.assertTrue(output.exists())
+            self.assertTrue(prepare_audio.call_args.kwargs["copy"])
+
+    def test_audio_is_reencoded_when_requested_or_not_mp4_compatible(self) -> None:
+        for codecs, reencode in ((("opus",), True), (("vorbis",), False), (("aac", "pcm_s16le"), False)):
+            with self.subTest(codecs=codecs, reencode=reencode), TemporaryDirectory() as directory:
+                root = Path(directory)
+                _, prepare_audio = self.compose_test_video(
+                    root,
+                    root / "result.mp4",
+                    FakeFfmpegProcess(0),
+                    audio_codecs=codecs,
+                    written_audio="60.0",
+                    reencode_audio=reencode,
+                )
+                self.assertFalse(prepare_audio.call_args.kwargs["copy"])
+
+    def test_silent_source_maps_no_audio(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            popen, prepare_audio = self.compose_test_video(root, root / "result.mp4", FakeFfmpegProcess(0))
+            prepare_audio.assert_not_called()
+            self.assertNotIn("2:a", popen.call_args.args[0])
 
     def test_cancellation_at_ffmpeg_exit_preserves_existing_output(self) -> None:
         token = CancellationToken()
@@ -695,16 +720,23 @@ class VideoIntegrationTests(unittest.TestCase):
                 fade_in_time=0.4,
                 fade_out_time=0.6,
                 mid_question_fade=0.2,
+                reencode_audio=True,
                 overlay_dir=root / "ignored_local_overlays",
             )
             save_preset(preset_path, original)
             loaded = load_preset(preset_path)
             self.assertEqual(loaded.randomize, True)
+            self.assertTrue(loaded.reencode_audio)
             self.assertEqual(loaded.seed, 42)
             self.assertEqual(loaded.max_questions, 12)
             self.assertEqual(loaded.question_duration, 12.5)
             self.assertEqual(loaded.start_delay, 15.0)
             self.assertIsNone(loaded.overlay_dir)
+
+            bad_audio = root / "bad_audio.json"
+            bad_audio.write_text('{"reencode_audio": "yes"}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "'reencode_audio' must be true or false"):
+                load_preset(bad_audio)
 
             # Reject unknown keys and invalid JSON
             bad_key = root / "bad_key.json"
