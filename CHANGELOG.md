@@ -2,6 +2,10 @@
 
 ## Unreleased (0.2.0 preparation)
 
+- Fix long renders whose audio could stop partway while the video continued
+  (seen at 2h06m of a 4.5-hour 4K render). Audio is now encoded in a separate
+  quick pass and copied into the video pass, and a render whose output audio
+  ends early fails with ffmpeg's log instead of being saved.
 - Add a static GitHub Pages product website under `site/` with local build and
   preview (`scripts/build_site.py`), interactive overlay preview, sample CSV
   downloads, and deployment workflow (`.github/workflows/pages.yml`).

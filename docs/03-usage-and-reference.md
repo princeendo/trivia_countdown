@@ -164,7 +164,7 @@ uv run python make_trivia_countdown.py --help
 - The source video is read but never modified.
 - The output keeps the source video's dimensions and duration.
 - Video is encoded as H.264 in an MP4 container.
-- Source audio is included when present and encoded as AAC.
+- Source audio is included when present and encoded as AAC. The audio is encoded in a short separate pass before the video, and the render fails instead of saving if the finished file's audio ends early.
 - Non-video and non-audio streams, such as embedded subtitles, are not copied.
 - Source metadata is copied where FFmpeg supports it.
 - The command line overwrites an existing output file at the selected path without confirmation.

@@ -11,7 +11,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import tkinter as tk
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from PIL import Image
 
@@ -125,14 +125,26 @@ class RenderServiceTests(unittest.TestCase):
         path.write_text(CSV_CONTENT, encoding="utf-8")
         return path
 
-    def compose_test_video(self, root: Path, output: Path, process: FakeFfmpegProcess, **kwargs) -> None:
+    def compose_test_video(
+        self,
+        root: Path,
+        output: Path,
+        process: FakeFfmpegProcess,
+        audio_durations: tuple[str, str] = ("", ""),
+        **kwargs,
+    ) -> MagicMock:
+        """audio_durations: what ffprobe reports for the source audio and for the composed output audio."""
         normal = root / "normal.png"
         reveal = root / "reveal.png"
         Image.new("RGBA", (16, 16)).save(normal)
         Image.new("RGBA", (16, 16)).save(reveal)
+        source_audio, written_audio = audio_durations
         with patch("trivia_countdown.lib.video.executable_path", return_value=Path("ffmpeg")), patch(
             "trivia_countdown.lib.video.subprocess.Popen", return_value=process
-        ):
+        ) as popen, patch(
+            "trivia_countdown.lib.video.probe_audio_duration",
+            side_effect=lambda path: source_audio if path.name == "source.mp4" else written_audio,
+        ), patch("trivia_countdown.lib.video.encode_audio_track", return_value=60.0):
             compose_video(
                 root / "source.mp4",
                 output,
@@ -149,6 +161,7 @@ class RenderServiceTests(unittest.TestCase):
                 fade_out_time=0,
                 **kwargs,
             )
+        return popen
 
     def test_default_output_path(self) -> None:
         self.assertEqual(
@@ -252,6 +265,27 @@ class RenderServiceTests(unittest.TestCase):
 
             self.assertEqual(output.read_bytes(), b"existing output")
             self.assertEqual(list(root.glob(".result.*.mp4")), [])
+
+    def test_short_output_audio_fails_and_preserves_existing_output(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "result.mp4"
+            output.write_bytes(b"existing output")
+            with self.assertRaisesRegex(RuntimeError, "audio stops at 5.0s of an expected 60.0s"):
+                self.compose_test_video(root, output, FakeFfmpegProcess(0), audio_durations=("N/A", "5.0"))
+            self.assertEqual(output.read_bytes(), b"existing output")
+            self.assertEqual(list(root.glob(".result.*.mp4")), [])
+
+    def test_composition_copies_separately_encoded_audio(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "result.mp4"
+            popen = self.compose_test_video(root, output, FakeFfmpegProcess(0), audio_durations=("N/A", "60.0"))
+            command = popen.call_args.args[0]
+            self.assertIn("-nostdin", command)
+            self.assertEqual(command[command.index("-map", command.index("[vout]")) + 1], "2:a")
+            self.assertEqual(command[command.index("-c:a") + 1], "copy")
+            self.assertTrue(output.exists())
 
     def test_cancellation_at_ffmpeg_exit_preserves_existing_output(self) -> None:
         token = CancellationToken()

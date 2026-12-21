@@ -177,6 +177,7 @@ def extract_video_still(video_file: Path, timestamp: float) -> Image.Image:
     result = subprocess.run(
         [
             str(executable_path("ffmpeg")),
+            "-nostdin",
             "-v",
             "error",
             "-ss",
@@ -323,6 +324,66 @@ def build_filter_graph(
     return ";".join(filters)
 
 
+def probe_audio_duration(media_file: Path) -> str:
+    """Return the first audio stream's duration as ffprobe prints it: '' with no audio, 'N/A' if unknown."""
+    result = subprocess.run(
+        [
+            str(executable_path("ffprobe")),
+            "-v",
+            "error",
+            "-select_streams",
+            "a:0",
+            "-show_entries",
+            "stream=duration",
+            "-of",
+            "csv=p=0",
+            str(media_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        **text_subprocess_kwargs(),
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or f"ffprobe failed to inspect the audio in {media_file}")
+    return result.stdout.strip()
+
+
+def encode_audio_track(video_file: Path, audio_file: Path, video_duration: float) -> float:
+    """Encode the source audio on its own and return its duration in seconds."""
+    result = subprocess.run(
+        [
+            str(executable_path("ffmpeg")),
+            "-nostdin",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(video_file),
+            "-map",
+            "0:a",
+            "-vn",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-t",
+            f"{video_duration:.3f}",
+            str(audio_file),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+        **text_subprocess_kwargs(),
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or "ffmpeg failed to encode the input audio")
+    try:
+        return float(probe_audio_duration(audio_file))
+    except ValueError as exc:
+        raise RuntimeError("Could not determine the encoded audio duration") from exc
+
+
 def compose_video(
     video_file: Path,
     output_file: Path,
@@ -372,6 +433,15 @@ def compose_video(
             concat_file,
         )
 
+        # Audio is encoded in its own quick pass and copied into the slow video pass: during a
+        # multi-hour 4K render, audio encoded inside that pass stopped at 2h06m while video continued.
+        audio_file: Optional[Path] = None
+        expected_audio_duration = 0.0
+        if probe_audio_duration(video_file):
+            audio_file = compose_directory_path / "audio.m4a"
+            expected_audio_duration = encode_audio_track(video_file, audio_file, video_duration)
+            check_cancelled(cancel_check)
+
         file_descriptor, partial_output_name = mkstemp(
             prefix=f".{output_file.stem}.",
             suffix=".mp4",
@@ -381,6 +451,7 @@ def compose_video(
         partial_output = Path(partial_output_name)
         command = [
             str(executable_path("ffmpeg")),
+            "-nostdin",
             "-y",
             "-i",
             str(video_file),
@@ -391,6 +462,8 @@ def compose_video(
             "-i",
             str(concat_file),
         ]
+        if audio_file:
+            command.extend(["-i", str(audio_file)])
 
         command.extend(
             [
@@ -404,8 +477,7 @@ def compose_video(
                 ),
                 "-map",
                 "[vout]",
-                "-map",
-                "0:a?",
+                *(["-map", "2:a"] if audio_file else []),
                 "-map_metadata",
                 "0",
                 "-c:v",
@@ -417,9 +489,7 @@ def compose_video(
                 "-pix_fmt",
                 "yuv420p",
                 "-c:a",
-                "aac",
-                "-b:a",
-                "192k",
+                "copy",
                 "-t",
                 f"{video_duration:.3f}",
                 "-progress",
@@ -486,6 +556,17 @@ def compose_video(
                 message = "".join(stderr_lines).strip() or "ffmpeg failed while composing the output video"
                 raise RuntimeError(message)
             check_cancelled(cancel_check)
+            if audio_file:
+                try:
+                    written_duration = float(probe_audio_duration(partial_output))
+                except ValueError:  # '' or 'N/A': the output has no measurable audio
+                    written_duration = 0.0
+                if written_duration < expected_audio_duration - 1:
+                    log = "".join(stderr_lines[-40:]).strip()
+                    raise RuntimeError(
+                        f"The output audio stops at {written_duration:.1f}s of an expected "
+                        f"{expected_audio_duration:.1f}s, so the video was not saved.\n{log}"
+                    )
             try:
                 partial_output.replace(output_file)
             except PermissionError as exc:
